@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-> Project vision
+Helping people build a community of diverse, healthy and tasty eating habits.
 
 ## A1: TasteBuds
 
