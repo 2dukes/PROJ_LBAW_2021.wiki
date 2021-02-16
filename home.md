@@ -39,27 +39,140 @@ Lastly, we have the administrator that is responsible for the management of the 
 
 ## A2: Actors and User stories
 
-> Brief presentation of the product.  
-> Brief presentation of the artefact goals.
-
-
 ### 1. Actors
 
-> Diagram identifying actors and their relationships.  
-> Table identifying actors, including a brief description and examples.
+![](https://i.imgur.com/Z8NeEvB.jpg)
 
+
+Figure 1: Actors.
+
+ Identifier | Description | Examples
+ ---------- | -------- | -----------
+ User                | Has access to public information and can perform actions such as search and view recipes. | n/a
+ Visitor             | Unauthenticated user that can sign-up or sign-in in the website. | n/a
+ Administrator       | Can delete inappropriate content, banish users and manage accounts and posts. | n/a
+ Authenticated User  | User that has authenticated. Can post, comment other posts, follow people and participate in groups. | n/a
+ Banned User         | User that has been banished from the website. Upon authentication, no action is allowed (except that of a a regular user). | n/a
+ Author              | Creator of a post. Can edit the post and remove it. | n/a
+ Group User          | Member of a group. Can create and interact with posts shared to the group. | n/a
+ Group Moderator     | Member of a group who can remove members and remove inappropriate content, as well as add other moderators. | n/a
+ API                 | (?) | n/a
+
+Table 1: Actors' description.
 
 ### 2. User Stories
 
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended structure).
+For the TasteBuds system, consider the user stories that are presented in the following sections. 
 
-#### 2.1. Actor 1
+#### 2.1 User
 
-#### 2.2. Actor 2
+Identifier | Name                       | Priority | Description
+---------- | -------------------------- | -------- | ------------
+US01       | See home                   | high     | As a *User*, I want to access home page, so that I can see a brief website's presentation.
+US02       | See about                  | high     | As a *User*, I want to access the about, so that I can see a complete website's description.
+US03       | Search                     | high     | As a *User*, I want to search for specific posts or users, so that I can view the information I want.
+US04       | Filter                     | high     | As a *User*, I want to filter and sort the results of a search, so that I can find information more easily.
+US05       | View a recipe              | high     | As a *User*, I want to view all information of a single public recipe, so that I get the information I want.
+US06       | Read reviews               | high     | As a *User*, I want to read all reviews of a post, so that I know what other people think about it.
+US07       | View similar recipes       | medium   | As a *User* I want to view similar recipes on a recipe's page, so that I can discover new recipes I may like.
+US08       | Client support             | low      | As a *User*, I want to access a page that gives help information, so that I can clear up doubts.
+US09       | Share recipe               | low      | As a *User*, I want to share a public recipe in other social media.
+ 
+Table 2: User's user stories
 
-#### 2.N. Actor n
+#### 2.2 Visitor
 
+Identifier | Name                       | Priority | Description
+---------- | -------------------------- | -------- | ------------
+US11       | Sign-in                    | high     | As a *Visitor*, I want to anthenticate into the system, so that I can access provileged information.
+US12       | Sign-up                    | high     | As a *Visitor*, I want to register myself into the system, so that I can authenticate myself into the system.
+US13       | Sign-up using external API | low      | As a *Visitor*, I want to register a new account linked to my external account, so that I can access privileged information.
+US14       | Sign-in using external API | low      | As a *Visitor*, I want to sign-in through my external account, so that I can authenticate myself into the system.
+ 
+Table 3: Visitor's user stories
+
+#### 2.3 Authenticated User
+
+Identifier | Name                          | Priority | Description
+---------- | ----------------------------- | -------- | ------------
+US21       | View private profile          | high     | As an *Authenticated User*, I want to view the private profile of the people I follow, so that I can see their information and posted recipes.
+US22       | Create comment                | high     | As an *Authenticated User*, I want to comment a recipe post or another comment, so that I can give feedback of the recipe for other users.
+US23       | Rate a recipe                 | high     | As an *Authenticated User*, I want to give a rate to a recipe from 0 to 5, so that other users can search for the most liked recipes.
+US24       | Change visibility of profile  | high     | As an *Authenticated User*, I want to choose to have my profile public or private, so that I can feel that my privacy is beeing respected.
+US25       | Accept requests to follow     | high     | As an *Authenticated User*, I want to accept or decline a request to follow my profile from other users, so that I can choose who can see my recipes.
+US26       | Edit profile                  | high     | As an *Authenticated User*, I want to edit my profile, so that I can update my information.
+US27       | Delete profile                | high     | As an *Authenticated User*, I want to delete my account, so that I can erase all my information on the website.
+US28       | Post a recipe                 | high     | As an *Authenticated User*, I want to post recipes in my profile, so that other users can see it.
+US29       | Save recipe                   | high     | As an *Authenticated User*, I want to add a recipe to my favorite's list, so that I can view it in the future more easily.
+US210      | Sign out                      | high     | As an *Authenticated User*, I want to sign out of the system, so that I can close my account.
+US211      | View suggested recipes        | high     | As an *Authenticated User*, I want to view suggested recipes on the homepage, so that I can discover new recipes I may like.
+US212      | Update comment                | medium   | As an *Authenticated User*, I want to update my comments, so that I can give change mistakes or address more things in it.
+US213      | Remove comment                | medium   | As an *Authenticated User*, I want to remove comments I made, so that I can act if a regret posting one.
+US214      | Direct message                | medium   | As an *Authenticated User*, I want to send a direct message to a person I follow, so that we can have a private chat.
+US215      | Block a user                  | low      | As an *Authenticated User*, I want to block a user, so that we cannot see each other's profile.
+US216      | Add ingredient                | low      | As an *Authenticated User*, I want to add ingredients to the website's database, so that I can use them in my recipes.
+
+Table 4: Authenticated user's user stories
+
+#### 2.4 Author
+
+Identifier | Name                        | Priority | Description
+---------- | --------------------------- | -------- | ------------
+US31       | Update a recipe             | high     | As an *Author*, I want to update a recipe's post, so that I can fix mistakes I may have committed when entering its information or add missing information.
+US32       | Delete a recipe             | high     | As an *Author*, I want to delete a recipe, so that it's no longer in the website's database.
+US33       | Change visibility of recipe | high     | As an *Author*, I want to change the visibility of a recipe, so that I can choose the users who can see it.
+ 
+Table 5: Author's user stories
+
+#### 2.5 Group User
+
+Identifier | Name                       | Priority | Description
+---------- | -------------------------- | -------- | ------------
+US41       | Post to group              | high     | As a *Group user*, I want to post to the group so that I can share recipes with the other members.
+US42       | See group posts            | high     | As a *Group user*, I want to view all the posts in the group, so that I can see what other people shared with me.
+US43       | Search group               | high     | As a *Group user*, I want to search for specific posts or users, so that I can view the ones I am interested in.
+US41       | Filter posts in the group  | high     | As a *Group user*, I want to filter the posts in the group, so that I can find information more easily.
+ 
+Table 6: Group user's user stories
+
+#### 2.6 Group Moderator
+
+Identifier | Name                       | Priority | Description
+---------- | -------------------------- | -------- | ------------
+US51       | Ban people from the group  | high     | As a *Group moderator*, I want to be able to ban bad group members, so that the group can be as prolific as possible.
+US52       | Change group information   | high     | As a *Group moderator*, I want to to be able to change the group, so that it is up to date.
+US53       | Change group visibility    | high     | As a *Group moderator*, I want to be able to change the group's visibility, so that we can choose whether it should be private or public after creating it.
+US54       | Add a moderator            | medium   | As a *Group moderator*, I want to be able to add more moderators, so that they can help in the task of keeping the group clean.
+ 
+Table 7: Group moderator's user stories
+
+#### 2.7 Banned User
+
+Identifier | Name          | Priority | Description
+---------- | --------------| -------- | ------------
+US61       | Request unban | low      | As a *Banned User*, I want to request unban, so that I can solve wrong bans and recover my account.
+ 
+Table 8: Banned user's user stories
+
+#### 2.8 Administrator
+
+Identifier | Name                             | Priority | Description
+---------- | -------------------------------- | -------- | ------------
+US71       | Admin sign out                   | high     | As an *Administrator*, I want to sign out of the system, so that I can close my account.
+US72      | Admin sign in                     | high     | As an *Administrator*, I want to sign-in in the system, so that I get administrative privileges.
+US73      | User ban                          | high     | As an *Administrator*, I want to banish users, so that toxic users leave the website.
+US74      | Post removal                      | high     | As an *Administrator*, I want to remove a post, so that faulty entries in the database are deleted.
+US75      | Comments removal                  | high     | As an *Administrator*, I want to remove a comment in the database, so that inadequate and spamming content gets wiped.
+US76      | Review removal                    | high     | As an *Administrator*, I want to remove a review in the database, so that inappropriate content gets wiped.
+US77      | Check user messages               | high     | As an *Administrator*, I want to see user messages, so that fake users can be identified.
+US78      | Approve or reject new ingredient  | medium   | As an *Administrator*, I want to have the ability to accept or reject an ingredient, so that tastiest recipes can be cooked.
+US79      | Access private groups             | medium   | As an *Administrator*, I want to check private groups, so that I can keep the order and respect on the website. 
+US710     | Manage FAQ                        | low      | As an *Administrator*, I want to add, edit and remove a question, so that it's kept always updated. 
+US711     | Remove user ban                   | low      | As an *Administrator*, I want to unban a user, so that he can post and view recipes again.
+US712     | Manage bannishments               | low      | As an *Administrator*, I want to see the appeals made by banned users, so that I review their requests and rethink my decision.
+
+ 
+Table 9: Administrator's user stories
 
 ### 3. Supplementary Requirements
 
