@@ -2,7 +2,7 @@
 
 Helping people build a community of diverse, healthy and tasty eating habits.
 
-## A1: Social network
+## A1: TasteBuds
 
 The purpose of this project is to develop a web application for a social network that enables people to share cooking recipes with the world. The main stakeholders of this platform are the producer and the consumer, and a user may be both. The producers look for a way to share their recipes with the world, hopefully gaining some visibility from it and possibly attracting people to their business or any other ventures they have. The consumers look for a way to find new recipes that they haven’t tried before.
 
