@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-Helping people build a community of diverse, healthy and tasty eating habits.
+TasteBuds helps people build a community of diverse, healthy and tasty eating habits.
 
 ## A1: TasteBuds
 
