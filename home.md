@@ -2,40 +2,17 @@
 
 Helping people build a community of diverse, healthy and tasty eating habits.
 
-## A1: TasteBuds
+## A1: Social network
 
-The purpose of this project is to develop a web application for a social network that enables people to share cooking recipes with the world.
+The purpose of this project is to develop a web application for a social network that enables people to share cooking recipes with the world. The main stakeholders of this platform are the producer and the consumer, and a user may be both. The producers look for a way to share their recipes with the world, hopefully gaining some visibility from it and possibly attracting people to their business or any other ventures they have. The consumers look for a way to find new recipes that they haven’t tried before.
 
-The main stakeholders of this platform are the producer and the consumer, and a user may be both. The producers look for a way to share their recipes with the world, hopefully gaining some visibility from it and possibly attracting people to their business or any other ventures they have. They take into account reviews from the app’s users, as well as their engagement in the comment section.
+Technology is always evolving to improve and facilitate people’s lives. Cooking is one of the things we do every day, and it would be useful to have a tool to ease the task of remembering all the cooking recipes while helping people diversify and improve their diet. This application enables the formation of a community where people help each other to create even better recipes.
 
-The consumers look for a way to find new recipes that they haven’t tried before while being able to save them to their collection. The consumers also expect useful ways to search for new recipes, such as searching for the ingredients they have and the type of food they want.
-
-Technology is always evolving to improve and facilitate people’s lives. Cooking is one of the things we do every day, and it would be useful to have a tool to ease the task of remembering all the cooking recipes while helping people diversify and improve their diet.
-
-This application would enable users to share their recipes with whomever they want, as well as save recipes shared by others. This also enables the formation of a community where people help each other to create even better recipes.
-
-The website will have a responsive and intuitive design, where all users can share recipes that can be private, visible to followers or public. These recipes can include text, links, photos and videos.
-
-The user will be able to create an account in the website and authenticate himself with a username and password. The username must be created on sign up. After registration, the user will be able to access his account by using the platform’s login feature. There is no distinction between accounts unless you are a verified famous influencer or chef.
+The website has a responsive and intuitive design, where all users can share recipes that can be private, visible to followers or public. These recipes can include text, links, photos or videos. The user can create an account in the website and then authenticate himself with a username and password. Recipes are tagged and can be searched, filtered, sorted and saved to the favourites list. This also allows users to give a list of the ingredients they have at home and filter for recipes that need only them. A recommendation algorithm is used to order recipes by default in the user feed. Users can view, comment and review posts when the necessary permissions are met.
 
 Users can follow accounts and set their profile as private so people need their confirmation to follow. They can also create public and private groups where users can easily share recipes with specific friends. The users can also send direct messages with each other to communicate.
 
-Recipes are tagged and can be filtered and sorted. The search tool uses all this information together with the data and text of the publications to find the best results. That also allows users to give a list of the ingredients they have at home and filter for recipes that need only them.
-
-Users can rate the recipe from 0 to 5 and comment on each post sharing their opinions with others when the necessary permissions are met. Users can also add publications to their favourites list.
-
-The application has a recommendation algorithm that is used to order recipes by default in the feed of the user, but the user can also create artificial feeds with only a subset of the users they follow.
-
-In our project, we have four types of users: the unauthenticated user, also known as a guest, the authenticated user, the moderator and the website administrator.
-
-The guest will be able to navigate through the website, look up other people’s profiles and public recipes but not comment or create posts and send messages.
-
-The authenticated user will have the ability to comment and create posts, send messages, perform reviews on recipes and access his profile menu and change his personal information.
-
-The moderator will have the ability to manage specific groups by removing comments or posts, banishing people inside it and add other moderators to the group.
-
-Lastly, we have the administrator that is responsible for the management of the entire website. This account won’t have the ability to create, comment or make a review about a post but it will have the possibility to remove offensive comments or reviews, banish people, moderate private groups **(?)** and check user messages **(?)**.
-
+In our project, we have different types of users. The visitor will be able to navigate through the website, look up other people’s profiles and public recipes but not comment or create posts and send messages. The authenticated user will have the ability to comment and create posts, send messages, perform reviews on recipes and access his profile menu and change his personal information. The group moderators will have the ability to manage their groups. Lastly, we have the administrator that is responsible for the management of the entire website, this account won’t have the ability to create, comment or make a review about a post but it will have the possibility to remove offensive content.
 
 ## A2: Actors and User stories
 
@@ -43,8 +20,7 @@ This artifact contains the specification of the actors and possible relations be
 
 ### 1. Actors
 
-![](https://i.imgur.com/Z8NeEvB.jpg)
-
+![](https://i.imgur.com/du5zLEQ.jpg)
 
 Figure 1: Actors.
 
@@ -53,12 +29,13 @@ Identifier          | Description | Examples
 User                | Has access to public information and can perform actions such as search and view recipes. | n/a
 Visitor             | Unauthenticated user that can sign-up or sign-in in the website. | n/a
 Authenticated User  | User that has authenticated. Can post, comment other posts, follow people and participate in groups. | johndoe
-Author              | Creator of a post. Can edit the post and remove it. | gordonramsay
+Post Author              | Creator of a post. Can edit the post and remove it. | gordonramsay
+Comment Author      | Creator of a comment. Can edit the comment and remove it. | foodcritic123
 Group User          | Member of a group. Can create and interact with posts shared to the group. | averagejoe
 Group Moderator     | Member of a group who can remove members and remove inappropriate content, as well as add other moderators. | averagejoe
 Banned User         | User that has been banished from the website. Upon authentication, no action is allowed (except that of a a regular user). | trump
 Administrator       | Can delete inappropriate content, banish users and manage accounts and posts. | admin
-API                 | (?) | (?)
+API  | External APIs that can be used to register or authenticate into the system | Google Sign In for Websites
 
 Table 1: Actors' description.
 
@@ -110,16 +87,14 @@ US29       | Post a recipe                 | high     | As an *Authenticated Use
 US210      | Sign out                      | high     | As an *Authenticated User*, I want to sign out of the system, so that I can close my account.
 US211      | View suggested recipes        | high     | As an *Authenticated User*, I want to view suggested recipes on the homepage, so that I can discover new recipes I may like.
 US212      | Save recipe                   | medium   | As an *Authenticated User*, I want to add a recipe to my favorite's list, so that I can view it in the future more easily.
-US213      | Update comment                | medium   | As an *Authenticated User*, I want to update my comments, so that I can give change mistakes or address more things in it.
-US214      | Remove comment                | medium   | As an *Authenticated User*, I want to remove comments I made, so that I can act if a regret posting one.
-US215      | Direct message                | medium   | As an *Authenticated User*, I want to send a direct message to a person I follow, so that we can have a private chat.
-US216      | Block a user                  | low      | As an *Authenticated User*, I want to block a user, so that we cannot see each other's profile.
-US217      | Add ingredient                | low      | As an *Authenticated User*, I want to add ingredients to the website's database, so that I can use them in my recipes.
-US218      | Verify my account             | low      | As an *Authenticated User*, I want to verify my identity, so that people can be sure that I am the real celebrity, chef or influencer they want to follow.
+US213      | Direct message                | medium   | As an *Authenticated User*, I want to send a direct message to a person I follow, so that we can have a private chat.
+US214      | Block a user                  | low      | As an *Authenticated User*, I want to block a user, so that we cannot see each other's profile.
+US215      | Add ingredient                | low      | As an *Authenticated User*, I want to add ingredients to the website's database, so that I can use them in my recipes.
+US216      | Verify my account             | low      | As an *Authenticated User*, I want to verify my identity, so that people can be sure that I am the real celebrity, chef or influencer they want to follow.
 
 Table 4: Authenticated user's user stories
 
-#### 2.4 Author
+#### 2.4 Post Author
 
 Identifier | Name                        | Priority | Description
 ---------- | --------------------------- | -------- | ------------
@@ -129,55 +104,63 @@ US33       | Change visibility of recipe | high     | As an *Author*, I want to 
  
 Table 5: Author's user stories
 
-#### 2.5 Group User
+#### 2.5 Comment Author
+
+Identifier | Name           | Priority | Description
+---------- | -------------- | -------- | ------------
+US41       | Update comment | medium   | As an *Comment Author*, I want to update my comments, so that I can fix mistakes or address more things in it.
+US42       | Remove comment | medium   | As an *Comment Author*, I want to remove comments I made, so that I can act if I regret posting one.
+
+Table 6: Comment author's user stories
+
+#### 2.6 Group User
 
 Identifier | Name                       | Priority | Description
 ---------- | -------------------------- | -------- | ------------
-US41       | Post to group              | high     | As a *Group user*, I want to post to the group so that I can share recipes with the other members.
-US42       | See group posts            | high     | As a *Group user*, I want to view all the posts in the group, so that I can see what other people shared with me.
-US43       | Search group               | high     | As a *Group user*, I want to search for specific posts or users, so that I can view the ones I am interested in.
-US41       | Filter posts in the group  | high     | As a *Group user*, I want to filter the posts in the group, so that I can find information more easily.
+US51       | Post to group              | high     | As a *Group user*, I want to post to the group so that I can share recipes with the other members.
+US52       | See group posts            | high     | As a *Group user*, I want to view all the posts in the group, so that I can see what other people shared with me.
+US53       | Search group               | high     | As a *Group user*, I want to search for specific posts or users, so that I can view the ones I am interested in.
+US54       | Filter posts in the group  | high     | As a *Group user*, I want to filter the posts in the group, so that I can find information more easily.
  
-Table 6: Group user's user stories
+Table 7: Group user's user stories
 
-#### 2.6 Group Moderator
+#### 2.7 Group Moderator
 
 Identifier | Name                       | Priority | Description
 ---------- | -------------------------- | -------- | ------------
-US51       | Ban people from the group  | high     | As a *Group moderator*, I want to be able to ban bad group members, so that the group can be as prolific as possible.
-US52       | Change group information   | high     | As a *Group moderator*, I want to to be able to change the group, so that it is up to date.
-US53       | Change group visibility    | high     | As a *Group moderator*, I want to be able to change the group's visibility, so that we can choose whether it should be private or public after creating it.
-US54       | Remove comments or posts   | medium   | As a *Group moderator*, I want to delete posts os comments made by other users that do not follow the group rules.
-US55       | Add a moderator            | medium   | As a *Group moderator*, I want to be able to add more moderators, so that they can help in the task of keeping the group clean.
+US61       | Ban people from the group  | high     | As a *Group moderator*, I want to be able to ban bad group members, so that the group can be as prolific as possible.
+US62       | Change group information   | high     | As a *Group moderator*, I want to to be able to change the group, so that it is up to date.
+US63       | Change group visibility    | high     | As a *Group moderator*, I want to be able to change the group's visibility, so that we can choose whether it should be private or public after creating it.
+US64       | Remove comments or posts   | medium   | As a *Group moderator*, I want to delete posts os comments made by other users that do not follow the group rules.
+US65       | Add a moderator            | medium   | As a *Group moderator*, I want to be able to add more moderators, so that they can help in the task of keeping the group clean.
  
-Table 7: Group moderator's user stories
+Table 8: Group moderator's user stories
 
-#### 2.7 Banned User
+#### 2.8 Banned User
 
 Identifier | Name          | Priority | Description
 ---------- | --------------| -------- | ------------
-US61       | Request unban | low      | As a *Banned User*, I want to request unban, so that I can solve wrong bans and recover my account.
+US71       | Request unban | low      | As a *Banned User*, I want to request unban, so that I can solve wrong bans and recover my account.
  
-Table 8: Banned user's user stories
+Table 9: Banned user's user stories
 
-#### 2.8 Administrator
+#### 2.9 Administrator
 
 Identifier | Name                             | Priority | Description
 ---------- | -------------------------------- | -------- | ------------
-US71       | Admin sign out                   | high     | As an *Administrator*, I want to sign out of the system, so that I can close my account.
-US72      | User ban                          | high     | As an *Administrator*, I want to banish users, so that toxic users leave the website.
-US73      | Post removal                      | high     | As an *Administrator*, I want to remove a post, so that faulty entries in the database are deleted.
-US74      | Comments removal                  | high     | As an *Administrator*, I want to remove a comment in the database, so that inadequate and spamming content gets wiped.
-US75      | Review removal                    | high     | As an *Administrator*, I want to remove a review in the database, so that inappropriate content gets wiped.
-US76      | Check user messages               | high     | As an *Administrator*, I want to see user messages, so that fake users can be identified.
-US77      | Approve or reject new ingredient  | medium   | As an *Administrator*, I want to have the ability to accept or reject an ingredient, so that tastiest recipes can be cooked.
-US78      | Access private groups             | medium   | As an *Administrator*, I want to check private groups, so that I can keep the order and respect on the website. 
-US79      | Manage FAQ                        | low      | As an *Administrator*, I want to add, edit and remove a question, so that it's kept always updated. 
-US710     | Remove user ban                   | low      | As an *Administrator*, I want to unban a user, so that he can post and view recipes again.
-US711     | Manage bannishments               | low      | As an *Administrator*, I want to see the appeals made by banned users, so that I review their requests and rethink my decision.
+US81       | Admin sign out                   | high     | As an *Administrator*, I want to sign out of the system, so that I can close my account.
+US82       | User ban                          | high     | As an *Administrator*, I want to banish users, so that toxic users leave the website.
+US83       | Post removal                      | high     | As an *Administrator*, I want to remove a post, so that faulty entries in the database are deleted.
+US84       | Comments removal                  | high     | As an *Administrator*, I want to remove a comment in the database, so that inadequate and spamming content gets wiped.
+US85       | Review removal                    | high     | As an *Administrator*, I want to remove a review in the database, so that inappropriate content gets wiped.
+US86       | Check user messages               | high     | As an *Administrator*, I want to see user messages, so that fake users can be identified.
+US87       | Approve or reject new ingredient  | medium   | As an *Administrator*, I want to have the ability to accept or reject an ingredient, so that tastiest recipes can be cooked.
+US88       | Access private groups             | medium   | As an *Administrator*, I want to check private groups, so that I can keep the order and respect on the website. 
+US89       | Manage FAQ                        | low      | As an *Administrator*, I want to add, edit and remove a question, so that it's kept always updated. 
+US810      | Remove user ban                   | low      | As an *Administrator*, I want to unban a user, so that he can post and view recipes again.
+US811      | Manage bannishments               | low      | As an *Administrator*, I want to see the appeals made by banned users, so that I review their requests and rethink my decision.
 
- 
-Table 9: Administrator's user stories
+Table 10: Administrator's user stories
 
 ### 3 Supplementary requirements
 
@@ -188,14 +171,14 @@ BR01       | Single Rating          | An authenticated user can only rate a reci
 BR02       | Recipe Score           | The score of a recipe is the average of its reviews.
 BR03       | User Score             | The score of users is the average of their recipes' scores.
 BR04       | User Ban               | The administrator will be able to ban an user from the website if for some reason he's considered not trustworthy.
-BR05       | User account deletion  | A user can opt to delete his account and consequently all the personal info related to i gets wiped.
+BR05       | User account deletion  | A user can opt to delete his account and consequently all the personal info related to it gets wiped.
 BR06       | Unbiased Review        | An authenticated user can only review recipes posted by others
 BR07       | Ban Lift               | Every banned user has the right to submit an appeal to be reviewed by the administrator.
 BR08       | Post removal           | When a post is deleted either by its creator or by the administrator then all the subsequent comments or reviews are removed as well.
 BR09       | Comment removal        | When a comment is deleted either by its creator or by the administrator then all the subsequent comments are removed as well.
 BR10       | Review date            | The date of a review must be after the post's creation date.
 
-Table 10: Business Rules
+Table 11: Business Rules
 
 <!--A user can opt to delete his account and consequently all the info related to its profile gets wiped, as well as their direct messages, but the comments and posts are marked as made by a "deleted user". **(?)**-->
 
@@ -215,7 +198,7 @@ TR09       | Robustness          | The system must be prepared to handle and con
 TR10       | Scalability         | The system must be prepared to deal with the growth in the number of users and their actions.
 TR11       | Ethics              | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it).
 
-Table 11: Technical requirements
+Table 12: Technical requirements
 
 #### 3.3 Restrictions
 
@@ -223,7 +206,7 @@ Identifier | Name          | Description
 ---------- | ------------- | ------------
 C01        | Deadline      | The system should be ready to be used by the end of the semester.
 
-Table 12: Restriction
+Table 13: Restriction
 
 ---
 
