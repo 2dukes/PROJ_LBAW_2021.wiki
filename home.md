@@ -20,7 +20,8 @@ This artifact contains the specification of the actors and possible relations be
 
 ### 1. Actors
 
-![](https://i.imgur.com/du5zLEQ.jpg)
+![](https://i.imgur.com/CAWnkzE.jpg)
+
 
 Figure 1: Actors.
 
@@ -28,14 +29,14 @@ Identifier          | Description | Examples
 ------------------- | ----------- | -----------
 User                | Has access to public information and can perform actions such as search and view recipes. | n/a
 Visitor             | Unauthenticated user that can sign-up or sign-in in the website. | n/a
-Authenticated User  | User that has authenticated. Can post, comment other posts, follow people and participate in groups. | johndoe
+Member  | User that has authenticated. Can post, comment other posts, follow people and participate in groups. | johndoe
 Post Author              | Creator of a post. Can edit the post and remove it. | gordonramsay
 Comment Author      | Creator of a comment. Can edit the comment and remove it. | foodcritic123
 Group User          | Member of a group. Can create and interact with posts shared to the group. | averagejoe
 Group Moderator     | Member of a group who can remove members and remove inappropriate content, as well as add other moderators. | averagejoe
 Banned User         | User that has been banished from the website. Upon authentication, no action is allowed (except that of a a regular user). | trump
 Administrator       | Can delete inappropriate content, banish users and manage accounts and posts. | admin
-API  | External APIs that can be used to register or authenticate into the system | Google Sign In for Websites
+Google API          | External APIs that can be used to sign up or authenticate into the system. | Google Sign In for Websites
 
 Table 1: Actors' description.
 
@@ -47,16 +48,16 @@ For the TasteBuds system, consider the user stories that are presented in the fo
 
 Identifier | Name                       | Priority | Description
 ---------- | -------------------------- | -------- | ------------
-US01       | See home                   | high     | As a *User*, I want to access home page, so that I can see a brief website's presentation.
-US02       | See about                  | high     | As a *User*, I want to access the about, so that I can see a complete website's description.
-US03       | Search                     | high     | As a *User*, I want to search for specific posts or users, so that I can view the information I want.
-US04       | Filter                     | high     | As a *User*, I want to filter and sort the results of a search, so that I can find information more easily.
-US05       | View a recipe              | high     | As a *User*, I want to view all information of a single public recipe, so that I get the information I want.
-US06       | View public profiles       | high     | As a *User*, I want to view all public profiles, so I can get their information and recipes.
-US06       | Read reviews               | high     | As a *User*, I want to read all reviews of a post, so that I know what other people think about it.
-US07       | View similar recipes       | medium   | As a *User* I want to view similar recipes on a recipe's page, so that I can discover new recipes I may like.
-US08       | Client support             | low      | As a *User*, I want to access a page that gives help information, so that I can clear up doubts.
-US09       | Share recipe               | low      | As a *User*, I want to share a public recipe in other social media.
+US11       | See home                   | high     | As a *User*, I want to access home page, so that I can see a brief website's presentation.
+US12       | Search                     | high     | As a *User*, I want to search for specific posts or users, so that I can view the information I want.
+US13       | Filter                     | high     | As a *User*, I want to filter and sort the results of a search, so that I can find information more easily.
+US14       | See about                  | high     | As a *User*, I want to access the about, so that I can see a complete website's description.
+US15       | View public profiles       | high     | As a *User*, I want to view all pubic profiles, so I can get their information and recipes.
+US16       | Read reviews               | high     | As a *User*, I want to read all reviews of a post, so that I know what other people think about it.
+US17       | View a recipe              | high     | As a *User*, I want to view all information of a single public recipe, so that I get the information I want.
+US18       | View similar recipes       | low   | As a *User* I want to view similar recipes on a recipe's page, so that I can discover new recipes I may like.
+US19       | Client support             | low      | As a *User*, I want to access a page that gives help information, so that I can clear up doubts.
+US110       | Share recipe               | low      | As a *User*, I want to share a public recipe in other social media.
  
 Table 2: User's user stories
 
@@ -64,43 +65,44 @@ Table 2: User's user stories
 
 Identifier | Name                       | Priority | Description
 ---------- | -------------------------- | -------- | ------------
-US11       | Sign-in                    | high     | As a *Visitor*, I want to anthenticate into the system, so that I can access provileged information.
-US12       | Sign-up                    | high     | As a *Visitor*, I want to register myself into the system, so that I can authenticate myself into the system.
-US13       | Sign-up using external API | low      | As a *Visitor*, I want to register a new account linked to my external account, so that I can access privileged information.
-US14       | Sign-in using external API | low      | As a *Visitor*, I want to sign-in through my external account, so that I can authenticate myself into the system.
+US21       | Sign-in                    | high     | As a *Visitor*, I want to anthenticate into the system, so that I can access provileged information.
+US22       | Sign-up                    | high     | As a *Visitor*, I want to register myself into the system, so that I can authenticate myself into the system.
+US23       | Sign-up using external API | low      | As a *Visitor*, I want to register a new account linked to my external account, so that I can access privileged information.
+US24       | Sign-in using external API | low      | As a *Visitor*, I want to sign-in through my external account, so that I can authenticate myself into the system.
  
 Table 3: Visitor's user stories
 
-#### 2.3 Authenticated User
+#### 2.3 Member
 
 Identifier | Name                          | Priority | Description
 ---------- | ----------------------------- | -------- | ------------
-US21       | View private profile          | high     | As an *Authenticated User*, I want to view the private profile of the people I follow, so that I can see their information and posted recipes.
-US22       | Create comment                | high     | As an *Authenticated User*, I want to comment a recipe post or another comment, so that I can give feedback of the recipe for other users.
-US23       | Rate a recipe                 | high     | As an *Authenticated User*, I want to give a rate to a recipe from 0 to 5, so that other users can search for the most liked recipes.
-US24       | Change visibility of profile  | high     | As an *Authenticated User*, I want to choose to have my profile public or private, so that I can feel that my privacy is beeing respected.
-US25       | Follow users                  | high     | As an *Authenticated User*, I want to follow other users so I can see what they post on my feed.
-US26       | Accept requests to follow     | high     | As an *Authenticated User*, I want to accept or decline a request to follow my profile from other users, so that I can choose who can see my recipes.
-US27       | Edit profile                  | high     | As an *Authenticated User*, I want to edit my profile, so that I can update my information.
-US28       | Delete profile                | high     | As an *Authenticated User*, I want to delete my account, so that I can erase all my information on the website.
-US29       | Post a recipe                 | high     | As an *Authenticated User*, I want to post recipes in my profile, so that other users can see it.
-US210      | Sign out                      | high     | As an *Authenticated User*, I want to sign out of the system, so that I can close my account.
-US211      | View suggested recipes        | high     | As an *Authenticated User*, I want to view suggested recipes on the homepage, so that I can discover new recipes I may like.
-US212      | Save recipe                   | medium   | As an *Authenticated User*, I want to add a recipe to my favorite's list, so that I can view it in the future more easily.
-US213      | Direct message                | medium   | As an *Authenticated User*, I want to send a direct message to a person I follow, so that we can have a private chat.
-US214      | Block a user                  | low      | As an *Authenticated User*, I want to block a user, so that we cannot see each other's profile.
-US215      | Add ingredient                | low      | As an *Authenticated User*, I want to add ingredients to the website's database, so that I can use them in my recipes.
-US216      | Verify my account             | low      | As an *Authenticated User*, I want to verify my identity, so that people can be sure that I am the real celebrity, chef or influencer they want to follow.
+US31       | Edit profile                  | high     | As a *Member*, I want to edit my profile, so that I can update my information.
+US32       | Delete profile                | high     | As a *Member*, I want to delete my account, so that I can erase all my information on the website.
+US33       | Accept requests to follow     | high     | As a *Member, I want to accept or decline a request to follow my profile from other users, so that I can choose who can see my recipes.
+US34       | Follow users                  | high     | As a *Member*, I want to follow other users so I can see what they post on my feed.
+US35       | View private profile          | high     | As a *Member*, I want to view the private profile of the people I follow, so that I can see their information and posted recipes.
+US36       | Change visibility of profile  | high     | As a *Member*, I want to choose to have my profile public or private, so that I can feel that my privacy is beeing respected.
+US37       | Create comment                | high     | As a *Member*, I want to comment a recipe post or another comment, so that I can give feedback of the recipe for other users.
+US38       | Rate a recipe                 | high     | As a *Member*, I want to give a rate to a recipe from 0 to 5, so that other users can search for the most liked recipes.
+US39       | Post a recipe                 | high     | As a *Member*, I want to post recipes in my profile, so that other users can see it.
+US310      | Sign out                      | high     | As a *Member*, I want to sign out of the system, so that I can close my account.
+US311      | Send group membership requests    | high     | As a *Member*, I want to be able to send membership requests to private groups, so I have the chance to be a part of them.
+US312      | View suggested recipes        | medium     | As a *Member*, I want to view suggested recipes on the homepage, so that I can discover new recipes I may like.
+US313      | Save recipe                   | medium   | As a *Member*, I want to add a recipe to my favorite's list, so that I can view it in the future more easily.
+US314      | Direct message                | medium   | As a *Member*, I want to send a direct message to a person I follow, so that we can have a private chat.
+US315      | Block a user                  | low      | As a *Member*, I want to block a user, so that we cannot see each other's profile.
+US316      | Add ingredient                | low      | As a *Member*, I want to add ingredients to the website's database, so that I can use them in my recipes.
+US317      | Verify my account             | low      | As a *Member*, I want to verify my identity, so that people can be sure that I am the real celebrity, chef or influencer they want to follow.
 
-Table 4: Authenticated user's user stories
+Table 4: Member's user stories
 
 #### 2.4 Post Author
 
 Identifier | Name                        | Priority | Description
 ---------- | --------------------------- | -------- | ------------
-US31       | Update a recipe             | high     | As an *Author*, I want to update a recipe's post, so that I can fix mistakes I may have committed when entering its information or add missing information.
-US32       | Delete a recipe             | high     | As an *Author*, I want to delete a recipe, so that it's no longer in the website's database.
-US33       | Change visibility of recipe | high     | As an *Author*, I want to change the visibility of a recipe, so that I can choose the users who can see it.
+US41       | Update a recipe             | high     | As an *Author*, I want to update a recipe's post, so that I can fix mistakes I may have committed when entering its information or add missing information.
+US42       | Delete a recipe             | high     | As an *Author*, I want to delete a recipe, so that it's no longer in the website's database.
+US43       | Change visibility of recipe | high     | As an *Author*, I want to change the visibility of a recipe, so that I can choose the users who can see it.
  
 Table 5: Author's user stories
 
@@ -108,8 +110,8 @@ Table 5: Author's user stories
 
 Identifier | Name           | Priority | Description
 ---------- | -------------- | -------- | ------------
-US41       | Update comment | medium   | As an *Comment Author*, I want to update my comments, so that I can fix mistakes or address more things in it.
-US42       | Remove comment | medium   | As an *Comment Author*, I want to remove comments I made, so that I can act if I regret posting one.
+US51       | Update comment | medium   | As an *Comment Author*, I want to update my comments, so that I can fix mistakes or address more things in it.
+US52       | Remove comment | medium   | As an *Comment Author*, I want to remove comments I made, so that I can act if I regret posting one.
 
 Table 6: Comment author's user stories
 
@@ -117,10 +119,11 @@ Table 6: Comment author's user stories
 
 Identifier | Name                       | Priority | Description
 ---------- | -------------------------- | -------- | ------------
-US51       | Post to group              | high     | As a *Group user*, I want to post to the group so that I can share recipes with the other members.
-US52       | See group posts            | high     | As a *Group user*, I want to view all the posts in the group, so that I can see what other people shared with me.
-US53       | Search group               | high     | As a *Group user*, I want to search for specific posts or users, so that I can view the ones I am interested in.
-US54       | Filter posts in the group  | high     | As a *Group user*, I want to filter the posts in the group, so that I can find information more easily.
+US61       | Post to group              | high     | As a *Group user*, I want to post to the group so that I can share recipes with the other members.
+US62       | See group posts            | high     | As a *Group user*, I want to view all the posts in the group, so that I can see what other people shared with me.
+US63       | Search group               | high     | As a *Group user*, I want to search for specific posts or users, so that I can view the ones I am interested in.
+US64       | Exit group               | high     | As a *Group user*, I want to be able to exit a group I no longer want to be in, so that I can have a choice.
+US65       | Filter posts in the group  | medium     | As a *Group user*, I want to filter the posts in the group, so that I can find information more easily.
  
 Table 7: Group user's user stories
 
@@ -128,11 +131,12 @@ Table 7: Group user's user stories
 
 Identifier | Name                       | Priority | Description
 ---------- | -------------------------- | -------- | ------------
-US61       | Ban people from the group  | high     | As a *Group moderator*, I want to be able to ban bad group members, so that the group can be as prolific as possible.
-US62       | Change group information   | high     | As a *Group moderator*, I want to to be able to change the group, so that it is up to date.
-US63       | Change group visibility    | high     | As a *Group moderator*, I want to be able to change the group's visibility, so that we can choose whether it should be private or public after creating it.
-US64       | Remove comments or posts   | medium   | As a *Group moderator*, I want to delete posts os comments made by other users that do not follow the group rules.
-US65       | Add a moderator            | medium   | As a *Group moderator*, I want to be able to add more moderators, so that they can help in the task of keeping the group clean.
+US71       | Ban people from the group  | high     | As a *Group moderator*, I want to be able to ban bad group members, so that the group can be as prolific as possible.
+US72       | Change group information   | high     | As a *Group moderator*, I want to to be able to change the group, so that it is up to date.
+US73       | Change group visibility    | high     | As a *Group moderator*, I want to be able to change the group's visibility, so that we can choose whether it should be private or public after creating it.
+US74       | Administer membership requests       | high   | As a *Group moderator*, I want to be able to accept or reject membership requests, so that I can let people enter the group.
+US75       | Remove comments or posts   | medium   | As a *Group moderator*, I want to delete posts os comments made by other users that do not follow the group rules.
+US76       | Add a moderator            | medium   | As a *Group moderator*, I want to be able to add more moderators, so that they can help in the task of keeping the group clean.
  
 Table 8: Group moderator's user stories
 
@@ -140,7 +144,7 @@ Table 8: Group moderator's user stories
 
 Identifier | Name          | Priority | Description
 ---------- | --------------| -------- | ------------
-US71       | Request unban | low      | As a *Banned User*, I want to request unban, so that I can solve wrong bans and recover my account.
+US81       | Request unban | low      | As a *Banned User*, I want to request unban, so that I can solve wrong bans and recover my account.
  
 Table 9: Banned user's user stories
 
@@ -148,17 +152,17 @@ Table 9: Banned user's user stories
 
 Identifier | Name                             | Priority | Description
 ---------- | -------------------------------- | -------- | ------------
-US81       | Admin sign out                   | high     | As an *Administrator*, I want to sign out of the system, so that I can close my account.
-US82       | User ban                          | high     | As an *Administrator*, I want to banish users, so that toxic users leave the website.
-US83       | Post removal                      | high     | As an *Administrator*, I want to remove a post, so that faulty entries in the database are deleted.
-US84       | Comments removal                  | high     | As an *Administrator*, I want to remove a comment in the database, so that inadequate and spamming content gets wiped.
-US85       | Review removal                    | high     | As an *Administrator*, I want to remove a review in the database, so that inappropriate content gets wiped.
-US86       | Check user messages               | high     | As an *Administrator*, I want to see user messages, so that fake users can be identified.
-US87       | Approve or reject new ingredient  | medium   | As an *Administrator*, I want to have the ability to accept or reject an ingredient, so that tastiest recipes can be cooked.
-US88       | Access private groups             | medium   | As an *Administrator*, I want to check private groups, so that I can keep the order and respect on the website. 
-US89       | Manage FAQ                        | low      | As an *Administrator*, I want to add, edit and remove a question, so that it's kept always updated. 
-US810      | Remove user ban                   | low      | As an *Administrator*, I want to unban a user, so that he can post and view recipes again.
-US811      | Manage bannishments               | low      | As an *Administrator*, I want to see the appeals made by banned users, so that I review their requests and rethink my decision.
+US91       | Post removal                      | high     | As an *Administrator*, I want to remove a post, so that faulty entries in the database are deleted.
+US92       | Comments removal                  | high     | As an *Administrator*, I want to remove a comment in the database, so that inadequate and spamming content gets wiped.
+US93       | Review removal                    | high     | As an *Administrator*, I want to remove a review in the database, so that inappropriate content gets wiped.
+US94       | User ban                          | high     | As an *Administrator*, I want to banish users, so that toxic users leave the website.
+US95       | Admin sign out                   | high     | As an *Administrator*, I want to sign out of the system, so that I can close my account.
+US96       | Approve or reject new ingredient  | medium   | As an *Administrator*, I want to have the ability to accept or reject an ingredient, so that tastiest recipes can be cooked.
+US97       | Access private groups             | medium   | As an *Administrator*, I want to check private groups, so that I can keep the order and respect on the website. 
+US98       | Manage FAQ                        | low      | As an *Administrator*, I want to add, edit and remove a question, so that it's kept always updated. 
+US99       | Check user messages               | low     | As an *Administrator*, I want to see user messages, so that fake users can be identified.
+US910      | Remove user ban                   | low      | As an *Administrator*, I want to unban a user, so that he can post and view recipes again.
+US911      | Manage bannishments               | low      | As an *Administrator*, I want to see the appeals made by banned users, so that I review their requests and rethink my decision.
 
 Table 10: Administrator's user stories
 
@@ -192,7 +196,7 @@ TR03       | Usability           | The system should be simple and easy to use.
 TR04       | Performance         | The system should have response times shorter than 2s to ensure the user's attention.
 TR05       | Web application     | The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP).
 TR06       | Portability         | The server-side system should work across multiple platforms (Linux, Mac OS, etc.).
-TR07       | Database            | The PostgreSQL 9.4 database management system must be used.
+TR07       | Database            | The PostgreSQL 13 database management system must be used.
 TR08       | Security            | The system shall protect information from unauthorised access through the use of an authentication and verification system.
 TR09       | Robustness          | The system must be prepared to handle and continue operating when runtime errors occur.
 TR10       | Scalability         | The system must be prepared to deal with the growth in the number of users and their actions.
@@ -200,13 +204,18 @@ TR11       | Ethics              | The system must respect the ethical principle
 
 Table 12: Technical requirements
 
+The three most important technical requirements are:
+- __Usability__: The website must very simple and easy to use so customers can use the website without losing time trying.
+- __Accessibility__: The website must allow every user to access its contents regardless of any handicap.
+- __Ethics__: The ethical responsability of the website is taken very seriously so users know TasteBuds cares about them.
+
 #### 3.3 Restrictions
 
 Identifier | Name          | Description
 ---------- | ------------- | ------------
 C01        | Deadline      | The system should be ready to be used by the end of the semester.
 
-Table 13: Restriction
+Table 13: Restrictions
 
 ---
 
@@ -256,7 +265,7 @@ Changes made to the first submission:
 1. ...
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2135, DD/MM/2021
 
 * Group member 1 name, email (Editor)
 * Group member 2 name, email
