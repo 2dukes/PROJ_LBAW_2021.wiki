@@ -1,4 +1,6 @@
-> Project vision
+<!-- Project vision -->
+
+TasteBuds helps people build a community of diverse, healthy and tasty eating habits.
 
 ## A4: Conceptual Data Model
 
@@ -6,8 +8,10 @@
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.  
-> For each class, the attributes, associations and constraints are included in the class diagram.
+<!-- > UML class diagram containing the classes, associations, multiplicity and roles.  
+> For each class, the attributes, associations and constraints are included in the class diagram. -->
+
+![Class Diagram](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/raw/master/docs/ebd/class_diagram.png)
 
 ### 2. Additional Business Rules
 
