@@ -11,7 +11,7 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 <!-- > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram. -->
 
-![Class Diagram](./images/ebd/class_diagram.png)
+![Class Diagram](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/ebd/class_diagram.png)
 
 ### 2. Additional Business Rules
 
