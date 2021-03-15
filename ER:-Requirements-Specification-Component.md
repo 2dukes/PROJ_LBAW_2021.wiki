@@ -1,3 +1,5 @@
+# ER: Requirements Specification Component
+
 TasteBuds helps people build a community of diverse, healthy and tasty eating habits.
 
 ## A1: TasteBuds
@@ -85,14 +87,15 @@ US37       | Create comment                   | high     | As a *Member*, I want
 US38       | Rate a recipe                    | high     | As a *Member*, I want to give a rating to a recipe from 1 to 5, so that I can give my feedback and share my opinion.
 US39       | Post a recipe                    | high     | As a *Member*, I want to post recipes, so that I can share them with other users.
 US310      | Sign out                         | high     | As a *Member*, I want to sign out of the system, so that I can close the session.
-US311      | Send group membership requests   | high     | As a *Member*, I want to send membership requests to private groups, so that I have the chance to be a part of them.
-US312      | Join public groups               | high     | As a *Member*, I want to join public groups, so that I can post in them.
-US313      | View suggested recipes           | medium   | As a *Member*, I want to view suggested recipes on my feed so that I can discover new recipes I may like.
-US314      | Save recipe                      | medium   | As a *Member*, I want to add a recipe to my favourites list, so that I can view it in the future more easily.
-US315      | Send and receive direct messages | medium   | As a *Member*, I want to send and receive direct messages from a person I follow, so that we can have a private chat.
-US316      | Block a user                     | low      | As a *Member*, I want to block a user, so that we cannot see each other's profiles.
-US317      | Add ingredient                   | low      | As a *Member*, I want to add ingredients to the website's database, so that I can use them in my recipes.
-US318      | Verify my account                | low      | As a *Member*, I want to verify my identity, so that people can be sure that I am the real celebrity, chef or influencer they want to follow.
+US311      | Create Groups                     | high     | As a *Member*, I want to create groups, so that we can share recipes in one place.
+US312      | Send group membership requests   | high     | As a *Member*, I want to send membership requests to private groups, so that I have the chance to be a part of them.
+US313      | Join public groups               | high     | As a *Member*, I want to join public groups, so that I can post in them.
+US314      | View suggested recipes           | medium   | As a *Member*, I want to view suggested recipes on my feed so that I can discover new recipes I may like.
+US315      | Save recipe                      | medium   | As a *Member*, I want to add a recipe to my favourites list, so that I can view it in the future more easily.
+US316      | Send and receive direct messages | medium   | As a *Member*, I want to send and receive direct messages from a person I follow, so that we can have a private chat.
+US317      | Block a user                     | low      | As a *Member*, I want to block a user, so that we cannot see each other's profiles.
+US318      | Add ingredient                   | low      | As a *Member*, I want to add ingredients to the website's database, so that I can use them in my recipes.
+US319      | Verify my account                | low      | As a *Member*, I want to verify my identity, so that people can be sure that I am the real celebrity, chef or influencer they want to follow.
 
 **Table 4:** Member's user stories
 
@@ -178,6 +181,8 @@ BR07       | Ban Lift               | Every banned user has the right to submit 
 BR08       | Post removal           | When a post is deleted either by its creator or by an administrator then all the subsequent comments or reviews are removed as well.
 BR09       | Comment removal        | When a comment is deleted either by its creator or by an administrator then all the subsequent comments are removed as well.
 BR10       | Review date            | The date of a review must be after the post's creation date.
+BR11       | Unique username            | Each user must have an unique username.
+BR12       | Unique e-mail address           | Each user must have an unique e-mail address.
 
 **Table 11:** Business Rules
 
@@ -401,7 +406,6 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 **Figure 18:** [Users Management page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/usersManagement.php) is where all the website users can be managed.
 
 **UI15: Search Results**
-
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
 ![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/raw/master/docs/er/interfaces/search_desktop.jpg) | ![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/raw/master/docs/er/interfaces/search_mobile.jpg)
