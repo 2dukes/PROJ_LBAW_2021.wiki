@@ -405,6 +405,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 **Figure 18:** [Users Management page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/usersManagement.php) is where all the website users can be managed.
 
 **UI15: Search Results**
+
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
 ![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/search_desktop.jpg) | ![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/search_mobile.jpg)
