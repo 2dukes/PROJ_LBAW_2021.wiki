@@ -1,7 +1,7 @@
-#### TasteBuds
+#### TasteBuds Wiki
 
 [Home](./Home)
 
-**Components**
+**Component Documents**
 
 [ER: Requirements Specification Component](./ER:-Requirements-Specification-Component)
