@@ -4,7 +4,7 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artefact goals.
+This artefact contains the Conceptual Domain Model which is the UML class diagram for the relational database that depicts the relationships between the entities of the domain.
 
 ### 1. Class diagram
 
