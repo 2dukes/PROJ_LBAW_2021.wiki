@@ -8,7 +8,7 @@ This artefact contains the Conceptual Domain Model that will be used by the data
 
 ### 1. Class Diagram
 
-![](https://i.imgur.com/wfHJsBd.png)
+![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/ebd/class_diagram.jpg)
 
 **Figure 29:** UML Class Diagram
 
