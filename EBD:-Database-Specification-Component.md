@@ -4,66 +4,961 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 
 ## A4: Conceptual Data Model
 
-This artefact contains the Conceptual Domain Model which is the UML class diagram for the relational database that depicts the relationships between the entities of the domain.
+This artefact contains the Conceptual Domain Model that will be used by the database. which is the UML class diagram for the relational database that depicts the relationships between the entities of the domain.
 
-### 1. Class diagram
+### 1. Class Diagram
 
-<!-- > UML class diagram containing the classes, associations, multiplicity and roles.  
-> For each class, the attributes, associations and constraints are included in the class diagram. -->
+![](https://i.imgur.com/wfHJsBd.png)
 
-![Class Diagram](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/ebd/class_diagram.jpg)
-
-### 2. Additional Business Rules
-
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+**Figure 29:** UML Class Diagram
 
 ---
 
-## A5: Relational Schema, validation and schema refinement
+## A5: Relational schema, validation and schema refinement
 
-> Brief presentation of the artefact goals.
+This artefact contains the Relational Schema which depicts the relations in the way they will be represented in the database, as well as its validation and refinement.
 
 ### 1. Relational Schema
+    
+<!-- Object-Oriented Generalization (user, member, admin)-->
+<!-- R01                 | user(<ins>id</ins>, email **UK NN**, password **NN**, name **NN**, username **UK NN**) -->
+<!-- Rxx                 notification(<ins>id</ins>, read **NN**, timestamp **DF NOW**) -->
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
-> Relation schemas are specified in the compact notation:
+Relation Reference  | Relation Compact Notation   
+------------------- | ---------------------------------
+R01                 | frequently_asked_question(<ins>id</ins>, question **NN**, answer **NN**)
+R02                 | unit(<ins>id</ins>, name **NN**)
+R03                 | conversion((<ins>unit_1</ins> **NN**, <ins>unit_2</ins> **NN**) &#x2192; unit, factor) 
+R04                 | ingredient_recipe(<ins>id_recipe</ins> &#x2192; recipe, <ins>ingredient_id</ins> &#x2192; ingredient, unit_id &#x2192; unit, quantity **CK >= 0**)
+R05                 | ingredient(<ins>id</ins>, name **NN**)
+R06                 | tag(<ins>id</ins>, name **NN**)
+R07                 | tag_recipe(<ins>id_tag</ins> &#x2192; tag, <ins>id_recipe</ins> &#x2192; recipe)
+R08                 | category(<ins>id</ins>, name **NN**)
+R09                 | step(<ins>id</ins>, name **NN**, description, id_recipe &#x2192; recipe)
+R10                 | recipe(<ins>id</ins>, name **NN**, difficulty, description, servings **CK > 0**, preparation_time **CK >= 0**, cooking_time **CK >= 0**, additional_time **CK >= 0**, visibility **NN**, creation_time **DF NOW**, id_member &#x2192; member **NN**, id_category &#x2192; category, id_group &#x2192; group, score)
+R11                 | favourite(<ins>id_recipe</ins> &#x2192; recipe, <ins>id_member</ins> &#x2192; member)
+R12                 | group(<ins>id</ins>, name **NN**, description, visibility **NN**) 
+R13                 | group_moderator(<ins>id_member</ins> &#x2192; member, <ins>id_group</ins> &#x2192; group)
+R14                 | group_member(<ins>id_member</ins> &#x2192; member, <ins>id_group</ins> &#x2192; group)
+R15                 | group_request(<ins>id_member</ins> &#x2192; member, <ins>id_group</ins> &#x2192; group, state **NN**, timestamp **DF NOW**)
+R16                 | admin(<ins>id</ins>, email **UK NN**, password **NN**, name **NN**, username **UK NN**)
+R17                 | member(<ins>id</ins>, email **UK NN**, password **NN**, name **NN**, username **UK NN**, city, bio, visibility **NN DF false**, is_banned **NN DF false**, country_id &#x2192; country, score)
+R18                 | following((<ins>id_following</ins> **NN**, <ins>id_followed</ins> **NN**) &#x2192; member, state **NN**, timestamp **DF NOW**)
+R19                 | country(<ins>id</ins>, abbreviation **NN**, name **NN**)
+R20                 | message(<ins>id</ins>, text **NN**, read **NN DF false**, timestamp **DF NOW**, (id_receiver **NN**, id_sender **NN**) &#x2192; member)
+R21                 | comment(<ins>id</ins>, text **NN**, rating **CK value >= 1 && value <= 5**, post_time **DF NOW**, id_member &#x2192; member **NN**, id_recipe &#x2192; recipe **NN**)
+R22                 | answer((<ins>id_comment</ins>, father_comment **NN**) &#x2192; comment)
+R23                 | comment_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF NOW**, id_receiver &#x2192; member **NN**, id_comment &#x2192; comment **NN**)
+R24                 | delete_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF NOW**, id_receiver &#x2192; member **NN**, name_recipe **NN**)
+R25                 | favourite_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF NOW**, (id_receiver **NN**, id_caused_by **NN**) &#x2192; member, id_recipe &#x2192; recipe **NN**)
+R26                 | comment_report(<ins>id</ins>, id_reporter &#x2192; member **NN**, reason **NN**, active **NN**, id_comment &#x2192; comment **NN**)
+R27                 | recipe_report(<ins>id</ins>, id_reporter &#x2192; member **NN**, reason **NN**, active **NN**, id_recipe &#x2192; recipe **NN**)
 
-| Relation reference | Relation Compact Notation |
-|--------------------|---------------------------|
-| R01 | Table1(**id**, attribute NN) |
-| R02 | Table2(**id**, attribute → Table1 NN) |
-| R03 | Table3(**id1**, id2 → Table2, attribute UK NN) |
-| R04 | Table4((**id1**, **id2**) → Table3, id3, attribute CK attribute > 0) |
+
+
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:
+Domain Name         | Domain Specification   
+------------------- | ---------------------------------
+NOW                 | DATE DEFAULT now()
+Difficulty          | ENUM('easy','medium','hard','very hard')
+State               | ENUM('pending','accepted','refused')
 
-| Domain Name | Domain Specification |
-|-------------|----------------------|
-| Today | DATE DEFAULT CURRENT_DATE |
-| Priority | ENUM ('High', 'Medium', 'Low') |
 
-### 3. Schema validation
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R01 </strong>(tableName)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0101</td>
+      <td>G</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
 
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
+### 3. Schema Validation
 
-| **TABLE R01** | User |
-|---------------|------|
-| **Keys** | { id }, { email } |
-| **Functional Dependencies:** |  |
-| FD0101 | id → {email, name} |
-| FD0102 | email → {id, name} |
-| ... | ... |
-| **NORMAL FORM** | BCNF |
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R01 </strong>(frequently_asked_question)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0101</td>
+      <td>{id} &#x2192; {question, answer}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
-> Justification of the BCNF.
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R02 </strong>(unit)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0201</td>
+      <td>{id} &#x2192; {name}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
 
-### 4. SQL Code
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R03 </strong>(conversion)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {unit1, unit2}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0301</td>
+      <td>{unit1, unit2} &#x2192; {factor}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
 
-> SQL code necessary to build (and rebuild) the database.  
-> This code should also be included in the group's git repository as an SQL script, and a link include here.
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R04 </strong>(ingredient_recipe)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_recipe, ingredient_id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0401</td>
+      <td>{id_recipe, ingredient_id} &#x2192; {unit_id, quantity}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R05 </strong>(ingredient)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0501</td>
+      <td>{id} &#x2192; {name}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R06 </strong>(tag)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0601</td>
+      <td>{id} &#x2192; {name}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R07 </strong>(tag_recipe)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_tag, id_recipe}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td colspan="2">(none)</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R08 </strong>(category)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0801</td>
+      <td>{id} &#x2192; {name}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R09 </strong>(step)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD0901</td>
+      <td>{id} &#x2192; {name, description, id_recipe}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R10 </strong>(recipe)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1001</td>
+      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R11 </strong>(favourite)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_recipe, id_member}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1101</td>
+      <td></td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R12 </strong>(group)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1201</td>
+      <td>{id} &#x2192; {name, description, visibility}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R13 </strong>(group_moderator)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_member, id_group}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td colspan="2">(none)</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R14 </strong>(group_member)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_member, id_group}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td colspan="2">(none)</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R15 </strong>(group_request)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_member, id_group}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1501</td>
+      <td>{id_member, id_group} &#x2192; {state, timestamp}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R16 </strong>(admin)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}, {username}, {email}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1601</td>
+      <td>{id} &#x2192; {email, password, name, username}</td>
+  </tr>
+  <tr>
+      <td>FD1602</td>
+      <td>{username} &#x2192; {id, email, password, name}</td>
+  </tr>
+  <tr>
+      <td>FD1603</td>
+      <td>{email} &#x2192; {id, password, name, username}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>?</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R17 </strong>(member)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}, {username}, {email}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1701</td>
+      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id}</td>
+  </tr>
+  <tr>
+      <td>FD1702</td>
+      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id}</td>
+  </tr>
+  <tr>
+      <td>FD1703</td>
+      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>?</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R18 </strong>(following)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_following, id_followed}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1801</td>
+      <td>{id_following, id_followed} &#x2192; {state, timestamp}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R19 </strong>(country)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD1901</td>
+      <td>{id} &#x2192; {abbreviation, name}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R20 </strong>(message)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2001</td>
+      <td>{id} &#x2192; {read, timestamp, id_receiver, id_sender}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R21 </strong>(comment)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2101</td>
+      <td>{id} &#x2192; {text, rating, post_time, id_member, id_recipe}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R22 </strong>(answer)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id_comment}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2201</td>
+      <td>{id_comment} &#x2192; {father_comment}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R23</strong> (comment_notification)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2301</td>
+      <td>{id} &#x2192; {read, timestamp, id_receiver, id_comment}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R24 </strong>(delete_notification)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2401</td>
+      <td> {id} &#x2192; {read, timestamp, id_receiver, name_recipe}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R25 </strong>(favourite_notification)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2501</td>
+      <td> {id} &#x2192; {read, timestamp, id_receiver, id_caused_by, id_recipe}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R26 </strong>(comment_report)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2601</td>
+      <td> {id} &#x2192; {id_reporter, reason, active, id_comment}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+      <td colspan="2"><strong>Table R27 </strong>(recipe_report)</td>
+  </tr>
+  <tr>
+      <td colspan="2"><strong>Keys: </strong> {id}</td>
+  </tr>
+  <tr>
+      <th colspan="2">Functional Dependencies</th>
+  </tr>
+  <tr>
+      <td>FD2701</td>
+      <td> {id} &#x2192; {comment_report, reason, active, id_recipe}</td>
+  </tr>
+  <tr>
+      <th>Normal Form</th>
+      <td>BCNF</td>
+  </tr>
+</table>
+
+*Changes required; Justification of the BCNF*
+
+### SQL code
+The SQL file can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/script.pgsql).
+```sql
+DROP SCHEMA IF EXISTS public CASCADE;
+CREATE SCHEMA public;
+
+CREATE DOMAIN "datetime" 
+AS timestamp with time zone 
+DEFAULT now()
+NOT NULL;
+
+CREATE TYPE Difficulty AS ENUM (
+    'easy',
+    'medium',
+    'hard',
+    'very hard'
+);
+
+CREATE TYPE State AS ENUM (
+    'pending',
+    'accepted',
+    'rejected'
+);
+
+CREATE TABLE tb_group (
+    id serial,
+    name text NOT NULL,
+    description text NOT NULL,
+    visibility boolean NOT NULL,
+
+    CONSTRAINT group_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_country (
+    id serial,
+    abbreviation text NOT NULL,
+    name text NOT NULL,
+
+    CONSTRAINT country_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_member (
+    id serial,
+    email text UNIQUE NOT NULL,
+    password text NOT NULL,
+    name text NOT NULL,
+    username text UNIQUE NOT NULL,
+    city text,
+    bio text,
+    visibility boolean DEFAULT FALSE NOT NULL,
+    is_banned boolean DEFAULT FALSE NOT NULL,
+    country_id integer NOT NULL,
+    score real,
+
+    CONSTRAINT member_PK PRIMARY KEY (id),
+    CONSTRAINT member_country_FK FOREIGN KEY (country_id) REFERENCES "tb_country" ON DELETE SET NULL ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_ingredient (
+    id serial,
+    name text NOT NULL,
+
+    CONSTRAINT ingredient_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_frequently_asked_question (
+    id serial,
+    question text NOT NULL,
+    answer text NOT NULL,
+
+    CONSTRAINT frequently_asked_question_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_unit (
+    id serial,
+    name text NOT NULL,
+
+    CONSTRAINT unit_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_conversion (
+    unit_1 integer NOT NULL,
+    unit_2 integer NOT NULL,
+
+    CONSTRAINT conversion_PK PRIMARY KEY (unit_1, unit_2),
+    CONSTRAINT unit_1_FK FOREIGN KEY (unit_1) REFERENCES "tb_unit" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT unit_2_FK FOREIGN KEY (unit_2) REFERENCES "tb_unit" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_category (
+    id serial,
+    name text NOT NULL,
+
+    CONSTRAINT category_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_recipe (
+    id serial,
+    name text NOT NULL,
+    difficulty Difficulty NOT NULL,
+    description text,
+    servings integer,
+    preparation_time integer,
+    cooking_time integer,
+    additional_time integer,
+    visibility boolean NOT NULL,
+    creation_time datetime NOT NULL,
+    id_member integer NOT NULL,
+    id_category integer,
+    id_group integer,
+    score real,
+
+    CONSTRAINT recipe_PK PRIMARY KEY (id),
+    CONSTRAINT id_member_FK1 FOREIGN KEY (id_member) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_category_FK FOREIGN KEY (id_category) REFERENCES "tb_category" (id) ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT id_group_FK FOREIGN KEY (id_group) REFERENCES "tb_group" (id) ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT servings_CK CHECK (servings > 0),
+    CONSTRAINT preparation_time_CK CHECK (preparation_time >= 0),
+    CONSTRAINT cooking_time_CK CHECK (cooking_time >= 0),
+    CONSTRAINT additional_time_CK CHECK (additional_time >= 0)
+);
+
+CREATE TABLE tb_ingredient_recipe (
+    recipe_id integer NOT NULL,
+    ingredient_id integer NOT NULL,
+    unit_id integer NOT NULL,
+    quantity real,
+
+    CONSTRAINT ingredient_recipe_PK PRIMARY KEY (recipe_id, ingredient_id),
+    CONSTRAINT recipe_id_FK FOREIGN KEY (recipe_id) REFERENCES "tb_recipe" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT ingredient_id_FK FOREIGN KEY (ingredient_id) REFERENCES "tb_ingredient" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT non_negative_quantity CHECK (quantity >= 0)
+);
+
+CREATE TABLE tb_tag (
+    id serial,
+    name text NOT NULL,
+
+    CONSTRAINT tag_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_tag_recipe (
+    id_tag integer NOT NULL,
+    id_recipe integer NOT NULL,
+
+    CONSTRAINT tag_recipe_PK PRIMARY KEY (id_tag, id_recipe),
+    CONSTRAINT id_tag_FK FOREIGN KEY (id_tag) REFERENCES "tb_tag" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_recipe_FK FOREIGN KEY (id_recipe) REFERENCES "tb_recipe" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_step (
+    id serial,
+    name text NOT NULL,
+    description text,
+    id_recipe integer NOT NULL,
+
+    CONSTRAINT step_PK PRIMARY KEY (id),
+    CONSTRAINT id_recipe_PK FOREIGN KEY (id_recipe) REFERENCES "tb_recipe" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_favourite (
+    id_recipe integer NOT NULL,
+    id_member integer NOT NULL,
+
+    CONSTRAINT favourite_PK PRIMARY KEY (id_recipe, id_member),
+    CONSTRAINT id_recipe_FK FOREIGN KEY (id_recipe) REFERENCES "tb_recipe" ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_member_FK FOREIGN KEY (id_member) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_group_moderator (
+    id_member integer NOT NULL,
+    id_group integer NOT NULL,
+
+    CONSTRAINT group_moderator_PK PRIMARY KEY (id_member, id_group),
+    CONSTRAINT id_member_FK FOREIGN KEY (id_member) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_group_FK1 FOREIGN KEY (id_group) REFERENCES "tb_group" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_group_member (
+    id_member integer NOT NULL,
+    id_group integer NOT NULL,
+
+    CONSTRAINT group_member_PK PRIMARY KEY (id_member, id_group),
+    CONSTRAINT id_member_FK FOREIGN KEY (id_member) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_group_FK FOREIGN KEY (id_group) REFERENCES "tb_group" ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_group_request (
+    id_member integer,
+    id_group integer,
+    state State NOT NULL,
+    timestamp datetime,
+
+    CONSTRAINT group_request_PK PRIMARY KEY (id_member, id_group),
+    CONSTRAINT id_member_FK FOREIGN KEY (id_member) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_group_FK FOREIGN KEY (id_group) REFERENCES "tb_group" ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_admin (
+    id serial,
+    email text UNIQUE NOT NULL,
+    password text NOT NULL,
+    name text NOT NULL,
+    username text UNIQUE NOT NULL,
+
+    CONSTRAINT admin_PK PRIMARY KEY (id)
+);
+
+CREATE TABLE tb_following (
+    id_following integer NOT NULL,
+    id_followed integer NOT NULL,
+
+    CONSTRAINT following_diff_CK CHECK (id_following <> id_followed),
+    CONSTRAINT following_PK PRIMARY KEY (id_following, id_followed),
+    CONSTRAINT following_following_FK FOREIGN KEY (id_following) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT following_followed_FK FOREIGN KEY (id_followed) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_message (
+    id serial,
+    text text NOT NULL,
+    read boolean DEFAULT FALSE NOT NULL,
+    timestamp datetime,
+    id_receiver integer NOT NULL,
+    id_sender integer NOT NULL,
+
+    CONSTRAINT message_PK PRIMARY KEY (id),
+    CONSTRAINT message_receiver_FK FOREIGN KEY (id_receiver) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT message_sender_FK FOREIGN KEY (id_sender) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_comment (
+    id serial,
+    text text NOT NULL,
+    rating integer,
+    post_time datetime,
+    id_member integer NOT NULL,
+    id_recipe integer NOT NULL,
+
+    CONSTRAINT comment_PK PRIMARY KEY (id),
+    CONSTRAINT comment_member_FK FOREIGN KEY (id_member) REFERENCES "tb_member" ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT comment_recipe_FK FOREIGN KEY (id_recipe) REFERENCES "tb_recipe" ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT comment_rating_CK CHECK (rating IS NULL OR (rating >= 1 AND rating <= 5))
+);
+
+CREATE TABLE tb_answer (
+    id_comment integer,
+    father_comment integer NOT NULL,
+
+    CONSTRAINT answer_PK PRIMARY KEY (id_comment),
+    CONSTRAINT id_comment_FK FOREIGN KEY (id_comment) REFERENCES "tb_comment" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT father_comment_FK FOREIGN KEY (father_comment) REFERENCES "tb_comment" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_comment_notification (
+    id serial,
+    read boolean DEFAULT FALSE NOT NULL,
+    timestamp datetime,
+    id_receiver integer NOT NULL,
+    id_comment integer NOT NULL,
+
+    CONSTRAINT comment_notification_PK PRIMARY KEY (id),
+    CONSTRAINT id_receiver_FK FOREIGN KEY (id_receiver) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_comment_FK FOREIGN KEY (id_comment) REFERENCES "tb_comment" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_delete_notification (
+    id serial,
+    read boolean DEFAULT FALSE NOT NULL,
+    timestamp datetime,
+    id_receiver integer NOT NULL,
+    name_recipe text NOT NULL,
+
+    CONSTRAINT delete_notification_PK PRIMARY KEY (id),
+    CONSTRAINT id_receiver_FK FOREIGN KEY (id_receiver) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_favourite_notification (
+    id serial,
+    read boolean DEFAULT FALSE NOT NULL,
+    timestamp datetime,
+    id_receiver integer NOT NULL,
+    id_caused_by integer NOT NULL,
+    id_recipe integer NOT NULL,
+
+    CONSTRAINT favourite_notification_PK PRIMARY KEY (id),
+    CONSTRAINT id_receiver_FK FOREIGN KEY (id_receiver) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_caused_by_FK FOREIGN KEY (id_caused_by) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_recipe_FK FOREIGN KEY (id_recipe) REFERENCES "tb_recipe" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT not_same_user_CK CHECK (id_receiver <> id_caused_by)
+);
+
+CREATE TABLE tb_comment_report (
+    id serial,
+    id_reporter integer NOT NULL,
+    reason text NOT NULL,
+    active text NOT NULL,
+    id_comment integer NOT NULL,
+
+    CONSTRAINT comment_report_PK PRIMARY KEY (id),
+    CONSTRAINT id_reporter_FK FOREIGN KEY (id_reporter) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_comment_FK FOREIGN KEY (id_comment) REFERENCES "tb_comment" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE tb_recipe_report (
+    id serial,
+    id_reporter integer NOT NULL,
+    reason text NOT NULL,
+    active text NOT NULL,
+    id_recipe integer NOT NULL,
+
+    CONSTRAINT recipe_report_PK PRIMARY KEY (id),
+    CONSTRAINT id_reporter_FK FOREIGN KEY (id_reporter) REFERENCES "tb_member" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_recipe_FK FOREIGN KEY (id_recipe) REFERENCES "tb_recipe" (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+```
 
 ---
 
