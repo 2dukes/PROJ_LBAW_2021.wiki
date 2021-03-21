@@ -14,16 +14,6 @@ This artefact contains the Conceptual Domain Model that will be used by the data
 
 ---
 
-## A4: Conceptual Data Model
-
-This artefact contains the Conceptual Domain Model that will be used by the database. which is the UML class diagram for the relational database that depicts the relationships between the entities of the domain.
-
-### 1. Class Diagram
-
-![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/ebd/class_diagram.jpg)
-
-**Figure 29:** UML Class Diagram
-
 ## A5: Relational schema, validation and schema refinement
 
 This artefact contains the Relational Schema which depicts the relations in the way they will be represented in the database, as well as its validation and refinement. Finally it also includes the SQL schema script.
