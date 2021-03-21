@@ -260,11 +260,11 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD1001</td>
-      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group, <i>score</i>}</td>
+      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
-      <td>?</td>
+      <td>BCNF</td>
   </tr>
 </table>
 
@@ -406,19 +406,19 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD1701</td>
-      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id, <i>score</i>}</td>
+      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id}</td>
   </tr>
   <tr>
       <td>FD1702</td>
-      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id, <i>score</i>}</td>
+      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id}</td>
   </tr>
   <tr>
       <td>FD1703</td>
-      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id, <i>score</i>}</td>
+      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
-      <td>?</td>
+      <td>BCNF</td>
   </tr>
 </table>
 
@@ -554,7 +554,7 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD2401</td>
-      <td> {id} &#x2192; {read, timestamp, id_receiver, name_recipe}</td>
+      <td>{id} &#x2192; {read, timestamp, id_receiver, name_recipe}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
@@ -574,7 +574,7 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD2501</td>
-      <td> {id} &#x2192; {read, timestamp, id_receiver, id_caused_by, id_recipe}</td>
+      <td>{id} &#x2192; {read, timestamp, id_receiver, id_caused_by, id_recipe}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
@@ -594,7 +594,7 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD2601</td>
-      <td> {id} &#x2192; {id_reporter, reason, active, id_comment}</td>
+      <td>{id} &#x2192; {id_reporter, reason, active, id_comment}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
@@ -614,7 +614,7 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD2701</td>
-      <td> {id} &#x2192; {comment_report, reason, active, id_recipe}</td>
+      <td>{id} &#x2192; {comment_report, reason, active, id_recipe}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
@@ -622,7 +622,7 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
 </table>
 
-*Changes required; Justification of the BCNF*
+As all relations' normal form is the BCNF no changes were required and the schema's normal form is BCNF. 
 
 ### 4. SQL code
 The SQL file can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/script.pgsql).
