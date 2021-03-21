@@ -14,7 +14,7 @@ This artefact contains the Conceptual Domain Model that will be used by the data
 
 ---
 
-## A5: Relational schema, validation and schema refinement
+## A5: Relational Schema, Validation and Schema Refinement
 
 This artefact contains the Relational Schema which depicts the relations in the way they will be represented in the database, as well as its validation and refinement. Finally it also includes the SQL schema script.
 
