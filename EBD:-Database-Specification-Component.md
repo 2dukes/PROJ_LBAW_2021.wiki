@@ -1052,8 +1052,12 @@ Changes made to the first submission:
 
 ---
 
-GROUP21gg, DD/MM/2021
+GROUP2135, DD/MM/YY
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+Alexandre Abreu, up201800168@fe.up.pt (Editor)
+
+Rafael Cristino, up201806680@fe.up.pt
+
+Rui Pinto, up201806441@fe.up.pt
+
+Tiago Gomes, up201806658@fe.up.pt
