@@ -14,6 +14,16 @@ This artefact contains the Conceptual Domain Model that will be used by the data
 
 ---
 
+## A4: Conceptual Data Model
+
+This artefact contains the Conceptual Domain Model that will be used by the database. which is the UML class diagram for the relational database that depicts the relationships between the entities of the domain.
+
+### 1. Class Diagram
+
+![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/ebd/class_diagram.jpg)
+
+**Figure 29:** UML Class Diagram
+
 ## A5: Relational schema, validation and schema refinement
 
 This artefact contains the Relational Schema which depicts the relations in the way they will be represented in the database, as well as its validation and refinement. Finally it also includes the SQL schema script.
@@ -74,7 +84,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0101</td>
@@ -96,7 +106,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0101</td>
@@ -116,7 +126,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0201</td>
@@ -136,7 +146,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {unit1, unit2}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0301</td>
@@ -156,7 +166,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_recipe, ingredient_id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0401</td>
@@ -176,7 +186,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0501</td>
@@ -196,7 +206,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0601</td>
@@ -216,7 +226,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_tag, id_recipe}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td colspan="2">(none)</td>
@@ -235,7 +245,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0801</td>
@@ -255,7 +265,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD0901</td>
@@ -275,7 +285,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1001</td>
@@ -295,7 +305,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_recipe, id_member}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1101</td>
@@ -315,7 +325,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1201</td>
@@ -335,7 +345,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_member, id_group}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td colspan="2">(none)</td>
@@ -354,7 +364,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_member, id_group}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td colspan="2">(none)</td>
@@ -373,7 +383,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_member, id_group}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1501</td>
@@ -393,7 +403,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}, {username}, {email}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1601</td>
@@ -421,7 +431,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}, {username}, {email}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1701</td>
@@ -449,7 +459,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_following, id_followed}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1801</td>
@@ -469,7 +479,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD1901</td>
@@ -489,7 +499,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2001</td>
@@ -509,7 +519,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2101</td>
@@ -529,7 +539,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id_comment}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2201</td>
@@ -549,7 +559,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2301</td>
@@ -569,7 +579,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2401</td>
@@ -589,7 +599,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2501</td>
@@ -609,7 +619,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2601</td>
@@ -629,7 +639,7 @@ State               | ENUM('pending','accepted','refused')
       <td colspan="2"><strong>Keys: </strong> {id}</td>
   </tr>
   <tr>
-      <th colspan="2">Functional Dependencies</strong></td>
+      <td colspan="2"><strong>Functional Dependencies</strong></td>
   </tr>
   <tr>
       <td>FD2701</td>
