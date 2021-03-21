@@ -65,27 +65,6 @@ NOW                 | DATE DEFAULT now()
 Difficulty          | ENUM('easy','medium','hard','very hard')
 State               | ENUM('pending','accepted','refused')
 
-
-<table>
-  <tr>
-      <td colspan="2"><strong>Table R01 </strong>(tableName)</td>
-  </tr>
-  <tr>
-      <td colspan="2"><strong>Keys: </strong> {}</td>
-  </tr>
-  <tr>
-      <td colspan="2"><strong>Functional Dependencies</strong></td>
-  </tr>
-  <tr>
-      <td>FD0101</td>
-      <td>G</td>
-  </tr>
-  <tr>
-      <td><strong>Normal Form</strong></td>
-      <td>BCNF</td>
-  </tr>
-</table>
-
 ### 3. Schema Validation
 
 <table>
@@ -279,11 +258,11 @@ State               | ENUM('pending','accepted','refused')
   </tr>
   <tr>
       <td>FD1001</td>
-      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group}</td>
+      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group, *score ?*}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
-      <td>BCNF</td>
+      <td>?</td>
   </tr>
 </table>
 
@@ -409,7 +388,7 @@ State               | ENUM('pending','accepted','refused')
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
-      <td>?</td>
+      <td>BCNF</td>
   </tr>
 </table>
 
@@ -425,15 +404,15 @@ State               | ENUM('pending','accepted','refused')
   </tr>
   <tr>
       <td>FD1701</td>
-      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id}</td>
+      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id, *score ?*}</td>
   </tr>
   <tr>
       <td>FD1702</td>
-      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id}</td>
+      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id, *score ?*}</td>
   </tr>
   <tr>
       <td>FD1703</td>
-      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id}</td>
+      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id, *score ?*}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
