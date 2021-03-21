@@ -19,10 +19,8 @@ This artefact contains the Conceptual Domain Model that will be used by the data
 This artefact contains the Relational Schema which depicts the relations in the way they will be represented in the database, as well as its validation and refinement. Finally it also includes the SQL schema script.
 
 ### 1. Relational Schema
-    
-<!-- Object-Oriented Generalization (user, member, admin)-->
-<!-- R01                 | user(<ins>id</ins>, email **UK NN**, password **NN**, name **NN**, username **UK NN**) -->
-<!-- Rxx                 notification(<ins>id</ins>, read **NN**, timestamp **DF NOW**) -->
+
+Relation schemas are described in the compact notation: 
 
 Relation Reference  | Relation Compact Notation   
 ------------------- | ---------------------------------
@@ -54,10 +52,12 @@ R25                 | favourite_notification(<ins>id</ins>, read **NN DF false**
 R26                 | comment_report(<ins>id</ins>, id_reporter &#x2192; member **NN**, reason **NN**, active **NN**, id_comment &#x2192; comment **NN**)
 R27                 | recipe_report(<ins>id</ins>, id_reporter &#x2192; member **NN**, reason **NN**, active **NN**, id_recipe &#x2192; recipe **NN**)
 
-
+where UK means UNIQUE KEY, NN means NOT NULL, DF means DEFAULT and CK means CHECK.
 
 
 ### 2. Domains
+
+Specification of additional domains: 
 
 Domain Name         | Domain Specification   
 ------------------- | ---------------------------------
@@ -66,6 +66,8 @@ Difficulty          | ENUM('easy','medium','hard','very hard')
 State               | ENUM('pending','accepted','refused')
 
 ### 3. Schema Validation
+
+Identification of all functional dependencies to achieve the normalization of all relation schemas. 
 
 <table>
   <tr>
@@ -258,7 +260,7 @@ State               | ENUM('pending','accepted','refused')
   </tr>
   <tr>
       <td>FD1001</td>
-      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group, *score ?*}</td>
+      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group, <i>score</i>}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
@@ -404,15 +406,15 @@ State               | ENUM('pending','accepted','refused')
   </tr>
   <tr>
       <td>FD1701</td>
-      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id, *score ?*}</td>
+      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id, <i>score</i>}</td>
   </tr>
   <tr>
       <td>FD1702</td>
-      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id, *score ?*}</td>
+      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id, <i>score</i>}</td>
   </tr>
   <tr>
       <td>FD1703</td>
-      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id, *score ?*}</td>
+      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id, <i>score</i>}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
