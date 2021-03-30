@@ -1039,11 +1039,11 @@ else is private
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>hundreds per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
     tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time, 
@@ -1058,8 +1058,6 @@ WHERE id_member = $memberId AND id_group IS NULL;
 
 ---
 
-<!--#### 20: Recipes of category-->
-
 <table>
   <tr>
       <td><strong>Query</strong></td>
@@ -1071,11 +1069,11 @@ WHERE id_member = $memberId AND id_group IS NULL;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>hundreds per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_recipe.id
 FROM tb_recipe
 JOIN tb_category ON tb_recipe.id_category = tb_category.id
@@ -1083,8 +1081,6 @@ WHERE tb_category.id = $categoryId;
 ```
 
 ---
-
-<!-- #### 24 - Get feed recipes -->
 
 <table>
   <tr>
@@ -1097,11 +1093,11 @@ WHERE tb_category.id = $categoryId;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>hundreds per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
 JOIN tb_member ON tb_recipe.id_member = tb_member.id
@@ -1118,8 +1114,6 @@ LIMIT 5;
 
 ---
 
-<!--#### Filter by date-->
-
 <table>
   <tr>
       <td><strong>Query</strong></td>
@@ -1131,11 +1125,11 @@ LIMIT 5;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
@@ -1152,8 +1146,6 @@ ORDER BY creation_time DESC;
 
 ---
 
-<!--#### Filter by difficulty-->
-
 <table>
   <tr>
       <td><strong>Query</strong></td>
@@ -1165,11 +1157,11 @@ ORDER BY creation_time DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
@@ -1186,8 +1178,6 @@ ORDER BY creation_time DESC;
 
 ---
 
-<!--#### Filter by rating-->
-
 <table>
   <tr>
       <td><strong>Query</strong></td>
@@ -1199,11 +1189,11 @@ ORDER BY creation_time DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
@@ -1220,8 +1210,6 @@ ORDER BY creation_time DESC;
 
 ---
 
-<!--#### 3 - Recipe information (tags, category, ingredients, units, steps, comments, etc.)-->
-
 <table>
   <tr>
       <td><strong>Query</strong></td>
@@ -1233,11 +1221,11 @@ ORDER BY creation_time DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_recipe.name, tb_recipe.description, tb_recipe.servings, tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
     tb_recipe.creation_time, coalesce(tb_recipe.score, 0) AS score, tb_member.name AS member_name, tb_member.username AS member_username, tb_category.name AS category,
     (SELECT COUNT(*) FROM tb_comment WHERE id_recipe = $recipeId AND rating IS NOT NULL) AS number_ratings
@@ -1260,11 +1248,11 @@ WHERE (tb_recipe.id = $recipeId AND tb_recipe.visibility = TRUE) OR (tb_recipe.i
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Tags
 
 SELECT tb_tag.id, tb_tag.name
@@ -1287,11 +1275,11 @@ WHERE tb_recipe.id = $recipeId; -- $recipeId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Ingredients
 
 SELECT tb_ingredient.id, tb_ingredient.name, tb_ingredient_recipe.quantity, tb_unit.name
@@ -1315,11 +1303,11 @@ WHERE tb_recipe.id = $recipeId; -- $recipeId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Steps
 
 SELECT tb_step.id, tb_step.name, tb_step.description
@@ -1341,11 +1329,11 @@ WHERE tb_recipe.id = $recipeId; -- $recipeId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Comments
 
 SELECT tb_comment.id, tb_comment.text, comment_elapsed_time(tb_comment.post_time), tb_answer.father_comment, tb_member.name, tb_member.id
@@ -1368,11 +1356,11 @@ WHERE tb_comment.id_recipe = $recipeId; -- $recipeId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td>magnitude per time</td>
+      <td>thousands per day</td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Reviews
 
 SELECT tb_comment.id, tb_comment.text, tb_comment.rating, comment_elapsed_time(tb_comment.post_time)
@@ -1382,8 +1370,6 @@ WHERE tb_comment.rating IS NOT NULL AND tb_recipe.id = $recipeId; -- $recipeId
 ```
 
 ---
-
-<!--##### 6: Messages from two users-->
 
 <table>
   <tr>
@@ -1396,11 +1382,11 @@ WHERE tb_comment.rating IS NOT NULL AND tb_recipe.id = $recipeId; -- $recipeId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>hundreds per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT *
 FROM tb_message
 WHERE (id_receiver = $memberId1 AND id_sender = $memberId2) OR (id_receiver = $memberId2 AND id_sender = $memberId1)
@@ -1408,8 +1394,6 @@ ORDER BY timestamp DESC;
 ```
 
 ---
-
-<!--#### 26 - Get comment notifications-->
 
 <table>
   <tr>
@@ -1422,11 +1406,11 @@ ORDER BY timestamp DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens of thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_comment_notification.id, read, tb_comment_notification.timestamp
 FROM tb_comment_notification
 JOIN tb_comment ON tb_comment_notification.id_comment = tb_comment.id
@@ -1436,8 +1420,6 @@ WHERE tb_recipe.id_member = $userId;
 ```
 
 ---
-
-<!--#### 27 - Get delete notifications-->
 
 <table>
   <tr>
@@ -1450,11 +1432,11 @@ WHERE tb_recipe.id_member = $userId;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens of thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_delete_notification.id, read, name_recipe, tb_delete_notification.timestamp
 FROM tb_delete_notification
 JOIN tb_member ON tb_delete_notification.id_receiver = tb_member.id
@@ -1462,8 +1444,6 @@ WHERE tb_delete_notification.id_receiver = $userId;
 ```
 
 ---
-
-<!--#### 28 - Get favourite notifications-->
 
 <table>
   <tr>
@@ -1476,11 +1456,11 @@ WHERE tb_delete_notification.id_receiver = $userId;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens of thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_favourite_notification.id, read, tb_favourite_notification.timestamp, id_caused_by
 FROM tb_favourite_notification
 JOIN tb_recipe ON tb_favourite_notification.id_recipe = tb_recipe.id
@@ -1489,9 +1469,6 @@ WHERE tb_recipe.id_member = $userId;
 ```
 
 ---
-
-
-<!-- #### 1 - Member Information (Profile) -->
 
 <table>
   <tr>
@@ -1504,11 +1481,11 @@ WHERE tb_recipe.id_member = $userId;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_member.name, tb_member.username, tb_member.city, tb_member.bio, coalesce(tb_member.score, 0) AS score, tb_country.name AS country,
 (SELECT COUNT(*) FROM tb_recipe WHERE id_member = tb_member.id) AS number_recipes,
 (SELECT COUNT(*) FROM tb_following WHERE id_following = tb_member.id) AS number_following,
@@ -1531,12 +1508,12 @@ WHERE tb_member.id = $userId OR tb_member.username = $username; -- $userId or $u
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
 
-```sql
+```sql=
 -- Users following (Profile)
 
 SELECT tb_following.id_followed 
@@ -1557,11 +1534,11 @@ WHERE tb_following.id_following = $userId; -- $userId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- User Groups (Profile)
 
 SELECT tb_group.id, tb_group.name
@@ -1571,8 +1548,6 @@ WHERE tb_group_member.id_member = $userId; -- $userId
 ```
 
 ---
-
-<!--#### 2 - Group Information -->
 
 <table>
   <tr>
@@ -1585,11 +1560,11 @@ WHERE tb_group_member.id_member = $userId; -- $userId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_group.name, tb_group.description
 FROM tb_group
 WHERE tb_group.id = $groupId; -- $groupId
@@ -1608,11 +1583,11 @@ WHERE tb_group.id = $groupId; -- $groupId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Group Requests
 
 SELECT tb_group_request.state, tb_member.id, tb_member.name, tb_member.username
@@ -1634,11 +1609,11 @@ WHERE tb_group = $groupId; -- $groupId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Group Members
 
 SELECT tb_group_member.id_member, tb_member.username
@@ -1660,11 +1635,11 @@ WHERE tb_group = $groupId; -- $groupId
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
     tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time, -- TODO: visibility
     tb_recipe.creation_time, 
@@ -1678,8 +1653,6 @@ WHERE id_group = $id_group;
 
 ---
 
-<!-- #### 7 - Search [Recipes, Groups, Users, Categories] (FTS) -->
-
 <table>
   <tr>
       <td><strong>Query</strong></td>
@@ -1691,11 +1664,11 @@ WHERE id_group = $id_group;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens of thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- Recipes
 SELECT *, ts_rank(query_table._search, to_tsquery('simple', 'egg | beef')) AS "rank", _search
 FROM    (SELECT tb_recipe.id AS recipe_id , tb_recipe.name AS recipe_name, tb_member.id AS member_id, tb_member.name AS member_name,
@@ -1717,8 +1690,6 @@ ORDER BY "rank" DESC;
 
 ---
 
-<!-- #### Category FTS query -->
-
 <table>
   <tr>
       <td><strong>Query</strong></td>
@@ -1730,11 +1701,11 @@ ORDER BY "rank" DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens of thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT *, ts_rank("search", to_tsquery('english', 'Desserts')) AS "rank"
 FROM tb_category
 WHERE "search" @@ to_tsquery('english', 'Desserts')
@@ -1742,8 +1713,6 @@ ORDER BY "rank" DESC;
 ```
 
 ---
-
-<!--#### Member FTS query-->
 
 <table>
   <tr>
@@ -1756,11 +1725,11 @@ ORDER BY "rank" DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens of thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT *, ts_rank("search", to_tsquery('simple', 'Mihai | Searle')) AS "rank"
 FROM tb_member
 WHERE "search" @@ to_tsquery('simple', 'Mihai | Searle')
@@ -1768,8 +1737,6 @@ ORDER BY "rank" DESC;
 ```
 
 ---
-
-<!--#### Group FTS query-->
 
 <table>
   <tr>
@@ -1782,44 +1749,18 @@ ORDER BY "rank" DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens of thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 SELECT *, ts_rank("search", to_tsquery('english', 'Chef | Cook')) AS "rank"
 FROM tb_group
 WHERE "search" @@ to_tsquery('english', 'Chef | Cook')
 ORDER BY "rank" DESC;
 ```
 
-
-
 #### 1.3. Frequent Updates
-
-<!-- Most important updates (INSERT, UPDATE, DELETE) and their frequency.-->
-
-
-<!--
-
-<table>
-  <tr>
-      <td><strong>Query</strong></td>
-      <td><strong>UPDATE0</strong></td>
-  </tr>
-  <tr>
-      <td><strong>Description</strong></td>
-      <td>One sentence describing the main goal</td>
-  </tr>
-  <tr>
-      <td><strong>Frequency</strong></td>
-      <td>magnitude per time</td>
-  </tr>
-</table>
-
---->
-
-<!--#### 15: Create recipe-->
 
 <table>
   <tr>
@@ -1832,11 +1773,11 @@ ORDER BY "rank" DESC;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 INSERT INTO tb_recipe (name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category)
 VALUES ($title, $difficulty, $description, $servings, $preparation_time, $cooking_time, $additional_time, $visibility, $creation_time, $id_member, $id_category);
 ```
@@ -1854,11 +1795,11 @@ VALUES ($title, $difficulty, $description, $servings, $preparation_time, $cookin
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 INSERT INTO tb_step (name, description, id_recipe) VALUES ($step_name, $step_description, $id_recipe);
 ```
 
@@ -1875,11 +1816,12 @@ INSERT INTO tb_step (name, description, id_recipe) VALUES ($step_name, $step_des
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+
+```sql=
 INSERT INTO tb_tag_recipe (id_tag, id_recipe) VALUES ($id_tag, $id_recipe);
 ```
 
@@ -1896,17 +1838,15 @@ INSERT INTO tb_tag_recipe (id_tag, id_recipe) VALUES ($id_tag, $id_recipe);
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 INSERT INTO tb_ingredient_recipe (id_recipe, id_ingredient, id_unit, quantity) VALUES ($id_recipe, $id_ingredient, $id_unit, $quantity);
 ```
 
 ---
-
-<!--#### 13: Update recipe-->
 
 <table>
   <tr>
@@ -1919,11 +1859,11 @@ INSERT INTO tb_ingredient_recipe (id_recipe, id_ingredient, id_unit, quantity) V
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 UPDATE tb_recipe
 SET difficulty = $difficulty, description = $description, servings = $servings, preparation_time = $preparation_time, 
 cooking_time = $cooking_time, additional_time = $additional_time, 
@@ -1944,11 +1884,11 @@ WHERE id = $recipeId;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 UPDATE tb_step   -- may need to update steps, may be repeated as necessary
 SET name = $new_step_name, description = $new_step_description  
 WHERE id = $id_step_to_update;
@@ -1967,19 +1907,17 @@ WHERE id = $id_step_to_update;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>tens per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 UPDATE tb_ingredient_recipe  -- may need to update recipe ingredients, may be repeated as necessary
 SET id_unit = $new_id_unit, quantity = $new_quantity
 WHERE id_recipe = $id_recipe AND id_ingredient = $id_ingredient_to_update;
 ```
 
 ---
-
-<!--#### 19: Delete recipe-->
 
 <table>
   <tr>
@@ -1992,18 +1930,15 @@ WHERE id_recipe = $id_recipe AND id_ingredient = $id_ingredient_to_update;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>units per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 DELETE FROM tb_recipe WHERE id = $recipeId;   -- It should cascade to the steps, ingredient_recipes and comments
 ```
 
 ---
-
-
-<!--#### 21 - Create review -->
 
 <table>
   <tr>
@@ -2016,18 +1951,16 @@ DELETE FROM tb_recipe WHERE id = $recipeId;   -- It should cascade to the steps,
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 INSERT INTO tb_comment(text, rating, id_member, id_recipe) 
 VALUES($text, $rating, $id_member, $id_recipe);
 ```
 
 ---
-
-<!--#### 22 - Create comment-->
 
 <table>
   <tr>
@@ -2040,18 +1973,16 @@ VALUES($text, $rating, $id_member, $id_recipe);
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 INSERT INTO tb_comment (text, id_member, id_recipe)
 VALUES ($text, $id_member, $id_recipe);
 ```
 
 ---
-
-<!--#### 23 - Delete comment -->
 
 <table>
   <tr>
@@ -2064,18 +1995,16 @@ VALUES ($text, $id_member, $id_recipe);
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>hundreds per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 DELETE FROM tb_comment
 WHERE id = $commentId;
 ```
 
 ---
-
-<!--#### 25 - Send message-->
 
 <table>
   <tr>
@@ -2088,19 +2017,17 @@ WHERE id = $commentId;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 -- User A sends a message to the user B
 INSERT INTO tb_message (text, id_receiver, id_sender)
     VALUES ($text, $id_user_b, $id_user_a);
 ```
 
 ---
-
-<!--#### 29 - Update comment notification status-->
 
 <table>
   <tr>
@@ -2113,19 +2040,17 @@ INSERT INTO tb_message (text, id_receiver, id_sender)
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 UPDATE tb_comment_notification
 SET read = TRUE
 WHERE id = $idCommentNotification;
 ```
 
 ---
-
-<!--#### 30 - Update delete notification status-->
 
 <table>
   <tr>
@@ -2138,19 +2063,17 @@ WHERE id = $idCommentNotification;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 UPDATE tb_delete_notification
 SET read = TRUE
 WHERE id = $idDeleteNotification;
 ```
 
 ---
-
-<!--#### 31 - Update delete notification status-->
 
 <table>
   <tr>
@@ -2163,11 +2086,11 @@ WHERE id = $idDeleteNotification;
   </tr>
   <tr>
       <td><strong>Frequency</strong></td>
-      <td><i>TODO</i></td>
+      <td><i>thousands per day</i></td>
   </tr>
 </table>
 
-```sql
+```sql=
 UPDATE tb_favourite_notification
 SET read = TRUE
 WHERE id = $idFavouriteNotification;
