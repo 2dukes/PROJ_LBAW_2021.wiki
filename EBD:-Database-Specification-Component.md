@@ -26,29 +26,29 @@ Relation Reference  | Relation Compact Notation
 ------------------- | ---------------------------------
 R01                 | frequently_asked_question(<ins>id</ins>, question **NN**, answer **NN**)
 R02                 | unit(<ins>id</ins>, name **NN**)
-R03                 | conversion((<ins>unit_1</ins> **NN**, <ins>unit_2</ins> **NN**) &#x2192; unit, factor) 
+R03                 | conversion(<ins>unit_1</ins> &#x2192; unit **NN** , <ins>unit_2</ins> &#x2192; unit **NN** , factor) 
 R04                 | ingredient_recipe(<ins>id_recipe</ins> &#x2192; recipe, <ins>ingredient_id</ins> &#x2192; ingredient, unit_id &#x2192; unit, quantity **CK >= 0**)
 R05                 | ingredient(<ins>id</ins>, name **NN**)
 R06                 | tag(<ins>id</ins>, name **NN**)
 R07                 | tag_recipe(<ins>id_tag</ins> &#x2192; tag, <ins>id_recipe</ins> &#x2192; recipe)
 R08                 | category(<ins>id</ins>, name **NN**)
 R09                 | step(<ins>id</ins>, name **NN**, description, id_recipe &#x2192; recipe)
-R10                 | recipe(<ins>id</ins>, name **NN**, difficulty, description, servings **CK > 0**, preparation_time **CK >= 0**, cooking_time **CK >= 0**, additional_time **CK >= 0**, visibility **NN**, creation_time **DF NOW**, id_member &#x2192; member **NN**, id_category &#x2192; category, id_group &#x2192; group, score)
+R10                 | recipe(<ins>id</ins>, name **NN**, difficulty, description, servings **CK > 0**, preparation_time **CK >= 0**, cooking_time **CK >= 0**, additional_time **CK >= 0**, creation_time **DF datetime**, id_member &#x2192; member **NN**, id_category &#x2192; category, id_group &#x2192; group, score DF 0)
 R11                 | favourite(<ins>id_recipe</ins> &#x2192; recipe, <ins>id_member</ins> &#x2192; member)
 R12                 | group(<ins>id</ins>, name **NN**, description, visibility **NN**) 
 R13                 | group_moderator(<ins>id_member</ins> &#x2192; member, <ins>id_group</ins> &#x2192; group)
 R14                 | group_member(<ins>id_member</ins> &#x2192; member, <ins>id_group</ins> &#x2192; group)
-R15                 | group_request(<ins>id_member</ins> &#x2192; member, <ins>id_group</ins> &#x2192; group, state **NN**, timestamp **DF NOW**)
+R15                 | group_request(<ins>id_member</ins> &#x2192; member, <ins>id_group</ins> &#x2192; group, state **NN**, timestamp **DF datetime**)
 R16                 | admin(<ins>id</ins>, email **UK NN**, password **NN**, name **NN**, username **UK NN**)
-R17                 | member(<ins>id</ins>, email **UK NN**, password **NN**, name **NN**, username **UK NN**, city, bio, visibility **NN DF false**, is_banned **NN DF false**, country_id &#x2192; country, score)
-R18                 | following((<ins>id_following</ins> **NN**, <ins>id_followed</ins> **NN**) &#x2192; member, state **NN**, timestamp **DF NOW**)
+R17                 | member(<ins>id</ins>, email **UK NN**, password **NN**, name **NN**, username **UK NN**, city, bio, visibility **NN DF false**, is_banned **NN DF false**, country_id &#x2192; country, score DF 0)
+R18                 | following(<ins>id_following</ins> &#x2192; member **NN**, <ins>id_followed</ins> &#x2192; member **NN**, state **NN**, timestamp **DF datetime**)
 R19                 | country(<ins>id</ins>, abbreviation **NN**, name **NN**)
-R20                 | message(<ins>id</ins>, text **NN**, read **NN DF false**, timestamp **DF NOW**, (id_receiver **NN**, id_sender **NN**) &#x2192; member)
-R21                 | comment(<ins>id</ins>, text **NN**, rating **CK value >= 1 && value <= 5**, post_time **DF NOW**, id_member &#x2192; member **NN**, id_recipe &#x2192; recipe **NN**)
-R22                 | answer((<ins>id_comment</ins>, father_comment **NN**) &#x2192; comment)
-R23                 | comment_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF NOW**, id_receiver &#x2192; member **NN**, id_comment &#x2192; comment **NN**)
-R24                 | delete_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF NOW**, id_receiver &#x2192; member **NN**, name_recipe **NN**)
-R25                 | favourite_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF NOW**, (id_receiver **NN**, id_caused_by **NN**) &#x2192; member, id_recipe &#x2192; recipe **NN**)
+R20                 | message(<ins>id</ins>, text **NN**, read **NN DF false**, timestamp **DF datetime**, id_receiver &#x2192; member **NN**, id_sender &#x2192; member **NN**)
+R21                 | comment(<ins>id</ins>, text **NN**, rating **CK rating >= 1 && rating <= 5**, post_time **DF datetime**, id_member &#x2192; member **NN**, id_recipe &#x2192; recipe **NN**)
+R22                 | answer(<ins>id_comment</ins> &#x2192; comment, father_comment &#x2192; comment **NN**)
+R23                 | comment_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF datetime**, id_receiver &#x2192; member **NN**, id_comment &#x2192; comment **NN**)
+R24                 | delete_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF datetime**, id_receiver &#x2192; member **NN**, name_recipe **NN**)
+R25                 | favourite_notification(<ins>id</ins>, read **NN DF false**, timestamp **DF datetime**, id_receiver &#x2192; member **NN**, id_caused_by &#x2192; member **NN**, id_recipe &#x2192; recipe **NN**)
 R26                 | comment_report(<ins>id</ins>, id_reporter &#x2192; member **NN**, reason **NN**, active **NN**, id_comment &#x2192; comment **NN**)
 R27                 | recipe_report(<ins>id</ins>, id_reporter &#x2192; member **NN**, reason **NN**, active **NN**, id_recipe &#x2192; recipe **NN**)
 
@@ -61,7 +61,7 @@ Specification of additional domains:
 
 Domain Name         | Domain Specification   
 ------------------- | ---------------------------------
-NOW                 | DATE DEFAULT now()
+datetime            | DATE DEFAULT now()
 Difficulty          | ENUM('easy','medium','hard','very hard')
 State               | ENUM('pending','accepted','refused')
 
@@ -260,7 +260,7 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD1001</td>
-      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category, id_group}</td>
+      <td>{id} &#x2192; {name, difficulty, description, servings, preparation_time, cooking_time, additional_time, creation_time, id_member, id_category, id_group, score}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
@@ -406,15 +406,15 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
   <tr>
       <td>FD1701</td>
-      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id}</td>
+      <td>{id} &#x2192; {email, password, name, username, city, bio, visibility, is_banned, country_id, score}</td>
   </tr>
   <tr>
       <td>FD1702</td>
-      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id}</td>
+      <td>{username} &#x2192; {id, email, password, name, city, bio, visibility, is_banned, country_id, score}</td>
   </tr>
   <tr>
       <td>FD1703</td>
-      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id}</td>
+      <td>{email} &#x2192; {id, password, name, username, city, bio, visibility, is_banned, country_id, score}</td>
   </tr>
   <tr>
       <td><strong>Normal Form</strong></td>
@@ -622,7 +622,7 @@ Identification of all functional dependencies to achieve the normalization of al
   </tr>
 </table>
 
-As all relations' normal form is the BCNF no changes were required and the schema's normal form is BCNF. 
+As all relations' normal form is the BCNF no changes were required and the schema's normal form is BCNF.
 
 ### 4. SQL code
 The SQL file can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/script.pgsql).
