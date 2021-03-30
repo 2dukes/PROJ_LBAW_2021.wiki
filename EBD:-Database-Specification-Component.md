@@ -2645,49 +2645,6 @@ DROP INDEX IF EXISTS recipe_difficulty_index;
 CREATE INDEX recipe_difficulty_index ON tb_recipe USING hash(difficulty);
 ```
 
----
-
-<!--#### Index username - tb_member-->
-<table>
-  <tr>
-      <td><strong>Index</strong></td>
-      <td><strong>IDX11</strong></td>
-  </tr>
-  <tr>
-      <td><strong>Related Queries</strong></td>
-      <td>SELECT17</td>
-  </tr>
-  <tr>
-      <td><strong>Relation</strong></td>
-      <td>tb_member</td>
-  </tr>
-  <tr>
-      <td><strong>Attribute</strong></td>
-      <td>username</td>
-  </tr>
-  <tr>
-      <td><strong>Type</strong></td>
-      <td>Hash</td>
-  </tr>
-  <tr>
-      <td><strong>Cardinality</strong></td>
-      <td><i>TODO</i></td>
-  </tr>
-  <tr>
-      <td><strong>Clustering</strong></td>
-      <td>No</td>
-  </tr>
-  <tr>
-      <td><strong>Justification</strong></td>
-      <td><i>TODO</i></td>
-  </tr>
-</table>
-
-```sql
-DROP INDEX IF EXISTS member_username_index;
-CREATE INDEX member_username_index ON tb_member USING hash(username);
-```
-
 
 #### 2.2. Full-text Search Indices
 
