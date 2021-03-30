@@ -947,7 +947,7 @@ CREATE TABLE tb_recipe_report (
 
 ---
 
-## A6: Indexes, Triggers, User Functions, Transactions Population
+## A6: Indexes, Triggers, User Functions, Transactions and Population
 
 This artefact contains the physical schema of the database, tuple estimation, and the most frequent queries to be performed. Lastly, it includes all the SQL code necessary to define all data integrity constraints, indexes, transactions, and triggers.
 
