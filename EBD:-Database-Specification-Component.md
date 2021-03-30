@@ -1018,7 +1018,7 @@ else is private
   </tr>
 </table>
 
-```sql=
+```sql
 
 ```
 
@@ -1043,7 +1043,7 @@ else is private
   </tr>
 </table>
 
-```sql=
+```sql
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
     tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time, 
@@ -1075,7 +1075,7 @@ WHERE id_member = $memberId AND id_group IS NULL;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_recipe.id
 FROM tb_recipe
 JOIN tb_category ON tb_recipe.id_category = tb_category.id
@@ -1101,7 +1101,7 @@ WHERE tb_category.id = $categoryId;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
 JOIN tb_member ON tb_recipe.id_member = tb_member.id
@@ -1135,7 +1135,7 @@ LIMIT 5;
   </tr>
 </table>
 
-```sql=
+```sql
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
@@ -1169,7 +1169,7 @@ ORDER BY creation_time DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
@@ -1203,7 +1203,7 @@ ORDER BY creation_time DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 -- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
 FROM tb_recipe
@@ -1237,7 +1237,7 @@ ORDER BY creation_time DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_recipe.name, tb_recipe.description, tb_recipe.servings, tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
     tb_recipe.creation_time, coalesce(tb_recipe.score, 0) AS score, tb_member.name AS member_name, tb_member.username AS member_username, tb_category.name AS category,
     (SELECT COUNT(*) FROM tb_comment WHERE id_recipe = $recipeId AND rating IS NOT NULL) AS number_ratings
@@ -1264,7 +1264,7 @@ WHERE (tb_recipe.id = $recipeId AND tb_recipe.visibility = TRUE) OR (tb_recipe.i
   </tr>
 </table>
 
-```sql=
+```sql
 -- Tags
 
 SELECT tb_tag.id, tb_tag.name
@@ -1291,7 +1291,7 @@ WHERE tb_recipe.id = $recipeId; -- $recipeId
   </tr>
 </table>
 
-```sql=
+```sql
 -- Ingredients
 
 SELECT tb_ingredient.id, tb_ingredient.name, tb_ingredient_recipe.quantity, tb_unit.name
@@ -1319,7 +1319,7 @@ WHERE tb_recipe.id = $recipeId; -- $recipeId
   </tr>
 </table>
 
-```sql=
+```sql
 -- Steps
 
 SELECT tb_step.id, tb_step.name, tb_step.description
@@ -1345,7 +1345,7 @@ WHERE tb_recipe.id = $recipeId; -- $recipeId
   </tr>
 </table>
 
-```sql=
+```sql
 -- Comments
 
 SELECT tb_comment.id, tb_comment.text, comment_elapsed_time(tb_comment.post_time), tb_answer.father_comment, tb_member.name, tb_member.id
@@ -1372,7 +1372,7 @@ WHERE tb_comment.id_recipe = $recipeId; -- $recipeId
   </tr>
 </table>
 
-```sql=
+```sql
 -- Reviews
 
 SELECT tb_comment.id, tb_comment.text, tb_comment.rating, comment_elapsed_time(tb_comment.post_time)
@@ -1400,7 +1400,7 @@ WHERE tb_comment.rating IS NOT NULL AND tb_recipe.id = $recipeId; -- $recipeId
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT *
 FROM tb_message
 WHERE (id_receiver = $memberId1 AND id_sender = $memberId2) OR (id_receiver = $memberId2 AND id_sender = $memberId1)
@@ -1426,7 +1426,7 @@ ORDER BY timestamp DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_comment_notification.id, read, tb_comment_notification.timestamp
 FROM tb_comment_notification
 JOIN tb_comment ON tb_comment_notification.id_comment = tb_comment.id
@@ -1454,7 +1454,7 @@ WHERE tb_recipe.id_member = $userId;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_delete_notification.id, read, name_recipe, tb_delete_notification.timestamp
 FROM tb_delete_notification
 JOIN tb_member ON tb_delete_notification.id_receiver = tb_member.id
@@ -1480,7 +1480,7 @@ WHERE tb_delete_notification.id_receiver = $userId;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_favourite_notification.id, read, tb_favourite_notification.timestamp, id_caused_by
 FROM tb_favourite_notification
 JOIN tb_recipe ON tb_favourite_notification.id_recipe = tb_recipe.id
@@ -1508,7 +1508,7 @@ WHERE tb_recipe.id_member = $userId;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_member.name, tb_member.username, tb_member.city, tb_member.bio, coalesce(tb_member.score, 0) AS score, tb_country.name AS country,
 (SELECT COUNT(*) FROM tb_recipe WHERE id_member = tb_member.id) AS number_recipes,
 (SELECT COUNT(*) FROM tb_following WHERE id_following = tb_member.id) AS number_following,
@@ -1536,7 +1536,7 @@ WHERE tb_member.id = $userId OR tb_member.username = $username; -- $userId or $u
 </table>
 
 
-```sql=
+```sql
 -- Users following (Profile)
 
 SELECT tb_following.id_followed 
@@ -1561,7 +1561,7 @@ WHERE tb_following.id_following = $userId; -- $userId
   </tr>
 </table>
 
-```sql=
+```sql
 -- User Groups (Profile)
 
 SELECT tb_group.id, tb_group.name
@@ -1589,7 +1589,7 @@ WHERE tb_group_member.id_member = $userId; -- $userId
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_group.name, tb_group.description
 FROM tb_group
 WHERE tb_group.id = $groupId; -- $groupId
@@ -1612,7 +1612,7 @@ WHERE tb_group.id = $groupId; -- $groupId
   </tr>
 </table>
 
-```sql=
+```sql
 -- Group Requests
 
 SELECT tb_group_request.state, tb_member.id, tb_member.name, tb_member.username
@@ -1638,7 +1638,7 @@ WHERE tb_group = $groupId; -- $groupId
   </tr>
 </table>
 
-```sql=
+```sql
 -- Group Members
 
 SELECT tb_group_member.id_member, tb_member.username
@@ -1664,7 +1664,7 @@ WHERE tb_group = $groupId; -- $groupId
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
     tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time, -- TODO: visibility
     tb_recipe.creation_time, 
@@ -1695,7 +1695,7 @@ WHERE id_group = $id_group;
   </tr>
 </table>
 
-```sql=
+```sql
 -- Recipes
 SELECT *, ts_rank(query_table._search, to_tsquery('simple', 'egg | beef')) AS "rank", _search
 FROM    (SELECT tb_recipe.id AS recipe_id , tb_recipe.name AS recipe_name, tb_member.id AS member_id, tb_member.name AS member_name,
@@ -1734,7 +1734,7 @@ ORDER BY "rank" DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT *, ts_rank("search", to_tsquery('english', 'Desserts')) AS "rank"
 FROM tb_category
 WHERE "search" @@ to_tsquery('english', 'Desserts')
@@ -1760,7 +1760,7 @@ ORDER BY "rank" DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT *, ts_rank("search", to_tsquery('simple', 'Mihai | Searle')) AS "rank"
 FROM tb_member
 WHERE "search" @@ to_tsquery('simple', 'Mihai | Searle')
@@ -1786,7 +1786,7 @@ ORDER BY "rank" DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 SELECT *, ts_rank("search", to_tsquery('english', 'Chef | Cook')) AS "rank"
 FROM tb_group
 WHERE "search" @@ to_tsquery('english', 'Chef | Cook')
@@ -1836,7 +1836,7 @@ ORDER BY "rank" DESC;
   </tr>
 </table>
 
-```sql=
+```sql
 INSERT INTO tb_recipe (name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category)
 VALUES ($title, $difficulty, $description, $servings, $preparation_time, $cooking_time, $additional_time, $visibility, $creation_time, $id_member, $id_category);
 ```
@@ -1858,7 +1858,7 @@ VALUES ($title, $difficulty, $description, $servings, $preparation_time, $cookin
   </tr>
 </table>
 
-```sql=
+```sql
 INSERT INTO tb_step (name, description, id_recipe) VALUES ($step_name, $step_description, $id_recipe);
 ```
 
@@ -1879,7 +1879,7 @@ INSERT INTO tb_step (name, description, id_recipe) VALUES ($step_name, $step_des
   </tr>
 </table>
 
-```sql=
+```sql
 INSERT INTO tb_tag_recipe (id_tag, id_recipe) VALUES ($id_tag, $id_recipe);
 ```
 
@@ -1900,7 +1900,7 @@ INSERT INTO tb_tag_recipe (id_tag, id_recipe) VALUES ($id_tag, $id_recipe);
   </tr>
 </table>
 
-```sql=
+```sql
 INSERT INTO tb_ingredient_recipe (id_recipe, id_ingredient, id_unit, quantity) VALUES ($id_recipe, $id_ingredient, $id_unit, $quantity);
 ```
 
@@ -1923,7 +1923,7 @@ INSERT INTO tb_ingredient_recipe (id_recipe, id_ingredient, id_unit, quantity) V
   </tr>
 </table>
 
-```sql=
+```sql
 UPDATE tb_recipe
 SET difficulty = $difficulty, description = $description, servings = $servings, preparation_time = $preparation_time, 
 cooking_time = $cooking_time, additional_time = $additional_time, 
@@ -1948,7 +1948,7 @@ WHERE id = $recipeId;
   </tr>
 </table>
 
-```sql=
+```sql
 UPDATE tb_step   -- may need to update steps, may be repeated as necessary
 SET name = $new_step_name, description = $new_step_description  
 WHERE id = $id_step_to_update;
@@ -1971,7 +1971,7 @@ WHERE id = $id_step_to_update;
   </tr>
 </table>
 
-```sql=
+```sql
 UPDATE tb_ingredient_recipe  -- may need to update recipe ingredients, may be repeated as necessary
 SET id_unit = $new_id_unit, quantity = $new_quantity
 WHERE id_recipe = $id_recipe AND id_ingredient = $id_ingredient_to_update;
@@ -1996,7 +1996,7 @@ WHERE id_recipe = $id_recipe AND id_ingredient = $id_ingredient_to_update;
   </tr>
 </table>
 
-```sql=
+```sql
 DELETE FROM tb_recipe WHERE id = $recipeId;   -- It should cascade to the steps, ingredient_recipes and comments
 ```
 
@@ -2020,7 +2020,7 @@ DELETE FROM tb_recipe WHERE id = $recipeId;   -- It should cascade to the steps,
   </tr>
 </table>
 
-```sql=
+```sql
 INSERT INTO tb_comment(text, rating, id_member, id_recipe) 
 VALUES($text, $rating, $id_member, $id_recipe);
 ```
@@ -2044,7 +2044,7 @@ VALUES($text, $rating, $id_member, $id_recipe);
   </tr>
 </table>
 
-```sql=
+```sql
 INSERT INTO tb_comment (text, id_member, id_recipe)
 VALUES ($text, $id_member, $id_recipe);
 ```
@@ -2068,7 +2068,7 @@ VALUES ($text, $id_member, $id_recipe);
   </tr>
 </table>
 
-```sql=
+```sql
 DELETE FROM tb_comment
 WHERE id = $commentId;
 ```
@@ -2092,7 +2092,7 @@ WHERE id = $commentId;
   </tr>
 </table>
 
-```sql=
+```sql
 -- User A sends a message to the user B
 INSERT INTO tb_message (text, id_receiver, id_sender)
     VALUES ($text, $id_user_b, $id_user_a);
@@ -2117,7 +2117,7 @@ INSERT INTO tb_message (text, id_receiver, id_sender)
   </tr>
 </table>
 
-```sql=
+```sql
 UPDATE tb_comment_notification
 SET read = TRUE
 WHERE id = $idCommentNotification;
@@ -2142,7 +2142,7 @@ WHERE id = $idCommentNotification;
   </tr>
 </table>
 
-```sql=
+```sql
 UPDATE tb_delete_notification
 SET read = TRUE
 WHERE id = $idDeleteNotification;
@@ -2167,7 +2167,7 @@ WHERE id = $idDeleteNotification;
   </tr>
 </table>
 
-```sql=
+```sql
 UPDATE tb_favourite_notification
 SET read = TRUE
 WHERE id = $idFavouriteNotification;
@@ -2252,7 +2252,7 @@ WHERE id = $idFavouriteNotification;
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS member_recipe_index;
 CREATE INDEX member_recipe_index ON tb_recipe USING hash(id_member);
 ```
@@ -2295,7 +2295,7 @@ CREATE INDEX member_recipe_index ON tb_recipe USING hash(id_member);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS category_recipe_index;
 CREATE INDEX category_recipe_index ON tb_recipe USING hash(id_category);
 ```
@@ -2338,7 +2338,7 @@ CREATE INDEX category_recipe_index ON tb_recipe USING hash(id_category);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS group_recipe_index;
 CREATE INDEX group_recipe_index ON tb_recipe USING hash(id_group);
 ```
@@ -2381,7 +2381,7 @@ CREATE INDEX group_recipe_index ON tb_recipe USING hash(id_group);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS message_index;
 CREATE INDEX message_index ON tb_message USING hash(id_sender, id_receiver);
 ```
@@ -2424,7 +2424,7 @@ CREATE INDEX message_index ON tb_message USING hash(id_sender, id_receiver);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS rating_index;
 CREATE INDEX rating_index ON tb_recipe USING (score); -- B-tree by default
 ```
@@ -2468,7 +2468,7 @@ CREATE INDEX rating_index ON tb_recipe USING (score); -- B-tree by default
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS member_comment_index;
 CREATE INDEX member_comment_index ON tb_comment USING hash(id_member);
 ```
@@ -2511,7 +2511,7 @@ CREATE INDEX member_comment_index ON tb_comment USING hash(id_member);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS recipe_comment_index;
 CREATE INDEX recipe_comment_index ON tb_comment USING hash(id_recipe);
 ```
@@ -2554,7 +2554,7 @@ CREATE INDEX recipe_comment_index ON tb_comment USING hash(id_recipe);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS receiver_delete_notification_index;
 CREATE INDEX receiver_delete_notification_index ON tb_delete_notification USING hash(id_receiver);
 ```
@@ -2597,7 +2597,7 @@ CREATE INDEX receiver_delete_notification_index ON tb_delete_notification USING 
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS recipe_creation_time_index;
 CREATE INDEX recipe_creation_time_index ON tb_recipe USING (creation_time);
 ```
@@ -2640,7 +2640,7 @@ CREATE INDEX recipe_creation_time_index ON tb_recipe USING (creation_time);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS recipe_difficulty_index;
 CREATE INDEX recipe_difficulty_index ON tb_recipe USING hash(difficulty);
 ```
@@ -2683,7 +2683,7 @@ CREATE INDEX recipe_difficulty_index ON tb_recipe USING hash(difficulty);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP INDEX IF EXISTS member_username_index;
 CREATE INDEX member_username_index ON tb_member USING hash(username);
 ```
@@ -2726,7 +2726,7 @@ CREATE INDEX member_username_index ON tb_member USING hash(username);
   </tr>
 </table>
 
-```sql=
+```sql
 ALTER TABLE tb_category
 ADD COLUMN search tsvector;
 
@@ -2768,7 +2768,7 @@ CREATE INDEX categories_fts ON tb_category USING GIN(search);
   </tr>
 </table>
 
-```sql=
+```sql
 ALTER TABLE tb_member
 ADD COLUMN search tsvector;
 
@@ -2810,7 +2810,7 @@ CREATE INDEX users_fts ON tb_member USING GIN(search);
   </tr>
 </table>
 
-```sql=
+```sql
 ALTER TABLE tb_recipe
 ADD COLUMN search tsvector;
 
@@ -2852,7 +2852,7 @@ CREATE INDEX recipes_fts ON tb_recipe USING GIN(search);
   </tr>
 </table>
 
-```sql=
+```sql
 ALTER TABLE tb_group
 ADD COLUMN search tsvector;
 
@@ -2898,7 +2898,7 @@ CREATE INDEX groups_fts ON tb_group USING GIN(search);
   </tr>
 </table>
 
-```sql=
+```sql
 DROP FUNCTION IF EXISTS comment_elapsed_time(timestamptz) CASCADE;
 CREATE OR REPLACE FUNCTION comment_elapsed_time(comment_creation_time timestamptz)
 RETURNS TEXT AS $timeString$ 
@@ -2984,7 +2984,7 @@ $timeString$ LANGUAGE plpgsql;
   </tr>
 </table>
 
-```sql=
+```sql
 CREATE OR REPLACE FUNCTION single_rating() RETURNS TRIGGER AS $$
 BEGIN
     IF NEW.rating IS NOT NULL AND EXISTS (
@@ -3021,7 +3021,7 @@ EXECUTE PROCEDURE single_rating();
   </tr>
 </table>
 
-```sql=
+```sql
 CREATE OR REPLACE FUNCTION comment_date_precedence() RETURNS TRIGGER AS $$
 DECLARE
     recipe_time timestamptz := (SELECT creation_time FROM tb_recipe WHERE id = NEW.id_recipe);
@@ -3055,7 +3055,7 @@ EXECUTE PROCEDURE comment_date_precedence();
   </tr>
 </table>
 
-```sql=
+```sql
 CREATE OR REPLACE FUNCTION answer_date_precedence() RETURNS TRIGGER AS $$
 DECLARE
     original_comment_time timestamptz := (SELECT post_time FROM tb_comment WHERE id = NEW.father_comment);
@@ -3089,7 +3089,7 @@ EXECUTE PROCEDURE answer_date_precedence();
   </tr>
 </table>
 
-```sql=
+```sql
 CREATE OR REPLACE FUNCTION default_following_state() RETURNS TRIGGER AS $$
 DECLARE
     member_visibility boolean := (SELECT visibility FROM tb_member WHERE id = NEW.id_followed);
@@ -3127,7 +3127,7 @@ EXECUTE PROCEDURE default_following_state();
   </tr>
 </table>
 
-```sql=
+```sql
 CREATE FUNCTION name_search() RETURNS TRIGGER AS $$
 DECLARE
     idiom regconfig := TG_ARGV[0];
@@ -3160,7 +3160,7 @@ $$ LANGUAGE plpgsql;
   </tr>
 </table>
 
-```sql=
+```sql
 DROP TRIGGER IF EXISTS category_search_tg ON tb_category;
 CREATE TRIGGER category_search_tg
 BEFORE INSERT OR UPDATE ON tb_category
@@ -3182,7 +3182,7 @@ EXECUTE PROCEDURE name_search('english');
   </tr>
 </table>
 
-```sql=
+```sql
 DROP TRIGGER IF EXISTS users_search_tg ON tb_member;
 CREATE TRIGGER users_search_tg
 BEFORE INSERT OR UPDATE ON tb_member
@@ -3204,7 +3204,7 @@ EXECUTE PROCEDURE name_search('simple');
   </tr>
 </table>
 
-```sql=
+```sql
 DROP TRIGGER IF EXISTS recipes_search_tg ON tb_recipe;
 CREATE TRIGGER recipes_search_tg
 BEFORE INSERT OR UPDATE ON tb_recipe
@@ -3226,7 +3226,7 @@ EXECUTE PROCEDURE name_search('english');
   </tr>
 </table>
 
-```sql=
+```sql
 DROP TRIGGER IF EXISTS groups_search_tg ON tb_group;
 CREATE TRIGGER groups_search_tg
 BEFORE INSERT OR UPDATE ON tb_group
@@ -3277,7 +3277,7 @@ EXECUTE PROCEDURE name_search('english');
   </tr>
 </table>
 
-```sql=
+```sql
 SET TRANSACTION ISOLATION LEVEL READ COMMITED;
 BEGIN TRANSACTION;
 
@@ -3311,7 +3311,7 @@ COMMIT;
   </tr>
 </table>
 
-```sql=
+```sql
 SET TRANSACTION ISOLATION LEVEL READ COMMITED;
 BEGIN TRANSACTION;
 
@@ -3342,7 +3342,7 @@ COMMIT;
   </tr>
 </table>
 
-```sql=
+```sql
 SET TRANSACTION ISOLATION LEVEL READ COMMITED;
 BEGIN TRANSACTION;
 
@@ -3378,7 +3378,7 @@ COMMIT;
 ### 5. Complete SQL Code
 #### 5.1. Database schema
 
-```sql=
+```sql
 DROP SCHEMA IF EXISTS public CASCADE;
 CREATE SCHEMA public;
 
@@ -3967,7 +3967,7 @@ EXECUTE PROCEDURE name_search('english');
 
 #### 5.2. Database population
 
-```sql=
+```sql
 INSERT INTO tb_group (name, description, visibility) VALUES ('Back To The Basics', 'Lisa ate the food and washed the dishes.', FALSE);
 INSERT INTO tb_group (name, description, visibility) VALUES ('Bonk a Donk Cookers', 'Pushing the plate aside so the food would cool, he began slicing the rest of the roast.', TRUE);
 INSERT INTO tb_group (name, description, visibility) VALUES ('Chefs Vision', 'There are a zillion fast food restaurants around here.', TRUE);
