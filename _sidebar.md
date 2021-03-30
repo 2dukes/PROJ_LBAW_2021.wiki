@@ -12,4 +12,4 @@
 
 - [A5: Relational Schema, Validation and Schema Refinement](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component#a5-relational-schema-validation-and-schema-refinement)
 
-- [A6: Indexes, triggers, user functions, transactions and population](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component#a6-indexes-triggers-user-functions-transactions-and-population)
+- [A6: Indexes, Triggers, User Functions, Transactions and Population](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component#a6-indexes-triggers-user-functions-transactions-and-population)
