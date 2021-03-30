@@ -3335,6 +3335,8 @@ COMMIT;
 ### 5. Complete SQL Code
 #### 5.1. Database schema
 
+The database schema script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/schema.pgsql).
+
 ```sql
 DROP SCHEMA IF EXISTS public CASCADE;
 CREATE SCHEMA public;
@@ -3922,6 +3924,7 @@ EXECUTE PROCEDURE name_search('english');
 
 We tried putting the population script here, but gitlab took very long to load the page.
 
+The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/schema.pgsql).
 
 ---
 
