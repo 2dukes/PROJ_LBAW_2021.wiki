@@ -947,7 +947,7 @@ CREATE TABLE tb_recipe_report (
 
 ---
 
-## A6: Indexes, triggers, user functions, transactions and population
+## A6: Indexes, Triggers, User Functions, Transactions Population
 
 This artefact contains the physical schema of the database, tuple estimation, and the most frequent queries to be performed. Lastly, it includes all the SQL code necessary to define all data integrity constraints, indexes, transactions, and triggers.
 
@@ -1035,10 +1035,9 @@ WHERE id_member = $memberId AND id_group IS NULL;
 </table>
 
 ```sql=
-SELECT tb_recipe.id
+SELECT id
 FROM tb_recipe
-JOIN tb_category ON tb_recipe.id_category = tb_category.id
-WHERE tb_category.id = $categoryId;
+WHERE id_category = $categoryId;
 ```
 
 ---
@@ -2068,7 +2067,7 @@ WHERE id = $idFavouriteNotification;
   </tr>
   <tr>
       <th>Related Queries</th>
-      <td>SELECT01, SELECT03, SELECT04, SELECT05, SElECT06,  SELECT07</td>
+      <td>SELECT01, SELECT03, SELECT04, SELECT05, SELECT06,  SELECT07</td>
   </tr>
   <tr>
       <th>Relation</th>
@@ -2083,7 +2082,7 @@ WHERE id = $idFavouriteNotification;
       <td>Hash</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2125,7 +2124,7 @@ CREATE INDEX member_recipe_index ON tb_recipe USING hash(id_member);
       <td>Hash</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2167,7 +2166,7 @@ CREATE INDEX category_recipe_index ON tb_recipe USING hash(id_category);
       <td>Hash</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2209,7 +2208,7 @@ CREATE INDEX group_recipe_index ON tb_recipe USING hash(id_group);
       <td>B-tree</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2251,7 +2250,7 @@ CREATE INDEX message_index ON tb_message (id_sender, id_receiver);
       <td>B-tree</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2293,7 +2292,7 @@ CREATE INDEX rating_index ON tb_recipe USING btree(score); -- B-tree by default
       <td>Hash</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2335,7 +2334,7 @@ CREATE INDEX member_comment_index ON tb_comment USING hash(id_member);
       <td>Hash</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2377,7 +2376,7 @@ CREATE INDEX recipe_comment_index ON tb_comment USING hash(id_recipe);
       <td>Hash</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2419,7 +2418,7 @@ CREATE INDEX receiver_delete_notification_index ON tb_delete_notification USING 
       <td>B-tree></td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2461,7 +2460,7 @@ CREATE INDEX recipe_creation_time_index ON tb_recipe USING btree(creation_time);
       <td>Hash</td>
   </tr>
   <tr>
-      <td><strong>Cardinality</strong></td>
+      <th>Cardinality</th>
       <td>TODO</td>
   </tr>
   <tr>
@@ -2650,7 +2649,7 @@ CREATE INDEX groups_fts ON tb_group USING GIN(search);
 <!--#### User defined function for calculating comment elapsed time (should this go in triggers/udf section?)-->
 <table>
   <tr>
-      <td><strong>User-defined Function</strong></td>
+      <th>User-Defined Function</th>
       <td><strong>UDF01</strong></td>
   </tr>
   <tr>
@@ -2735,7 +2734,7 @@ $timeString$ LANGUAGE plpgsql;
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER01</strong></td>
   </tr>
   <tr>
@@ -2771,7 +2770,7 @@ EXECUTE PROCEDURE single_rating();
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER02</strong></td>
   </tr>
   <tr>
@@ -2803,7 +2802,7 @@ EXECUTE PROCEDURE comment_date_precedence();
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER03</strong></td>
   </tr>
   <tr>
@@ -2836,7 +2835,7 @@ EXECUTE PROCEDURE answer_date_precedence();
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER04</strong></td>
   </tr>
   <tr>
@@ -2872,7 +2871,7 @@ EXECUTE PROCEDURE default_following_state();
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER05</strong></td>
   </tr>
   <tr>
@@ -2903,7 +2902,7 @@ $$ LANGUAGE plpgsql;
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER06</strong></td>
   </tr>
   <tr>
@@ -2924,7 +2923,7 @@ EXECUTE PROCEDURE name_search('english');
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER07</strong></td>
   </tr>
   <tr>
@@ -2945,7 +2944,7 @@ EXECUTE PROCEDURE name_search('simple');
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER08</strong></td>
   </tr>
   <tr>
@@ -2966,7 +2965,7 @@ EXECUTE PROCEDURE name_search('english');
 
 <table>
   <tr>
-      <td><strong>Trigger</strong></td>
+      <th>Trigger</th>
       <td><strong>TRIGGER09</strong></td>
   </tr>
   <tr>
@@ -2987,7 +2986,7 @@ EXECUTE PROCEDURE name_search('english');
 
 <table>
   <tr>
-      <td><strong>T01</strong></td>
+      <th>T01</th>
       <td>Create recipe</td>
   </tr>
   <tr>
@@ -3020,7 +3019,7 @@ COMMIT;
 
 <table>
   <tr>
-      <td><strong>T02</strong></td>
+      <th>T02</th>
       <td>Reply to comment</td>
   </tr>
   <tr>
@@ -3050,7 +3049,7 @@ COMMIT;
 
 <table>
   <tr>
-      <td><strong>T03</strong></td>
+      <th>T03</th>
       <td>Update recipe</td>
   </tr>
   <tr>
