@@ -6,6 +6,12 @@
 
 [ER: Requirements Specification Component](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/ER:-Requirements-Specification-Component)
 
+- [A1: TasteBuds](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/ER:-Requirements-Specification-Component#a1-tastebuds)
+
+- [A2: Actors and User Stories](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/ER:-Requirements-Specification-Component#a2-actors-and-user-stories)
+
+- [A3: User Interface Prototype](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/ER:-Requirements-Specification-Component#a3-user-interface-prototype)
+
 [EBD: Database Specification Component](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component)
 
 - [A4: Conceptual Data Model](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component#a4-conceptual-data-model)
