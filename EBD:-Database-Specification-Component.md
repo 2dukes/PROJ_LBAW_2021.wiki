@@ -3924,7 +3924,7 @@ EXECUTE PROCEDURE name_search('english');
 
 We tried putting the population script here, but gitlab took very long to load the page.
 
-The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/schema.pgsql).
+The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/populate.pgsql).
 
 ---
 
