@@ -3967,7 +3967,7 @@ EXECUTE PROCEDURE name_search('english');
 
 #### 5.2. Database population
 
-We tried putting the population script here, but gitlab wouldn't load the page properly (too heavy).
+We tried putting the population script here, but gitlab took very long to load the page.
 
 
 ---
