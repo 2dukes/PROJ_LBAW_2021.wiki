@@ -3112,14 +3112,11 @@ The database population script can be consulted [here](https://git.fe.up.pt/lbaw
 
 ## Revision history
 
-Changes made to the first submission:
-
-1. Item 1
-1. ..
+No changes made after the first submission.
 
 ---
 
-GROUP2135, DD/MM/YY
+GROUP2135, 09/04/21
 
 Alexandre Abreu, up201800168@fe.up.pt (Editor)
 
