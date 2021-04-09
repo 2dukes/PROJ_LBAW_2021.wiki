@@ -3106,7 +3106,7 @@ The database schema script can be consulted [here](https://git.fe.up.pt/lbaw/lba
 
 #### 5.2. Database population
 
-The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/schema.pgsql).
+The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/populate.pgsql).
 
 ---
 
