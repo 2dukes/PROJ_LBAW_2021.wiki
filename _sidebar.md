@@ -22,6 +22,6 @@
 
 [EAP: Architecture Specification and Prototype](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EAP:-Architecture-Specification-and-Prototype)
 
-- [A7: High-level Architecture. Privileges. Web Resources Specification]()
+- [A7: High-level Architecture. Privileges. Web Resources Specification](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EAP:-Architecture-Specification-and-Prototype#a7-high-level-architecture-privileges-web-resources-specification)
 
-- [A8: Vertical prototype]()
+- [A8: Vertical prototype](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EAP:-Architecture-Specification-and-Prototype#a8-vertical-prototype)
