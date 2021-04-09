@@ -1001,16 +1001,15 @@ In this section we predict the system load, mainly focusing on tuple estimation,
 </table>
 
 ```sql=
--- need to add visibility
 SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
-    tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time, 
-    tb_recipe.visibility, tb_recipe.creation_time, 
-    tb_category.name AS category, coalesce(tb_recipe.score, 0) as score
-    -- , comment_elapsed_time(tb_recipe.creation_time) as elapsed_time  -- tried using this but was returning weird values :/
+    tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
+    tb_recipe.creation_time, 
+    tb_category.name AS category, coalesce(tb_recipe.score, 0) as score, 
+	comment_elapsed_time(tb_recipe.creation_time) as elapsed_time
 
 FROM tb_recipe JOIN tb_category ON tb_recipe.id_category = tb_category.id
 
-WHERE id_member = $memberId AND id_group IS NULL;
+WHERE id_member = $memberId AND id_group IS NULL AND recipe_visibility(tb_recipe.id, $id_viewer);
 ```
 
 ---
@@ -1022,7 +1021,7 @@ WHERE id_member = $memberId AND id_group IS NULL;
   </tr>
   <tr>
       <th>Description</th>
-      <td>Get recipes of a given category.</td>
+      <td>Get recipes for a given category.</td>
   </tr>
   <tr>
       <th>Frequency</th>
@@ -1054,16 +1053,15 @@ WHERE id_category = $categoryId;
 </table>
 
 ```sql=
-SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
+SELECT
+	tb_recipe.id, tb_recipe.name as title,
+	description,
+	comment_elapsed_time(tb_recipe.creation_time) as elapsed_time,
+	tb_member.name as member_name,
+	tb_recipe.score
 FROM tb_recipe
 JOIN tb_member ON tb_recipe.id_member = tb_member.id
-WHERE tb_recipe.visibility
-AND tb_recipe.id_member IN (
-	SELECT tb_following.id_followed AS id
-	FROM tb_following
-	JOIN tb_member ON tb_following.id_following = tb_member.id
-	WHERE tb_member.id = $memberId
-)
+WHERE recipe_visibility(tb_recipe.id, $memberId)
 ORDER BY creation_time DESC
 LIMIT 5;
 ```
@@ -1086,17 +1084,15 @@ LIMIT 5;
 </table>
 
 ```sql=
--- need to add visibility
-SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
+SELECT 
+    tb_recipe.id, tb_recipe.name as title, 
+    description,
+    comment_elapsed_time(tb_recipe.creation_time) as elapsed_time, 
+    tb_member.name as member_name, 
+    tb_recipe.score
 FROM tb_recipe
 JOIN tb_member ON tb_recipe.id_member = tb_member.id
-WHERE tb_recipe.visibility AND creation_time > $lower_date_bound AND creation_time < $upper_date_bound
-AND tb_recipe.id_member IN (
-	SELECT tb_following.id_followed AS id
-	FROM tb_following
-	JOIN tb_member ON tb_following.id_following = tb_member.id
-	WHERE tb_member.id = $memberId
-)
+WHERE recipe_visibility(tb_recipe.id, $memberId) AND creation_time > $lower_date_bound AND creation_time < $upper_date_bound
 ORDER BY creation_time DESC;
 ```
 
@@ -1118,17 +1114,15 @@ ORDER BY creation_time DESC;
 </table>
 
 ```sql=
--- need to add visibility
-SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
+SELECT 
+    tb_recipe.id, tb_recipe.name as title, 
+    description,
+    comment_elapsed_time(tb_recipe.creation_time) as elapsed_time, 
+    tb_member.name as member_name, 
+    tb_recipe.score
 FROM tb_recipe
 JOIN tb_member ON tb_recipe.id_member = tb_member.id
-WHERE tb_recipe.visibility AND difficulty = $desired_difficulty
-AND tb_recipe.id_member IN (
-	SELECT tb_following.id_followed AS id
-	FROM tb_following
-	JOIN tb_member ON tb_following.id_following = tb_member.id
-	WHERE tb_member.id = $memberId
-)
+WHERE recipe_visibility(tb_recipe.id, $memberId) AND difficulty = $desired_difficulty
 ORDER BY creation_time DESC;
 ```
 
@@ -1150,17 +1144,15 @@ ORDER BY creation_time DESC;
 </table>
 
 ```sql=
--- need to add visibility
-SELECT tb_recipe.id, tb_recipe.name as title, description, creation_time, tb_member.name as member_name, tb_recipe.score
+SELECT 
+    tb_recipe.id, tb_recipe.name as title, 
+    description,
+    comment_elapsed_time(tb_recipe.creation_time) as elapsed_time, 
+    tb_member.name as member_name, 
+    tb_recipe.score
 FROM tb_recipe
 JOIN tb_member ON tb_recipe.id_member = tb_member.id
-WHERE tb_recipe.visibility AND score > $lower_score_bound AND score < $upper_score_bound
-AND tb_recipe.id_member IN (
-	SELECT tb_following.id_followed AS id
-	FROM tb_following
-	JOIN tb_member ON tb_following.id_following = tb_member.id
-	WHERE tb_member.id = $memberId
-)
+WHERE recipe_visibility(tb_recipe.id, $memberId) AND score > $lower_score_bound AND score < $upper_score_bound
 ORDER BY creation_time DESC;
 ```
 
@@ -1183,12 +1175,12 @@ ORDER BY creation_time DESC;
 
 ```sql=
 SELECT tb_recipe.name, tb_recipe.description, tb_recipe.servings, tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
-    tb_recipe.creation_time, coalesce(tb_recipe.score, 0) AS score, tb_member.name AS member_name, tb_member.username AS member_username, tb_category.name AS category,
-    (SELECT COUNT(*) FROM tb_comment WHERE id_recipe = $recipeId AND rating IS NOT NULL) AS number_ratings
+    tb_recipe.creation_time, score, tb_member.name AS member_name, tb_member.username AS member_username, tb_category.name AS category,
+    (SELECT COUNT(*) FROM tb_comment WHERE id_recipe = tb_recipe.id AND rating IS NOT NULL) AS number_ratings,
 FROM tb_recipe
 JOIN tb_member ON tb_recipe.id_member = tb_member.id
 JOIN tb_category ON tb_recipe.id_category = tb_category.id
-WHERE (tb_recipe.id = $recipeId AND tb_recipe.visibility = TRUE) OR (tb_recipe.id = $recipeId AND tb_recipe.id_member = $userId); -- $recipeId | $userId
+WHERE recipe_visibility(tb_recipe.id, $userId) = TRUE AND tb_recipe.id = $recipeId; -- $userId | $recipeId
 ```
 
 ---
@@ -1597,10 +1589,10 @@ WHERE tb_group = $groupId; -- $groupId
 
 ```sql=
 SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
-    tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time, -- TODO: visibility
+    tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
     tb_recipe.creation_time, 
-    tb_category.name AS category, coalesce(tb_recipe.score, 0) as score
-    -- , comment_elapsed_time(tb_recipe.creation_time) as elapsed_time  -- tried using this but was returning weird values :/
+    tb_category.name AS category, coalesce(tb_recipe.score, 0) as score, 
+	comment_elapsed_time(tb_recipe.creation_time) as elapsed_time
 
 FROM tb_recipe JOIN tb_category ON tb_recipe.id_category = tb_category.id
 
@@ -1624,23 +1616,10 @@ WHERE id_group = $id_group;
   </tr>
 </table>
 
-```sql=
--- Recipes
-SELECT *, ts_rank(query_table._search, to_tsquery('simple', 'egg | beef')) AS "rank", _search
-FROM    (SELECT tb_recipe.id AS recipe_id , tb_recipe.name AS recipe_name, tb_member.id AS member_id, tb_member.name AS member_name,
-        tb_category.name AS category, string_agg(tb_tag.name, ' ') AS tag,
-        (setweight(tb_recipe.search, 'A') ||
-        setweight(tb_category.search, 'B') ||
-        setweight(to_tsvector('english', string_agg(tb_tag.name, ' ')), 'B') ||
-        setweight(tb_member.search, 'C')) AS _search
-        FROM tb_recipe
-        JOIN tb_member ON tb_recipe.id_member = tb_member.id
-        JOIN tb_category ON tb_recipe.id_category = tb_category.id
-        JOIN tb_tag_recipe ON tb_recipe.id = tb_tag_recipe.id_recipe
-        JOIN tb_tag ON tb_tag_recipe.id_tag = tb_tag.id
-        GROUP BY tb_recipe.id, tb_member.id, tb_category.name, tb_category.search
-        ORDER BY tb_recipe.id) AS query_table
-WHERE query_table._search @@ to_tsquery('simple', 'egg | beef')
+```sql=    
+SELECT *, ts_rank("search", to_tsquery('english', 'egg | beef')) AS "rank"
+FROM recipes_fts_view
+WHERE "search" @@ to_tsquery('english', 'egg | beef') AND recipe_visibility(recipes_fts_view.recipe_id, $userId) = TRUE
 ORDER BY "rank" DESC;
 ```
 
@@ -2079,15 +2058,15 @@ WHERE id = $idFavouriteNotification;
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Medium</td>
   </tr>
   <tr>
       <th>Clustering</th>
-      <td>No</td>
+      <td>Yes</td>
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Queries related have to be very fast and executed many times; doesn't need range support; cardinality is medium so it's a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2121,7 +2100,7 @@ CREATE INDEX member_recipe_index ON tb_recipe USING hash(id_member);
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Low</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2129,7 +2108,7 @@ CREATE INDEX member_recipe_index ON tb_recipe USING hash(id_member);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT02 and SELECT07 used to search recipes' categories. Has to be fast because it's executed many times; doesn't need range support and because cardinality is low, it's not a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2163,7 +2142,7 @@ CREATE INDEX category_recipe_index ON tb_recipe USING hash(id_category);
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Medium</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2171,7 +2150,7 @@ CREATE INDEX category_recipe_index ON tb_recipe USING hash(id_category);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT23 has to be fast because it's executed many times; it does need range support; cardinality is medium and because the table tb_recipe has big tuples, it's not a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2205,7 +2184,7 @@ CREATE INDEX group_recipe_index ON tb_recipe USING hash(id_group);
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Medium</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2213,7 +2192,7 @@ CREATE INDEX group_recipe_index ON tb_recipe USING hash(id_group);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT13 is used to search the messages between two users really fast. </td>
   </tr>
 </table>
 
@@ -2247,7 +2226,7 @@ CREATE INDEX message_index ON tb_message (id_sender, id_receiver);
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Medium</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2281,48 +2260,6 @@ CREATE INDEX rating_index ON tb_recipe USING btree(score); -- B-tree by default
   </tr>
   <tr>
       <th>Attribute</th>
-      <td>id_member</td>
-  </tr>
-  <tr>
-      <th>Type</th>
-      <td>Hash</td>
-  </tr>
-  <tr>
-      <th>Cardinality</th>
-      <td>TODO</td>
-  </tr>
-  <tr>
-      <th>Clustering</th>
-      <td>No</td>
-  </tr>
-  <tr>
-      <th>Justification</th>
-      <td>TODO</td>
-  </tr>
-</table>
-
-```sql=
-DROP INDEX IF EXISTS member_comment_index;
-CREATE INDEX member_comment_index ON tb_comment USING hash(id_member);
-```
-
----
-
-<table>
-  <tr>
-      <th>Index</th>
-      <td><strong>IDX07</strong></td>
-  </tr>
-  <tr>
-      <th>Related Queries</th>
-      <td>SELECT11</td>
-  </tr>
-  <tr>
-      <th>Relation</th>
-      <td>tb_comment</td>
-  </tr>
-  <tr>
-      <th>Attribute</th>
       <td>id_recipe</td>
   </tr>
   <tr>
@@ -2331,7 +2268,7 @@ CREATE INDEX member_comment_index ON tb_comment USING hash(id_member);
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Medium</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2353,7 +2290,7 @@ CREATE INDEX recipe_comment_index ON tb_comment USING hash(id_recipe);
 <table>
   <tr>
       <th>Index</th>
-      <td><strong>IDX08</strong></td>
+      <td><strong>IDX07</strong></td>
   </tr>
   <tr>
       <th>Related Queries</th>
@@ -2373,7 +2310,7 @@ CREATE INDEX recipe_comment_index ON tb_comment USING hash(id_recipe);
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Medium</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2395,7 +2332,7 @@ CREATE INDEX receiver_delete_notification_index ON tb_delete_notification USING 
 <table>
   <tr>
       <th>Index</th>
-      <td><strong>IDX09</strong></td>
+      <td><strong>IDX08</strong></td>
   </tr>
   <tr>
       <th>Related Queries</th>
@@ -2411,11 +2348,11 @@ CREATE INDEX receiver_delete_notification_index ON tb_delete_notification USING 
   </tr>
   <tr>
       <th>Type</th>
-      <td>B-tree></td>
+      <td>B-tree</td>
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>High</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2437,7 +2374,7 @@ CREATE INDEX recipe_creation_time_index ON tb_recipe USING btree(creation_time);
 <table>
   <tr>
       <th>Index</th>
-      <td><strong>IDX10</strong></td>
+      <td><strong>IDX09</strong></td>
   </tr>
   <tr>
       <th>Related Queries</th>
@@ -2457,7 +2394,7 @@ CREATE INDEX recipe_creation_time_index ON tb_recipe USING btree(creation_time);
   </tr>
   <tr>
       <th>Cardinality</th>
-      <td>TODO</td>
+      <td>Low</td>
   </tr>
   <tr>
       <th>Clustering</th>
@@ -2479,7 +2416,7 @@ CREATE INDEX recipe_difficulty_index ON tb_recipe USING hash(difficulty);
 <table>
   <tr>
       <th>Index</th>
-      <td><strong>IDX11</strong></td>
+      <td><strong>IDX10</strong></td>
   </tr>
   <tr>
       <th>Related Queries</th>
@@ -2520,7 +2457,7 @@ CREATE INDEX categories_fts ON tb_category USING GIN(search);
 <table>
   <tr>
       <th>Index</th>
-      <td><strong>IDX12</strong></td>
+      <td><strong>IDX11</strong></td>
   </tr>
   <tr>
       <th>Related Queries</th>
@@ -2561,7 +2498,7 @@ CREATE INDEX users_fts ON tb_member USING GIN(search);
 <table>
   <tr>
       <th>Index</th>
-      <td><strong>IDX13</strong></td>
+      <td><strong>IDX12</strong></td>
   </tr>
   <tr>
       <th>Related Queries</th>
@@ -2594,7 +2531,7 @@ ALTER TABLE tb_recipe
 ADD COLUMN search tsvector;
 
 DROP INDEX IF EXISTS recipes_fts;
-CREATE INDEX recipes_fts ON tb_recipe USING GIN(search);
+CREATE INDEX recipes_fts ON recipes_fts_view USING GIN(search);
 ```
 
 ---
@@ -2602,7 +2539,7 @@ CREATE INDEX recipes_fts ON tb_recipe USING GIN(search);
 <table>
   <tr>
       <th>Index</th>
-      <td><strong>IDX14</strong></td>
+      <td><strong>IDX13</strong></td>
   </tr>
   <tr>
       <th>Related Queries</th>
@@ -2726,6 +2663,117 @@ END;
 $timeString$ LANGUAGE plpgsql;
 ```
 
+<table>
+  <tr>
+      <th>User-Defined Function</th>
+      <td><strong>UDF02</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This user-defined function will be used in Laravel to refresh the Materialized View regarding recipes' FTS. It will be a cron job.</td>
+  </tr>
+</table>
+
+```sql=
+DROP MATERIALIZED VIEW IF EXISTS recipes_fts_view;
+CREATE MATERIALIZED VIEW recipes_fts_view AS
+    SELECT tb_recipe.id AS recipe_id , tb_recipe.name AS recipe_name, tb_member.id AS member_id, tb_member.name AS member_name,
+        tb_category.name AS category, string_agg(tb_tag.name, ' ') AS tag,
+        (setweight(to_tsvector('english', tb_recipe.name), 'A') ||
+        setweight(to_tsvector('english', tb_category.name), 'B') ||
+        setweight(to_tsvector('english', string_agg(tb_tag.name, ' ')), 'B') ||
+        setweight(to_tsvector('simple', tb_member.name), 'C')) AS search
+    FROM tb_recipe
+    JOIN tb_member ON tb_recipe.id_member = tb_member.id
+    JOIN tb_category ON tb_recipe.id_category = tb_category.id
+    JOIN tb_tag_recipe ON tb_recipe.id = tb_tag_recipe.id_recipe
+    JOIN tb_tag ON tb_tag_recipe.id_tag = tb_tag.id
+    GROUP BY tb_recipe.id, tb_member.id, tb_category.name
+    ORDER BY tb_recipe.id;
+
+-- We will have a Laravel cron job to execute this UDF.
+DROP FUNCTION IF EXISTS recipes_fts_UDF() CASCADE;
+CREATE OR REPLACE FUNCTION recipes_fts_UDF() 
+RETURNS void AS $$
+BEGIN
+    REFRESH MATERIALIZED VIEW recipes_fts_view;
+END
+$$ LANGUAGE plpgsql;
+```
+
+---
+
+<table>
+  <tr>
+      <th>User-Defined Function</th>
+      <td><strong>UDF03</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This user-defined function will check if a recipe is visible.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS recipe_visibility();
+CREATE OR REPLACE FUNCTION recipe_visibility(id_recipe integer, id_user integer)
+RETURNS BOOLEAN AS $$ 
+DECLARE 
+    _id_group integer;
+    group_visibility boolean;
+    author_visibility boolean;
+    id_author integer;
+BEGIN
+    SELECT tb_recipe.id_group INTO _id_group
+    FROM tb_recipe 
+    WHERE tb_recipe.id = id_recipe;
+	
+	-- Recipe belongs to a group and the group is public or the user is a member of that group
+    IF _id_group IS NOT NULL THEN
+        SELECT visibility INTO group_visibility FROM tb_group;
+        IF group_visibility = TRUE THEN
+            RETURN TRUE;
+        END IF; 
+        IF EXISTS(
+            SELECT * FROM tb_group_member 
+            WHERE tb_group_member.id_group = _id_group AND tb_group_member.id_member = id_user) THEN
+            RETURN TRUE;
+        END IF;
+    END IF;
+
+    SELECT tb_member.visibility INTO author_visibility
+    FROM tb_recipe
+    JOIN tb_member ON tb_recipe.id_member = tb_member.id
+    WHERE tb_recipe.id = id_recipe;
+
+    SELECT tb_recipe.id_member INTO id_author
+    FROM tb_recipe
+    JOIN tb_member ON tb_recipe.id_member = tb_member.id
+    WHERE tb_recipe.id = id_recipe;
+	
+	-- Recipe's author profile visibility if public
+    IF author_visibility = TRUE THEN
+        RETURN TRUE;
+    END IF;
+	
+	-- User follows recipe's author
+    IF EXISTS (
+        SELECT * FROM tb_following
+        WHERE tb_following.id_following = id_user AND tb_following.id_followed = id_author
+        AND state = 'accepted') THEN
+        RETURN TRUE;
+    END IF;
+
+	-- User is the recipe's creator
+	IF id_author = id_user THEN
+		RETURN TRUE;
+	END IF;
+
+    RETURN FALSE;
+END;
+$$ LANGUAGE plpgsql;
+```
+
 ---
 
 <table>
@@ -2735,7 +2783,7 @@ $timeString$ LANGUAGE plpgsql;
   </tr>
   <tr>
       <th>Description</th>
-      <td>An user can only rate a recipe once. This trigger raises an exception is that rule is being broken by the update or insertion of a comment or review.</td>
+      <td>An user can only rate a recipe once. This trigger raises an exception if that rule is being broken by the update or insertion of a comment or review.</td>
   </tr>
 </table>
 
@@ -2877,18 +2925,11 @@ EXECUTE PROCEDURE default_following_state();
 </table>
 
 ```sql=
-CREATE FUNCTION name_search() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION name_search() RETURNS TRIGGER AS $$
 DECLARE
     idiom regconfig := TG_ARGV[0];
 BEGIN
-    IF TG_OP = 'INSERT' THEN
-        NEW.search = to_tsvector(idiom, NEW.name);
-    END IF;
-    IF TG_OP = 'UPDATE' THEN
-        IF NEW.name <> OLD.name THEN   
-            NEW.search = to_tsvector(idiom, NEW.name);
-        END IF;
-    END IF;
+    NEW.search = to_tsvector(idiom, NEW.name);
     RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
@@ -2910,7 +2951,7 @@ $$ LANGUAGE plpgsql;
 ```sql=
 DROP TRIGGER IF EXISTS category_search_tg ON tb_category;
 CREATE TRIGGER category_search_tg
-BEFORE INSERT OR UPDATE ON tb_category
+BEFORE INSERT OR UPDATE OF name ON tb_category
 FOR EACH ROW
 EXECUTE PROCEDURE name_search('english');
 ```
@@ -2931,7 +2972,7 @@ EXECUTE PROCEDURE name_search('english');
 ```sql=
 DROP TRIGGER IF EXISTS users_search_tg ON tb_member;
 CREATE TRIGGER users_search_tg
-BEFORE INSERT OR UPDATE ON tb_member
+BEFORE INSERT OR UPDATE OF name ON tb_member
 FOR EACH ROW
 EXECUTE PROCEDURE name_search('simple');
 ```
@@ -2945,14 +2986,14 @@ EXECUTE PROCEDURE name_search('simple');
   </tr>
   <tr>
       <th>Description</th>
-      <td>This trigger executes the TRIGGER05 procedure to an insertion or update on 'tb_recipe'.</td>
+      <td>This trigger executes the TRIGGER05 procedure to an insertion or update on 'tb_group'.</td>
   </tr>
 </table>
 
 ```sql=
-DROP TRIGGER IF EXISTS recipes_search_tg ON tb_recipe;
-CREATE TRIGGER recipes_search_tg
-BEFORE INSERT OR UPDATE ON tb_recipe
+DROP TRIGGER IF EXISTS groups_search_tg ON tb_group;
+CREATE TRIGGER groups_search_tg
+BEFORE INSERT OR UPDATE OF name ON tb_group
 FOR EACH ROW
 EXECUTE PROCEDURE name_search('english');
 ```
@@ -2966,17 +3007,297 @@ EXECUTE PROCEDURE name_search('english');
   </tr>
   <tr>
       <th>Description</th>
-      <td>This trigger executes the TRIGGER05 procedure to an insertion or update on 'tb_group'.</td>
+      <td>This trigger is used to update a recipe's score upon insert or update of a review's rating.</td>
   </tr>
 </table>
 
 ```sql=
-DROP TRIGGER IF EXISTS groups_search_tg ON tb_group;
-CREATE TRIGGER groups_search_tg
-BEFORE INSERT OR UPDATE ON tb_group
+DROP FUNCTION IF EXISTS score_recipe_insert_update() CASCADE;
+CREATE FUNCTION score_recipe_insert_update() RETURNS TRIGGER AS $$
+DECLARE 
+    totalScore real;
+BEGIN
+    SELECT score * num_rating INTO totalScore
+    FROM tb_recipe
+    WHERE id = NEW.id_recipe;
+
+    IF TG_OP = 'INSERT' THEN
+        UPDATE tb_recipe 
+        SET num_rating = num_rating + 1, score = (totalScore + NEW.rating) / (num_rating + 1)
+        WHERE tb_recipe.id = NEW.id_recipe;
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        UPDATE tb_recipe 
+        SET score = (totalScore + (NEW.rating - OLD.rating)) / num_rating
+        WHERE tb_recipe.id = NEW.id_recipe;
+    END IF;
+
+    RETURN NEW;
+END
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS score_recipe_insert_update_tg ON tb_comment;
+CREATE TRIGGER score_recipe_insert_update_tg
+AFTER INSERT OR UPDATE OF rating ON tb_comment
 FOR EACH ROW
-EXECUTE PROCEDURE name_search('english');
+WHEN (NEW.rating IS NOT NULL)
+EXECUTE PROCEDURE score_recipe_insert_update();
 ```
+
+---
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER10</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to update a recipe's score upon deletion of a review.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS score_recipe_delete() CASCADE;
+CREATE FUNCTION score_recipe_delete() RETURNS TRIGGER AS $$
+DECLARE
+    totalScore real;
+BEGIN
+    SELECT score * num_rating INTO totalScore
+    FROM tb_recipe
+    WHERE id = OLD.id_recipe;
+
+    UPDATE tb_recipe
+    SET num_rating = num_rating - 1, score = (totalScore - OLD.rating) / (num_rating - 1)
+    WHERE tb_recipe.id = OLD.id_recipe;
+
+    RETURN OLD;    
+END
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS score_recipe_delete_tg ON tb_comment;
+CREATE TRIGGER score_recipe_delete_tg
+AFTER DELETE ON tb_comment
+FOR EACH ROW
+WHEN (OLD.rating IS NOT NULL)
+EXECUTE PROCEDURE score_recipe_delete();
+```
+
+---
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER11</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to update a user's score upon insert of a recipe.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS score_member_insert() CASCADE;
+CREATE FUNCTION score_member_insert() RETURNS TRIGGER AS $$
+BEGIN
+    UPDATE tb_member 
+    SET num_rating = num_rating + 1
+    WHERE tb_member.id = NEW.id_member;
+
+    RETURN NEW;
+END
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS score_member_insert_tg ON tb_recipe;
+CREATE TRIGGER score_member_insert_tg
+AFTER INSERT ON tb_recipe
+FOR EACH ROW
+EXECUTE PROCEDURE score_member_insert();
+```
+
+---
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER12</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to update a user's score upon update of a recipe's score.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS score_member_update() CASCADE;
+CREATE FUNCTION score_member_update() RETURNS TRIGGER AS $$
+DECLARE
+    totalScore real;
+BEGIN
+    SELECT score * num_rating INTO totalScore
+    FROM tb_member
+    WHERE id = NEW.id_member;
+
+    UPDATE tb_member 
+    SET score = (totalScore + (NEW.score - OLD.score)) / num_rating
+    WHERE tb_member.id = NEW.id_member;
+
+    RETURN NEW;
+END
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS score_member_update_tg ON tb_recipe;
+CREATE TRIGGER score_member_update_tg
+AFTER UPDATE OF score ON tb_recipe
+FOR EACH ROW
+EXECUTE PROCEDURE score_member_update();
+```
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER13</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to update a user's score upon delete of a recipe.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS score_member_delete() CASCADE;
+CREATE FUNCTION score_member_delete() RETURNS TRIGGER AS $$
+DECLARE
+    totalScore real;
+BEGIN
+    SELECT score * num_rating INTO totalScore
+    FROM tb_member
+    WHERE id = OLD.id_member;
+
+    UPDATE tb_member
+    SET num_rating = num_rating - 1, score = (totalScore - OLD.score) / (num_rating - 1)
+    WHERE tb_member.id = OLD.id_member;
+
+    RETURN OLD;    
+END
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS score_member_delete_tg ON tb_recipe;
+CREATE TRIGGER score_member_delete_tg
+AFTER DELETE ON tb_recipe
+FOR EACH ROW
+EXECUTE PROCEDURE score_member_delete();
+```
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER14</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to confirm that answers cannot have ratings.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS answer_rating() CASCADE;
+CREATE FUNCTION answer_rating() RETURNS TRIGGER AS
+$BODY$
+DECLARE
+    comment_rating integer := (SELECT rating FROM tb_comment WHERE id = NEW.id_comment);
+BEGIN
+    IF comment_rating IS NOT NULL THEN
+        RAISE EXCEPTION 'An answer cannot have a rating.';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS answer_rating_tg ON tb_answer;
+CREATE TRIGGER answer_rating_tg
+    BEFORE INSERT OR UPDATE ON tb_answer
+    FOR EACH ROW
+    EXECUTE PROCEDURE answer_rating();
+```
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER15</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to verify if the request for group membership is accepted automatically if the group is public or is pending otherwise.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS group_request() CASCADE;
+CREATE FUNCTION group_request() RETURNS TRIGGER AS
+$BODY$
+DECLARE
+    group_visibility boolean := (SELECT visibility FROM tb_group WHERE id = NEW.id_group);
+BEGIN
+    IF group_visibility = TRUE THEN
+        NEW.state := 'accepted';
+    ELSE
+        NEW.state := 'pending';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS group_request_tg ON tb_group_request;
+CREATE TRIGGER group_request_tg
+    BEFORE INSERT OR UPDATE ON tb_group_request
+    FOR EACH ROW
+    EXECUTE PROCEDURE group_request();
+```
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER16</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to add a comment notification after a comment is inserted.</td>
+  </tr>
+</table>
+
+```sql=
+DROP FUNCTION IF EXISTS add_comment_notification CASCADE;
+CREATE FUNCTION add_comment_notification() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    INSERT INTO tb_comment_notification (id_comment) VALUES (NEW.id);
+	RETURN NEW;
+END;
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS comment_notification ON tb_comment_notification CASCADE;
+CREATE TRIGGER comment_notification
+    AFTER INSERT ON tb_comment
+    FOR EACH ROW
+    EXECUTE PROCEDURE add_comment_notification();
+```
+
+<table>
+  <tr>
+      <th>Trigger</th>
+      <td><strong>TRIGGER17</strong></td>
+  </tr>
+  <tr>
+      <th>Description</th>
+      <td>This trigger is used to add a favourite notification after a user adds a recipe to the favourites.</td>
+  </tr>
+</table>
+
+
 
 ### 4. Transactions
 
@@ -2991,12 +3312,12 @@ EXECUTE PROCEDURE name_search('english');
   </tr>
   <tr>
       <th>Isolation Level</th>
-      <td>Read commited</td>
+      <td>Read committed</td>
   </tr>
 </table>
 
 ```sql=
-SET TRANSACTION ISOLATION LEVEL READ COMMITED;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 BEGIN TRANSACTION;
 
 INSERT INTO tb_recipe (name, difficulty, description, servings, preparation_time, cooking_time, additional_time, visibility, creation_time, id_member, id_category)
@@ -3020,7 +3341,7 @@ COMMIT;
   </tr>
   <tr>
       <th>Justification</th>
-      <td>The answer insertion must be all or nothing, because we don't want to insert the new comment (which the answer) and then not have it linked with its parent, which would result in it being treated as if it was a regular comment. In this case, the isolation level doesn't have much importance, because we are only inserting.</td>
+      <td>The answer insertion must be all or nothing because we don't want to insert the new comment (which the answer) and then not have it linked with its parent, which would result in it being treated as if it was a regular comment. In this case, the isolation level doesn't have much importance, because we are only inserting.</td>
   </tr>
   <tr>
       <th>Isolation Level</th>
@@ -3029,7 +3350,7 @@ COMMIT;
 </table>
 
 ```sql=
-SET TRANSACTION ISOLATION LEVEL READ COMMITED;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 BEGIN TRANSACTION;
 
 WITH new_comment AS (
@@ -3050,7 +3371,7 @@ COMMIT;
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Updating a recipe must be an all or nothing operation because we don't want to have the recipe be partially altered, which would render it totally invalid. In this case, the isolation level doesn't have much importance, because we are only inserting.</td>
+      <td>Updating a recipe must be an all or nothing operation because we don't want to have the recipe be partially altered, which would render it invalid. In this case, the isolation level doesn't have much importance, because we are only inserting.</td>
   </tr>
   <tr>
       <th>Isolation Level</th>
@@ -3059,7 +3380,7 @@ COMMIT;
 </table>
 
 ```sql=
-SET TRANSACTION ISOLATION LEVEL READ COMMITED;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 BEGIN TRANSACTION;
 
 UPDATE tb_recipe
@@ -3091,10 +3412,224 @@ DELETE FROM tb_ingredient_recipe WHERE id_recipe = $id_recipe AND id_ingredient 
 COMMIT;
 ```
 
-### 5. Complete SQL Code
+---
 
-> The database script must also include the SQL to populate a database with test data with an amount of tuples suitable for testing and with plausible values for the fields of the database.  
-> This code should also be included in the group's git repository as an SQL script, and a link include here.
+<table>
+  <tr>
+      <th>T04</th>
+      <td>Member Information</td>
+  </tr>
+  <tr>
+      <th>Justification</th>
+      <td>In a transaction the insertion of new rows in the tables related to the member (tb_following, tg_group_member, tb_recipe and tb_category) information can happen, which will imply that the information retrieved in the remaining selects is different, consequently resulting in a Phantom Read. It's READ ONLY because it only uses selects.</td>
+  </tr>
+  <tr>
+      <th>Isolation Level</th>
+      <td>SERIALIZABLE READ ONLY</td>
+  </tr>
+</table>
+
+```sql=
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
+BEGIN TRANSACTION;
+
+SELECT tb_member.name, tb_member.username, tb_member.city, tb_member.bio, coalesce(tb_member.score, 0) AS score, tb_country.name AS country,
+(SELECT COUNT(*) FROM tb_recipe WHERE id_member = tb_member.id) AS number_recipes,
+(SELECT COUNT(*) FROM tb_following WHERE id_following = tb_member.id) AS number_following,
+(SELECT COUNT(*) FROM tb_following WHERE id_followed = tb_member.id) AS number_followed
+FROM tb_member
+JOIN tb_country ON tb_member.id_country = tb_country.id
+WHERE tb_member.id = $userId; -- $userId
+
+-- Users following (Profile)
+
+SELECT tb_following.id_followed 
+FROM tb_following
+WHERE tb_following.id_following = $userId; -- $userId
+
+-- User Groups (Profile)
+
+SELECT tb_group.id, tb_group.name
+FROM tb_group_member
+JOIN tb_group ON tb_group_member.id_group = tb_group.id
+WHERE tb_group_member.id_member = $userId; -- $userId
+
+-- Member Recipes 
+
+SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
+    tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
+    tb_recipe.creation_time, recipe_visibility(tb_recipe.id, $userId) AS visibility,
+    tb_category.name AS category, score,
+    comment_elapsed_time(tb_recipe.creation_time) as elapsed_time  
+FROM tb_recipe JOIN tb_category ON tb_recipe.id_category = tb_category.id
+WHERE id_member = $userId AND id_group IS NULL; 
+
+COMMIT;
+```
+
+---
+
+<table>
+  <tr>
+      <th>T05</th>
+      <td>Recipe Information</td>
+  </tr>
+  <tr>
+      <th>Justification</th>
+      <td>In a transaction the insertion of new rows in the tables related to the recipe (tb_tags, tb_ingredients, tb_steps, tb_recipe, tb_comment, etc.) information can happen, which will imply that the information retrieved in the remaining selects is different, consequently resulting in a Phantom Read. It's READ ONLY because it only uses selects.</td>
+  </tr>
+  <tr>
+      <th>Isolation Level</th>
+      <td>SERIALIZABLE READ ONLY</td>
+  </tr>
+</table>
+
+```sql=
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
+BEGIN TRANSACTION;
+
+SELECT tb_recipe.name, tb_recipe.description, tb_recipe.servings, tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
+    tb_recipe.creation_time, score, tb_member.name AS member_name, tb_member.username AS member_username, tb_category.name AS category,
+    (SELECT COUNT(*) FROM tb_comment WHERE id_recipe = tb_recipe.id AND rating IS NOT NULL) AS number_ratings,
+FROM tb_recipe
+JOIN tb_member ON tb_recipe.id_member = tb_member.id
+JOIN tb_category ON tb_recipe.id_category = tb_category.id
+WHERE recipe_visibility(tb_recipe.id, $userId) = TRUE AND tb_recipe.id = $recipeId; -- $userId | $recipeId
+
+-- Tags
+
+SELECT tb_tag.id, tb_tag.name
+FROM tb_tag_recipe
+JOIN tb_recipe ON tb_tag_recipe.id_recipe = tb_recipe.id
+JOIN tb_tag ON tb_tag_recipe.id_tag = tb_tag.id
+WHERE tb_recipe.id = $recipeId; -- $recipeId
+
+-- Ingredients
+
+SELECT tb_ingredient.id, tb_ingredient.name, tb_ingredient_recipe.quantity, tb_unit.name
+FROM tb_ingredient_recipe
+JOIN tb_recipe ON tb_ingredient_recipe.id_recipe = tb_recipe.id
+JOIN tb_ingredient ON tb_ingredient_recipe.id_ingredient = tb_ingredient.id
+JOIN tb_unit ON tb_ingredient_recipe.id_unit = tb_unit.id
+WHERE tb_recipe.id = $recipeId; -- $recipeId
+
+-- Steps
+
+SELECT tb_step.id, tb_step.name, tb_step.description
+FROM tb_step
+JOIN tb_recipe ON tb_step.id_recipe = tb_recipe.id
+WHERE tb_recipe.id = $recipeId; -- $recipeId
+
+-- Note: Need to execute first the comment_elapsed_time UDF.
+
+-- Comments
+
+SELECT tb_comment.id, tb_comment.text, comment_elapsed_time(tb_comment.post_time), tb_answer.father_comment, tb_member.name, tb_member.id
+FROM tb_comment
+JOIN tb_answer ON tb_comment.id = tb_answer.id_comment
+JOIN tb_member ON tb_comment.id_member = tb_member.id
+WHERE tb_comment.id_recipe = $recipeId; -- $recipeId
+
+-- Reviews
+
+SELECT tb_comment.id, tb_comment.text, tb_comment.rating, comment_elapsed_time(tb_comment.post_time)
+FROM tb_comment
+JOIN tb_recipe ON tb_comment.id = tb_recipe.id
+WHERE tb_comment.rating IS NOT NULL AND tb_recipe.id = $recipeId; -- $recipeId
+
+
+COMMIT;
+```
+
+---
+
+<table>
+  <tr>
+      <th>T06</th>
+      <td>Group Member Acceptance</td>
+  </tr>
+  <tr>
+      <th>Justification</th>
+      <td>This transactions exists to update the request of a member when they are inserted in the group.</td>
+  </tr>
+  <tr>
+      <th>Isolation Level</th>
+      <td>READ COMMITTED</td>
+  </tr>
+</table>
+
+```sql=
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+BEGIN TRANSACTION;
+
+-- Insert into group member
+INSERT INTO tb_group_member (id_member, id_group)
+    VALUES ($id_member, $id_group);
+
+-- Change group request to accepted
+UPDATE tb_group_request
+    SET state = 'accepted'
+    WHERE id_member = $id_member AND id_group = $id_group;
+
+COMMIT;
+```
+
+<table>
+  <tr>
+      <th>T07</th>
+      <td>Get group information</td>
+  </tr>
+  <tr>
+      <th>Justification</th>
+      <td>This transaction exists to get all the information of a group. It's READ ONLY because it only uses selects.</td>
+  </tr>
+  <tr>
+      <th>Isolation Level</th>
+      <td>SERIALIZABLE READ ONLY</td>
+  </tr>
+</table>
+
+```sql=
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
+BEGIN TRANSACTION;
+
+-- Group Information 
+
+SELECT tb_group.name, tb_group.description
+FROM tb_group
+WHERE tb_group.id = $groupId; -- $groupId
+
+-- Members
+
+SELECT tb_member.id, tb_member.username
+FROM tb_group_member
+JOIN tb_member ON tb_group_member.id_member = tb_member.id
+WHERE tb_group_member.id_group = $groupId; -- $groupId
+
+-- Group Requests
+
+SELECT tb_group_request.state, tb_member.id, tb_member.name, tb_member.username
+FROM tb_group_request
+JOIN tb_member ON tb_group_request.id_member = tb_member.id
+WHERE tb_group = $groupId; -- $groupId
+
+-- Group recipes
+
+SELECT tb_recipe.id, tb_recipe.name, tb_recipe.description, tb_recipe.servings, 
+    tb_recipe.preparation_time, tb_recipe.cooking_time, tb_recipe.additional_time,
+    tb_recipe.creation_time, 
+    tb_category.name AS category, coalesce(tb_recipe.score, 0) as score, 
+	comment_elapsed_time(tb_recipe.creation_time) as elapsed_time
+
+FROM tb_recipe JOIN tb_category ON tb_recipe.id_category = tb_category.id
+
+WHERE id_group = $id_group;
+
+
+COMMIT;
+```
+
+### 5. Complete SQL Code
 
 #### 5.1. Database schema
 
@@ -3102,7 +3637,7 @@ The database schema script can be consulted [here](https://git.fe.up.pt/lbaw/lba
 
 #### 5.2. Database population
 
-The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/populate.pgsql).
+The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/schema.pgsql).
 
 ---
 
