@@ -1,4 +1,4 @@
-# EAP: Architecture Specification and Prototype
+TasteBuds helps people build a community of diverse, healthy and tasty eating habits.
 
 ## A7: High-level architecture. Privileges. Web resources specification
 

@@ -1,4 +1,3 @@
-<!--# ER: Requirements Specification Component-->
 TasteBuds helps people build a community of diverse, healthy and tasty eating habits.
 
 ## A1: TasteBuds
