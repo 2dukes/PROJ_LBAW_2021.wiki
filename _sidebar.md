@@ -20,7 +20,7 @@
 
 - [A6: Indexes, Triggers, User Functions, Transactions and Population](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component#a6-indexes-triggers-user-functions-transactions-and-population)
 
-[EAP: Architecture Specification and Prototype](EAP:-Architecture-Specification and-Prototype)
+[EAP: Architecture Specification and Prototype](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EAP:-Architecture-Specification and-Prototype)
 
 - [A7: High-level Architecture. Privileges. Web Resources Specification]()
 
