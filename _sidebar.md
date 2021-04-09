@@ -19,3 +19,9 @@
 - [A5: Relational Schema, Validation and Schema Refinement](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component#a5-relational-schema-validation-and-schema-refinement)
 
 - [A6: Indexes, Triggers, User Functions, Transactions and Population](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EBD:-Database-Specification-Component#a6-indexes-triggers-user-functions-transactions-and-population)
+
+[EAP: Architecture Specification and Prototype](EAP:-Architecture-Specification and-Prototype)
+
+- [A7: High-level Architecture. Privileges. Web Resources Specification]()
+
+- [A8: Vertical prototype]()
