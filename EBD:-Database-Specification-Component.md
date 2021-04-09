@@ -2192,7 +2192,7 @@ CREATE INDEX group_recipe_index ON tb_recipe USING hash(id_group);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Query SELECT13 is used to search the messages between two users really fast. </td>
+      <td>Query SELECT13 is used to search the messages between two users really fast. It doesn't need range support; cardinality is medium so it's a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2234,7 +2234,7 @@ CREATE INDEX message_index ON tb_message (id_sender, id_receiver);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT06 is used</td>
   </tr>
 </table>
 
@@ -3297,7 +3297,24 @@ CREATE TRIGGER comment_notification
   </tr>
 </table>
 
+```sql
+DROP FUNCTION IF EXISTS add_favourite_notification CASCADE;
+CREATE FUNCTION add_favourite_notification() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    INSERT INTO tb_favourite_notification (id_caused_by, id_recipe)
+    VALUES (NEW.id_member, NEW.id_recipe);
+    RETURN NEW;
+END;
+$BODY$
+LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS favourite_notification ON tb_favourite_notification CASCADE;
+CREATE TRIGGER favourite_notification
+    AFTER INSERT ON tb_favourite
+    FOR EACH ROW
+    EXECUTE PROCEDURE add_favourite_notification();
+```
 
 ### 4. Transactions
 
