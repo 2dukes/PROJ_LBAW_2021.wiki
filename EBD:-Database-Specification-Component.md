@@ -1750,7 +1750,7 @@ WHERE id = $idFavouriteNotification;
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Queries related have to be very fast and executed many times; doesn't need range support; cardinality is medium so it's a good candidate for clustering.</td>
+      <td>Queries related have to be very fast and executed many times; doesn't need range query support; cardinality is medium, so it's a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -1788,11 +1788,11 @@ CREATE INDEX member_recipe_index ON tb_recipe USING hash(id_member);
   </tr>
   <tr>
       <th>Clustering</th>
-      <td>No</td>
+      <td>Yes</td>
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Query SELECT02 and SELECT07 used to search recipes' categories. Has to be fast because it's executed many times; doesn't need range support and because cardinality is low, it's not a good candidate for clustering.</td>
+      <td>Query SELECT02 and SELECT07 are used to search recipes' categories. It has to be fast because it's executed many times; doesn't need range query support and, because cardinality is low, it's a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -1834,7 +1834,7 @@ CREATE INDEX category_recipe_index ON tb_recipe USING hash(id_category);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Query SELECT23 has to be fast because it's executed many times; it does need range support; cardinality is medium and because the table tb_recipe has big tuples, it's not a good candidate for clustering.</td>
+      <td>Query SELECT23 has to be fast because it's executed many times; it does not need range support; cardinality is medium and, because the table tb_recipe has big tuples, it's not a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -1876,7 +1876,7 @@ CREATE INDEX group_recipe_index ON tb_recipe USING hash(id_group);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Query SELECT13 is used to search the messages between two users really fast. It doesn't need range support; cardinality is medium so it's a good candidate for clustering.</td>
+      <td>Query SELECT13 is used to search the messages between two users really fast. It doesn't need range query support; cardinality is medium so it's a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -1918,7 +1918,7 @@ CREATE INDEX message_index ON tb_message (id_sender, id_receiver);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Query SELECT06 is used to filter feed recipes by score. It needs range support; cardinality is medium and as table tb_recipe has many tuples, it's not a good candidate for clustering.</td>
+      <td>Query SELECT06 is used to filter feed recipes by score. It needs range query support; cardinality is medium and, as table tb_recipe has many tuples, it's not a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -1956,11 +1956,11 @@ CREATE INDEX rating_index ON tb_recipe USING btree(score); -- B-tree by default
   </tr>
   <tr>
       <th>Clustering</th>
-      <td>No</td>
+      <td>Yes</td>
   </tr>
   <tr>
       <th>Justification</th>
-      <td>Query SELECT11 is used to </td>
+      <td>Query SELECT11 is used to get a recipe's comments. It has to be executed many times; It doesn't need range support; cardinality is medium, so it's a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2002,7 +2002,7 @@ CREATE INDEX recipe_comment_index ON tb_comment USING hash(id_recipe);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT15 is used to get the delete notifications of a given member. It doesn't need range support; cardinality is medium, so it's not a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2044,7 +2044,7 @@ CREATE INDEX receiver_delete_notification_index ON tb_delete_notification USING 
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT04 is used to filter recipes by date. It has to be fast because it's executed many times. It needs range query support and cardinality is high because the exact creation_time of a recipe will be practically unique. It's not a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2082,11 +2082,11 @@ CREATE INDEX recipe_creation_time_index ON tb_recipe USING btree(creation_time);
   </tr>
   <tr>
       <th>Clustering</th>
-      <td>No</td>
+      <td>Yes</td>
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT05 is used to filter feed recipes by difficulty. It's executed many times and doesn't need range query support. Cardinality is low, so it's a good candidate for clustering.</td>
   </tr>
 </table>
 
@@ -2124,7 +2124,7 @@ CREATE INDEX recipe_difficulty_index ON tb_recipe USING hash(difficulty);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT25 is used to search categories given by a user's input (FTS). It's executed many times so it has to be fast. It's a GIN because the referred tuple won't be updated that frequently. This way we make searches fast. No clustering needed because the search has high cardinality.</td>
   </tr>
 </table>
 
@@ -2165,7 +2165,7 @@ CREATE INDEX categories_fts ON tb_category USING GIN(search);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT26 is used to search members given by a user's input (FTS). It's executed many times so it has to be fast. It's a GIN because the referred tuple won't be updated that frequently. This way we make searches fast. No clustering needed because the search has high cardinality.</td>
   </tr>
 </table>
 
@@ -2206,7 +2206,7 @@ CREATE INDEX users_fts ON tb_member USING GIN(search);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT24 is used to search recipes given by a user's input (FTS). It's executed many times so it has to be fast. It's a GIN because the referred tuple won't be updated that frequently. This way we make searches fast. No clustering needed because the search has high cardinality.</td>
   </tr>
 </table>
 
@@ -2247,7 +2247,7 @@ CREATE INDEX recipes_fts ON recipes_fts_view USING GIN(search);
   </tr>
   <tr>
       <th>Justification</th>
-      <td>TODO</td>
+      <td>Query SELECT27 is used to search groups given by a user's input (FTS). It's executed many times so it has to be fast. It's a GIN because the referred tuple won't be updated that frequently. This way we make searches fast. No clustering needed because the search has high cardinality.</td>
   </tr>
 </table>
 
@@ -3013,7 +3013,7 @@ CREATE TRIGGER favourite_notification
   </tr>
   <tr>
       <th>Isolation Level</th>
-      <td>Read committed</td>
+      <td>READ COMMITTED</td>
   </tr>
 </table>
 
@@ -3046,7 +3046,7 @@ COMMIT;
   </tr>
   <tr>
       <th>Isolation Level</th>
-      <td>Read committed</td>
+      <td>READ COMMITTED</td>
   </tr>
 </table>
 
@@ -3076,7 +3076,7 @@ COMMIT;
   </tr>
   <tr>
       <th>Isolation Level</th>
-      <td>Read committed</td>
+      <td>READ COMMITTED</td>
   </tr>
 </table>
 
@@ -3339,6 +3339,10 @@ The database schema script can be consulted [here](https://git.fe.up.pt/lbaw/lba
 #### 5.2. Database population
 
 The database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/schema.pgsql).
+
+#### 5.3. After Populate
+
+The script to be executed after the database population script can be consulted [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/ebd/afterPopulate.pgsql).
 
 ---
 
