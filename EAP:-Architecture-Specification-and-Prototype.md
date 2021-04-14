@@ -65,7 +65,7 @@ OpenAPI specification in YAML format to describe the web application's web resou
 Link to the .yaml file in the group's repository.
 Link to the Swagger generated documentation (e.g. https://app.swaggerhub.com/apis-docs/...).
 
-The yaml code can be found (here)[https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml].
+The yaml code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml).
 
 ## A8: Vertical prototype
 
