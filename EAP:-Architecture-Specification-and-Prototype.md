@@ -76,3 +76,21 @@ The yaml code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/
 #### 1.2. Implemented Web Resources
 
 ### 2. Prototype
+
+---
+
+## Revision history
+
+No changes made after the first submission.
+
+---
+
+GROUP2135, DD/MM/YY
+
+Alexandre Abreu, [up201800168@fe.up.pt](mailto:up201800168@fe.up.pt)
+
+Rafael Cristino, [up201806680@fe.up.pt](mailto:up201806680@fe.up.pt)
+
+Rui Pinto, [up201806441@fe.up.pt](mailto:up201806441@fe.up.pt)
+
+Tiago Gomes, [up201806658@fe.up.pt](mailto:up201806658@fe.up.pt) (Editor)
