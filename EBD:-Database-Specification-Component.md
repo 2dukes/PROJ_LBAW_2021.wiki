@@ -2,7 +2,7 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 
 ## A4: Conceptual Data Model
 
-This artefact contains the Conceptual Domain Model that will be used by the database. which is the UML class diagram for the relational database that depicts the relationships between the entities of the domain.
+This artefact contains the Conceptual Domain Model that will be used by the database, namely the UML class diagram that depicts the relationships between the entities of the domain.
 
 ### 1. Class Diagram
 
@@ -14,7 +14,7 @@ This artefact contains the Conceptual Domain Model that will be used by the data
 
 ## A5: Relational Schema, Validation and Schema Refinement
 
-This artefact contains the Relational Schema which depicts the relations in the way they will be represented in the database, as well as its validation and refinement. Finally it also includes the SQL schema script.
+This artefact contains the Relational Schema which depicts the relations in the way they will be represented in the database, as well as its validation, refinement and SQL code.
 
 ### 1. Relational Schema
 
