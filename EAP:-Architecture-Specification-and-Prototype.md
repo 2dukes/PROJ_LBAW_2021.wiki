@@ -65,7 +65,7 @@ OpenAPI specification in YAML format to describe the web application's web resou
 
 The yaml code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml).
 
-The Swagger generated documentation can be found [here](https://app.swaggerhub.com/apis-docs/TasteBuds/taste-buds_api/1.0)
+The Swagger generated documentation can be found [here](https://app.swaggerhub.com/apis-docs/TasteBuds/taste-buds_api/1.0).
 
 ## A8: Vertical prototype
 
