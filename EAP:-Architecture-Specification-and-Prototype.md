@@ -62,20 +62,66 @@ This artefact's goal is to document the entire website API. All routes and respe
 ### 3. OpenAPI Specification
 
 OpenAPI specification in YAML format to describe the web application's web resources.
+Link to the .yaml file in the group's repository.
+Link to the Swagger generated documentation (e.g. https://app.swaggerhub.com/apis-docs/...).
 
-The yaml code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml).
-
-The Swagger generated documentation can be found [here](https://app.swaggerhub.com/apis-docs/TasteBuds/taste-buds_api/1.0).
+The yaml code can be found (here)[https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml].
 
 ## A8: Vertical prototype
+
+In this iteration, we developed a Vertical Prototype that aims the implementation of several user stories to validate the presented architecture. In this early stage of the project, the main goal is to gain some familiarity with Laravel. This prototype includes page visualization, insertion, edition, removal, permission control and success/error message display.
 
 ### 1. Implemented Features
 
 #### 1.1. Implemented User Stories
+The user stories that were implemented in the prototype are described in the following table.
+
+Reference  | Name                            | Priority | Description
+---------- | ------------------------------- | -------- | -----------
+US11       | See home                        | high     | As a *User*, I want to access the homepage, so that I can see the website's presentation.
+US16       | Read reviews                    | high     | As a *User*, I want to read all reviews of a post, so that I know what other people think about it.
+US17       | View a recipe                   | high     | As a *User*, I want to view all information of a specific public recipe, so that I can get all the information about it.
+US21       | Sign-in                         | high     | As a *Visitor*, I want to authenticate into the system, so that I can access privileged information.
+US22       | Sign-up                         | high     | As a *Visitor*, I want to register myself into the system, so that I can then authenticate myself.
+US39       | Post a recipe                   | high     | As a *Member*, I want to post recipes, so that I can share them with other users.
+US310      | Sign out                        | high     | As a *Member*, I want to sign out of the system, so that I can close the session.
+US315      | Save recipe                     | medium   | As a *Member*, I want to add a recipe to my favourites list, so that I can view it in the future more easily.
+US41       | Update a recipe                 | high     | As a *Post Author*, I want to update a recipe, so that I can change its information.
+US42       | Delete a recipe                 | high     | As a *Post Author*, I want to delete a recipe so that it's no longer in the website's database and no one can see it.
 
 #### 1.2. Implemented Web Resources
 
+The web resources that were implemented in the prototype are described in the next section. 
+
+**Module M01: Authentication and Individual Profile**  
+Web Resource Reference | URL
+---------------------- | ---
+R1002: Login form      | [/login](http://lbaw2135.lbaw-prod.fe.up.pt/login)
+R1003: Login Action    | POST /login
+R1004: Register form   | [/register](http://lbaw2135.lbaw-prod.fe.up.pt/register)
+R1005: Register Action | POST /register
+R1006: Logout Action   | POST /logout
+
+**Module M02: Recipes, categories, groups and members**  
+Web Resource Reference | URL
+---------------------- | ---
+R1011: View recipes    | [/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/recipe/1)
+R1012: Create Recipe   | POST /recipe
+R2101: Create recipe   | POST /api/recipe
+R2102: Get recipe      | [/api/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/api/recipe/1)
+R2103: Edit recipe     | PUT /api/recipe/{recipeId}
+R2104: Delete recipe   | DELETE /api/recipe/{recipeId}
+
 ### 2. Prototype
+
+The prototype is available [here](http://lbaw2135.lbaw-prod.fe.up.pt/)
+
+Credentials:
+- email: salma_brown@hotmail.com
+- password: 123456789
+- obs: This user has created the recipes with ids 1 and 65
+
+The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/tree/master/src)
 
 ---
 
