@@ -62,10 +62,10 @@ This artefact's goal is to document the entire website API. All routes and respe
 ### 3. OpenAPI Specification
 
 OpenAPI specification in YAML format to describe the web application's web resources.
-Link to the .yaml file in the group's repository.
-Link to the Swagger generated documentation (e.g. https://app.swaggerhub.com/apis-docs/...).
 
-The yaml code can be found (here)[https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml].
+The yaml code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml).
+
+The Swagger generated documentation can be found [here](https://app.swaggerhub.com/apis-docs/TasteBuds/taste-buds_api/1.0).
 
 ## A8: Vertical prototype
 
