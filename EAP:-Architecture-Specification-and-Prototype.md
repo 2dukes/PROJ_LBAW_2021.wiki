@@ -116,14 +116,14 @@ R2104: Delete recipe   | DELETE /api/recipe/{recipeId}
 
 ### 2. Prototype
 
-The prototype is available [here](http://lbaw2135.lbaw-prod.fe.up.pt/)
+The prototype is available [here](http://lbaw2135.lbaw-prod.fe.up.pt/).
 
 Credentials:
 - email: salma_brown@hotmail.com
 - password: 123456789
 - obs: This user has created the recipes with ids 1 and 65
 
-The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/tree/master/src)
+The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/tree/master/src).
 
 ---
 
