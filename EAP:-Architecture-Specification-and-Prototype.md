@@ -94,8 +94,9 @@ US42       | Delete a recipe                 | high     | As a *Post Author*, I 
 The web resources that were implemented in the prototype are described in the next section. 
 
 **Module M01: Authentication and Individual Profile**  
+
 Web Resource Reference | URL
----------------------- | ---
+---------------------- | ----
 R1002: Login form      | [/login](http://lbaw2135.lbaw-prod.fe.up.pt/login)
 R1003: Login Action    | POST /login
 R1004: Register form   | [/register](http://lbaw2135.lbaw-prod.fe.up.pt/register)
@@ -103,8 +104,9 @@ R1005: Register Action | POST /register
 R1006: Logout Action   | POST /logout
 
 **Module M02: Recipes, categories, groups and members**  
+
 Web Resource Reference | URL
----------------------- | ---
+---------------------- | ----
 R1011: View recipes    | [/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/recipe/1)
 R1012: Create Recipe   | POST /recipe
 R2101: Create recipe   | POST /api/recipe
