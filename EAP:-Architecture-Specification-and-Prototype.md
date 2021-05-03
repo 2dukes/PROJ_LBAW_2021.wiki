@@ -96,7 +96,7 @@ The web resources that were implemented in the prototype are described in the ne
 **Module M01: Authentication and Individual Profile**  
 
 Web Resource Reference | URL
----------------------- | ----
+---------------------- | ---
 R1002: Login form      | [/login](http://lbaw2135.lbaw-prod.fe.up.pt/login)
 R1003: Login Action    | POST /login
 R1004: Register form   | [/register](http://lbaw2135.lbaw-prod.fe.up.pt/register)
@@ -106,22 +106,29 @@ R1006: Logout Action   | POST /logout
 **Module M02: Recipes, categories, groups and members**  
 
 Web Resource Reference | URL
----------------------- | ----
-R1011: View recipes    | [/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/recipe/1)
-R1012: Create Recipe   | POST /recipe
-R2101: Create recipe   | POST /api/recipe
-R2102: Get recipe      | [/api/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/api/recipe/1)
-R2103: Edit recipe     | PUT /api/recipe/{recipeId}
-R2104: Delete recipe   | DELETE /api/recipe/{recipeId}
+---------------------- | ---
+R1014: View recipe            | [/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/recipe/1)
+R1015: Edit recipe page       | [/recipe/{recipeId}/edit](http://lbaw2135.lbaw-prod.fe.up.pt/recipe/1/edit)
+R1016: Edit recipe action     | POST /recipe/{recipeId}/edit
+R1017: Delete recipe action   | POST /recipe/{recipeId}/delete
+R1018: Create recipe page     | [/recipe](http://lbaw2135.lbaw-prod.fe.up.pt/recipe)
+R1019: Create recipe action   | POST /recipe
+R2007: Member favourites      | [/api/user/{username}/favourites](http://lbaw2135.lbaw-prod.fe.up.pt/api/user/{username}/favourites)
+R2101: Create recipe          | POST /api/recipe
+R2102: Get recipe             | [/api/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/api/recipe/1)
+R2103: Edit recipe)           | PUT /api/recipe/{recipeId}
+R2104: Delete recipe          | DELETE /api/recipe/{recipeId}
+R2105: Add a favourite recipe | POST /api/recipe/{recipeId}/favourite
+R2106: Remove a favourite recipe | DELETE /api/recipe/{recipeId}/favourite
 
 ### 2. Prototype
 
 The prototype is available [here](http://lbaw2135.lbaw-prod.fe.up.pt/).
 
 Credentials:
-- email: salma_brown@hotmail.com
-- password: 123456789
-- obs: This user has created the recipes with ids 1 and 65
+- Email: salma_brown@hotmail.com
+- Password: 123456789
+- Obs: This user has created the recipes with ids 1 and 65.
 
 The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/tree/master/src).
 
