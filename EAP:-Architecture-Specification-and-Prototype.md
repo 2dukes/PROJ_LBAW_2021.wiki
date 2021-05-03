@@ -113,7 +113,6 @@ R1016: Edit recipe action     | POST /recipe/{recipeId}/edit
 R1017: Delete recipe action   | POST /recipe/{recipeId}/delete
 R1018: Create recipe page     | [/recipe](http://lbaw2135.lbaw-prod.fe.up.pt/recipe)
 R1019: Create recipe action   | POST /recipe
-R2007: Member favourites      | [/api/user/{username}/favourites](http://lbaw2135.lbaw-prod.fe.up.pt/api/user/{username}/favourites)
 R2101: Create recipe          | POST /api/recipe
 R2102: Get recipe             | [/api/recipe/{recipeId}](http://lbaw2135.lbaw-prod.fe.up.pt/api/recipe/1)
 R2103: Edit recipe)           | PUT /api/recipe/{recipeId}
