@@ -30,4 +30,4 @@ TasteBuds project documentation.
 
 - [A9: Product](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/PA:-Product-and-Presentation#a9-product)
 
-- [A10: Presentation]()
+- [A10: Presentation](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/PA:-Product-and-Presentation#a10-presentation)
