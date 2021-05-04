@@ -2,62 +2,86 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
+TasteBuds is a web application for a social network that enables people to share cooking recipes with the world. The main stakeholders of this platform are the producer and the consumer, and a user may be both. The producers look for a way to share their recipes with the world, hopefully gaining some visibility from it and possibly attracting people to their business or any other ventures they have. The consumers look for a way to find new recipes that they haven’t tried before.
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's git repository.  
-> Full Docker command to test the group's Docker Hub image using the DBM database.  
+The release with the final version of the source code on the group's git repository can be found [here](#). <!-- TODO -->
+
+The group's Docker Hub image can be obtained by executing the following command:
+
+```bash
+docker pull lbaw2135/lbaw2135
+```
+
+The group's Docker Hub image can be ran by executing the following command, where PASSWORD is the password of the group's dbm database:
+
+```bash
+docker run -it -p 8000:80 -e DB_DATABASE="lbaw2135" -e DB_USERNAME="lbaw2135" -e DB_PASSWORD="MB781648" lbaw2135/lbaw2135
+```
 
 ### 2. Usage
 
-> URL to the product: http://lbaw2135.lbaw-prod.fe.up.pt  
+The product can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt).
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
+The main administration page can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt/admin/reports).
 
-| Username | Password |
-| -------- | -------- |
-| admin    | password |
+E-mail           | Password
+---------------- | ---------
+rafa@github.io   | 123456789
+alex@github.io   | 123456789
+2dukes@github.io | 123456789
+tiago@github.io  | 123456789
 
 #### 2.2. User Credentials
 
-| Type          | Username  | Password |
-| ------------- | --------- | -------- |
-| basic account | user 1    | password |
-| news editor   | user 1    | password |
+<!-- TODO: add more members, moderators of groups (and banned user) -->
+
+Type            | E-mail                | Password
+--------------- | --------------------- | ---------
+ordinary member | salma_brown@gmail.com | 123456789
 
 ### 3. Application Help
 
+<!-- TODO -->
 > Describe where help has been implemented, pointing to working examples.  
 
 ### 4. Input Validation
 
+<!-- TODO -->
 > Describe how input data was validated, and provide examples to scenarios using HTML validation and server-side validation.  
 
 ### 5. Check Accessibility and Usability
 
+<!-- TODO -->
 > Provide the results of accessibility and usability tests (as PDF files included in the submitted ZIP file on Moodle), using respectively the following checklists:  
 > https://ux.sapo.pt/checklists/acessibilidade/  
 > https://ux.sapo.pt/checklists/usabilidade/  
 
 ### 6. HTML & CSS Validation
 
+<!-- TODO -->
 > Provide the results (as PDF files included in the submitted ZIP file on Moodle) of the validation of the HTML and CSS code using the following tools:  
 > HTML: https://validator.w3.org/nu/  
 > CSS: https://jigsaw.w3.org/css-validator/  
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+- Recipes don't have visibility anymore, their visibility is calculated as follows:
+    - If the recipe was posted in a group its visibility is the same as the group
+    - Otherwise, the recipe has the same visibility as its author
 
 ### 8. Implementation Details
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
+Library name                             | Description           | Example
+---------------------------------------- | --------------------- | -------
+[Font Awesome](https://fontawesome.com/) | Font and icon toolkit | [link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php)
+[Bootstrap](https://getbootstrap.com/)   | Free and open-source CSS framework directed at responsive, mobile-first front-end web development | [link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php)
+[Laravel](https://laravel.com/)          | Free and open-source PHP web framework intended for the development of web applications | [link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/tree/master/src)
 
 #### 8.2 User Stories
 
@@ -86,6 +110,7 @@ US35          | View private profiles             | M02    | high     | **Tiago*
 US13          | Filter                            | M02    | high     | **Rafael**                 | 0%
 US14          | See about                         | M04    | high     | **Tiago**                  | 0%
 US19          | View Frequently Asked Questions   | M04    | low      | **Tiago**                  | 0%
+US94          | Sign out                          | M05    | high     | **Tiago**                  | 0%
 US311         | Create Groups                     | M02    | high     | -                          | 0%
 US312         | Send group membership requests    | M02    | high     | -                          | 0%
 US313         | Join public groups                | M02    | high     | -                          | 0%
@@ -98,7 +123,6 @@ US73          | Manage membership requests        | M02    | high     | -       
 US91          | Post removal                      | M05    | high     | -                          | 0%
 US92          | Comment or review removal         | M05    | high     | -                          | 0%
 US93          | Ban users                         | M05    | high     | -                          | 0%
-US94          | Sign out                          | M05    | high     | -                          | 0%
 US314         | View suggested recipes            | M02    | medium   | -                          | -
 US316         | Send and receive direct message   | M03    | medium   | -                          | -
 US51          | Update comment                    | M02    | medium   | -                          | -
@@ -138,8 +162,8 @@ US99          | Manage banishments                | M05    | low      | -       
 
 > Screenshot of the video plus the link to the lbaw21gg.mp4 file  
 
-> - Upload the lbaw21gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder"). You need to use a Google U.Porto account to upload the video.   
-> - The video must not exceed 2 minutes. 
+> - Upload the lbaw21gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder"). You need to use a Google U.Porto account to upload the video.
+> - The video must not exceed 2 minutes.
 
 ---
 
