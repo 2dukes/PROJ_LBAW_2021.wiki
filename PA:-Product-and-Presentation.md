@@ -11,7 +11,7 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 
 ### 2. Usage
 
-> URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
+> URL to the product: http://lbaw2135.lbaw-prod.fe.up.pt  
 
 #### 2.1. Administration Credentials
 
@@ -61,22 +61,68 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 
 #### 8.2 User Stories
 
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
-
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
-
-| US Identifier | Name    | Module | Priority                       | Team Members               | State  |
-| ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
-|  US01          | US Name 1 | Module A | High/Mandatory | **John Silva**, Ana Alice   |  100%  |
-|  US02          | US Name 2 | Module A | Medium/Important | **Ana Alice**, John Silva                 |   75%  | 
-|  US03          | US Name 3 | Module B | Low/Optional | **Francisco Alves**                 |   5%  | 
-|  US04          | US Name 4 | Module A | Low/Optional | -                 |   0%  | 
-
+US Identifier | Name                              | Module | Priority | Team Members               | State
+------------- | --------------------------------- | ------ | -------- | -------------------------- | ---------
+US11          | See home                          | M04    | high     | **Rafael**                 | 100%
+US16          | Read reviews                      | M02    | high     | **Rafael**                 | 100%
+US17          | View a recipe                     | M02    | high     | **Alexandre**, **Rafael**  | 100%
+US21          | Sign-in                           | M01    | high     | **Tiago**                  | 100%
+US22          | Sign-up                           | M01    | high     | **Alexandre**              | 100%
+US39          | Post a recipe                     | M02    | high     | **Alexandre**, **Tiago**   | 100%
+US310         | Sign out                          | M01    | high     | **Tiago**                  | 100%
+US41          | Update a recipe                   | M02    | high     | **Rui**                    | 100%
+US42          | Delete a recipe                   | M02    | high     | **Alexandre**, **Rafael**  | 100%
+US315         | Save recipe                       | M02    | medium   | **Rafael**                 | 100%
+US15          | View public profiles              | M02    | high     | **Alexandre**              | 0%
+US31          | Edit profile                      | M01    | high     | **Alexandre**              | 0%
+US36          | Change visibility of profile      | M01    | high     | **Alexandre**              | 0%
+US32          | Delete profile                    | M01    | high     | **Alexandre**              | 0%
+US12          | Search                            | M02    | high     | **Rui**                    | 0%
+US37          | Create comment                    | M02    | high     | **Rafael**                 | 0%
+US38          | Rate a recipe                     | M02    | high     | **Rafael**                 | 0%
+US34          | Follow users                      | M02    | high     | **Rui**                    | 0%
+US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 0%
+US35          | View private profiles             | M02    | high     | **Tiago**                  | 0%
+US13          | Filter                            | M02    | high     | **Rafael**                 | 0%
+US14          | See about                         | M04    | high     | **Tiago**                  | 0%
+US19          | View Frequently Asked Questions   | M04    | low      | **Tiago**                  | 0%
+US311         | Create Groups                     | M02    | high     | -                          | 0%
+US312         | Send group membership requests    | M02    | high     | -                          | 0%
+US313         | Join public groups                | M02    | high     | -                          | 0%
+US61          | Post to group                     | M02    | high     | -                          | 0%
+US62          | See group posts                   | M02    | high     | -                          | 0%
+US63          | Exit group                        | M02    | high     | -                          | 0%
+US71          | Ban people from the group         | M02    | high     | -                          | 0%
+US72          | Edit group                        | M02    | high     | -                          | 0%
+US73          | Manage membership requests        | M02    | high     | -                          | 0%
+US91          | Post removal                      | M05    | high     | -                          | 0%
+US92          | Comment or review removal         | M05    | high     | -                          | 0%
+US93          | Ban users                         | M05    | high     | -                          | 0%
+US94          | Sign out                          | M05    | high     | -                          | 0%
+US314         | View suggested recipes            | M02    | medium   | -                          | -
+US316         | Send and receive direct message   | M03    | medium   | -                          | -
+US51          | Update comment                    | M02    | medium   | -                          | -
+US52          | Remove comment                    | M02    | medium   | -                          | -
+US74          | Remove comments or posts          | M02    | medium   | -                          | -
+US95          | Access private groups             | M02    | medium   | -                          | -
+US18          | View similar recipes              | M02    | low      | -                          | -
+US110         | Share recipe                      | M02    | low      | -                          | -
+US23          | Sign-up using external API        | M01    | low      | -                          | -
+US24          | Sign-in using external API        | M01    | low      | -                          | -
+US25          | Recover my account                | M01    | low      | -                          | -
+US317         | Block a user                      | M02    | low      | -                          | -
+US318         | Add ingredient                    | M02    | low      | -                          | -
+US319         | Verify my account                 | M01    | low      | -                          | -
+US64          | Search group                      | M02    | low      | -                          | -
+US65          | Filter posts in the group         | M02    | low      | -                          | -
+US75          | Add a moderator                   | M02    | low      | -                          | -
+US81          | Request unban                     | M01    | low      | -                          | -
+US96          | Approve or reject new ingredient  | M05    | low      | -                          | -
+US97          | Manage Frequently Asked Questions | M05    | low      | -                          | -
+US98          | Remove user ban                   | M05    | low      | -                          | -
+US99          | Manage banishments                | M05    | low      | -                          | -
 
 ---
-
 
 ## A10: Presentation
  
@@ -93,7 +139,7 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 > Screenshot of the video plus the link to the lbaw21gg.mp4 file  
 
 > - Upload the lbaw21gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder"). You need to use a Google U.Porto account to upload the video.   
-> - The video must not exceed 2 minutes.  
+> - The video must not exceed 2 minutes. 
 
 ---
 
