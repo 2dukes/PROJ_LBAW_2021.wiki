@@ -97,25 +97,25 @@ US310         | Sign out                          | M01    | high     | **Tiago*
 US41          | Update a recipe                   | M02    | high     | **Rui**                    | 100%
 US42          | Delete a recipe                   | M02    | high     | **Alexandre**, **Rafael**  | 100%
 US315         | Save recipe                       | M02    | medium   | **Rafael**                 | 100%
-US15          | View public profiles              | M02    | high     | **Alexandre**              | 0%
-US31          | Edit profile                      | M01    | high     | **Alexandre**              | 0%
-US36          | Change visibility of profile      | M01    | high     | **Alexandre**              | 0%
-US32          | Delete profile                    | M01    | high     | **Alexandre**              | 0%
-US12          | Search                            | M02    | high     | **Rui**                    | 0%
-US37          | Create comment                    | M02    | high     | **Rafael**                 | 0%
-US38          | Rate a recipe                     | M02    | high     | **Rafael**                 | 0%
-US34          | Follow users                      | M02    | high     | **Rui**                    | 0%
+US15          | View public profiles              | M02    | high     | **Alexandre**              | 100%
+US31          | Edit profile                      | M01    | high     | **Alexandre**              | 100%
+US36          | Change visibility of profile      | M01    | high     | **Alexandre**              | 100%
+US32          | Delete profile                    | M01    | high     | **Alexandre**              | 100%
+US94          | Sign out                          | M05    | high     | **Tiago**                  | 100%
+US12          | Search                            | M02    | high     | **Rui**                    | 100%
+US37          | Create comment                    | M02    | high     | **Rafael**                 | 100%
+US38          | Rate a recipe                     | M02    | high     | **Rafael**                 | 100%
+US34          | Follow users                      | M02    | high     | **Rui**                    | 100%
 US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 0%
-US35          | View private profiles             | M02    | high     | **Tiago**                  | 0%
-US13          | Filter                            | M02    | high     | **Rafael**                 | 0%
-US14          | See about                         | M04    | high     | **Tiago**                  | 0%
-US19          | View Frequently Asked Questions   | M04    | low      | **Tiago**                  | 0%
-US94          | Sign out                          | M05    | high     | **Tiago**                  | 0%
+US35          | View private profiles             | M02    | high     | **Tiago**                  | 100%
+US13          | Filter                            | M02    | high     | **Rafael**                 | 80%
+US14          | See about                         | M04    | high     | **Tiago**                  | 100%
+US19          | View Frequently Asked Questions   | M04    | low      | **Tiago**                  | 100%
+US62          | See group posts                   | M02    | high     | **Alexandre**              | 99%
 US311         | Create Groups                     | M02    | high     | -                          | 0%
 US312         | Send group membership requests    | M02    | high     | -                          | 0%
 US313         | Join public groups                | M02    | high     | -                          | 0%
 US61          | Post to group                     | M02    | high     | -                          | 0%
-US62          | See group posts                   | M02    | high     | -                          | 0%
 US63          | Exit group                        | M02    | high     | -                          | 0%
 US71          | Ban people from the group         | M02    | high     | -                          | 0%
 US72          | Edit group                        | M02    | high     | -                          | 0%
