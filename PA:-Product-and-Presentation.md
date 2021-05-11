@@ -1,5 +1,4 @@
 TasteBuds helps people build a community of diverse, healthy and tasty eating habits.
-
 ## A9: Product
 
 TasteBuds is a web application for a social network that enables people to share cooking recipes with the world. The main stakeholders of this platform are the producer and the consumer, and a user may be both. The producers look for a way to share their recipes with the world, hopefully gaining some visibility from it and possibly attracting people to their business or any other ventures they have. The consumers look for a way to find new recipes that they haven’t tried before.
@@ -28,20 +27,24 @@ The product can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt).
 
 The main administration page can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt/admin/reports).
 
-E-mail           | Password
+Username         | Password
 ---------------- | ---------
-rafa@github.io   | 123456789
-alex@github.io   | 123456789
-2dukes@github.io | 123456789
-tiago@github.io  | 123456789
+2dukes           | 123456789
+a3brx            | 123456789
+rafaavc          | 123456789
+TiagooGomess     | 123456789
 
 #### 2.2. User Credentials
 
 <!-- TODO: add more members, moderators of groups (and banned user) -->
 
-Type            | E-mail                | Password
---------------- | --------------------- | ---------
-ordinary member | salma_brown@gmail.com | 123456789
+Type            | Username                                                                              | Password  | Notes
+--------------- | ------------------------------------------------------------------------------------- | --------- | -----------------------------------------------------------------------
+Private member  | [caramelized_charlene](http://lbaw21gg.lbaw-prod.fe.up.pt/user/caramelized_charlene)  | 123456789 | 
+Public member   | [gdeter](http://lbaw21gg.lbaw-prod.fe.up.pt/user/gdeter)                              | 123456789 | 
+Public member   | [cuban](http://lbaw21gg.lbaw-prod.fe.up.pt/user/cuban)                                | 123456789 | Moderator of [Chefs Vision](http://lbaw21gg.lbaw-prod.fe.up.pt/group/3)
+Public member   | [gmiddle](http://lbaw21gg.lbaw-prod.fe.up.pt/user/gmiddle)                            | 123456789 | Member of [Chefs Vision](http://lbaw21gg.lbaw-prod.fe.up.pt/group/3)
+Private member  | [larboardg](http://lbaw21gg.lbaw-prod.fe.up.pt/user/larboardg)                        | 123456789 | Has made three posts
 
 ### 3. Application Help
 
@@ -106,23 +109,23 @@ US12          | Search                            | M02    | high     | **Rui** 
 US37          | Create comment                    | M02    | high     | **Rafael**                 | 100%
 US38          | Rate a recipe                     | M02    | high     | **Rafael**                 | 100%
 US34          | Follow users                      | M02    | high     | **Rui**                    | 100%
-US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 0%
 US35          | View private profiles             | M02    | high     | **Tiago**                  | 100%
-US13          | Filter                            | M02    | high     | **Rafael**                 | 80%
 US14          | See about                         | M04    | high     | **Tiago**                  | 100%
 US19          | View Frequently Asked Questions   | M04    | low      | **Tiago**                  | 100%
-US62          | See group posts                   | M02    | high     | **Alexandre**              | 99%
-US311         | Create Groups                     | M02    | high     | -                          | 0%
-US312         | Send group membership requests    | M02    | high     | -                          | 0%
-US313         | Join public groups                | M02    | high     | -                          | 0%
+US62          | See group posts                   | M02    | high     | **Alexandre**              | 100%
+US13          | Filter                            | M02    | high     | **Rafael**                 | 80%
+US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 0%
+US311         | Create Groups                     | M02    | high     | **Tiago**                  | 0%
+US312         | Send group membership requests    | M02    | high     | **Alexandre**              | 0%
+US313         | Join public groups                | M02    | high     | **Alexandre**              | 0%
+US71          | Ban people from the group         | M02    | high     | **Rafael**                 | 0%
+US72          | Edit group                        | M02    | high     | **Tiago**                  | 0%
+US73          | Manage membership requests        | M02    | high     | **Rafael**                 | 0%
+US92          | Comment or review removal         | M05    | high     | **Rui**                    | 0%
+US93          | Ban users                         | M05    | high     | **Rui**                    | 0%
 US61          | Post to group                     | M02    | high     | -                          | 0%
 US63          | Exit group                        | M02    | high     | -                          | 0%
-US71          | Ban people from the group         | M02    | high     | -                          | 0%
-US72          | Edit group                        | M02    | high     | -                          | 0%
-US73          | Manage membership requests        | M02    | high     | -                          | 0%
 US91          | Post removal                      | M05    | high     | -                          | 0%
-US92          | Comment or review removal         | M05    | high     | -                          | 0%
-US93          | Ban users                         | M05    | high     | -                          | 0%
 US314         | View suggested recipes            | M02    | medium   | -                          | -
 US316         | Send and receive direct message   | M03    | medium   | -                          | -
 US51          | Update comment                    | M02    | medium   | -                          | -
