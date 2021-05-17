@@ -1,4 +1,5 @@
 TasteBuds helps people build a community of diverse, healthy and tasty eating habits.
+
 ## A9: Product
 
 TasteBuds is a web application for a social network that enables people to share cooking recipes with the world. The main stakeholders of this platform are the producer and the consumer, and a user may be both. The producers look for a way to share their recipes with the world, hopefully gaining some visibility from it and possibly attracting people to their business or any other ventures they have. The consumers look for a way to find new recipes that they haven’t tried before.
@@ -13,7 +14,7 @@ The group's Docker Hub image can be obtained by executing the following command:
 docker pull lbaw2135/lbaw2135
 ```
 
-The group's Docker Hub image can be ran by executing the following command, where PASSWORD is the password of the group's dbm database:
+The group's Docker Hub image can be ran by executing the following command:
 
 ```bash
 docker run -it -p 8000:80 -e DB_DATABASE="lbaw2135" -e DB_USERNAME="lbaw2135" -e DB_PASSWORD="MB781648" lbaw2135/lbaw2135
@@ -43,6 +44,8 @@ Type            | Username                                                      
 Private member  | [caramelized_charlene](http://lbaw21gg.lbaw-prod.fe.up.pt/user/caramelized_charlene)  | 123456789 | 
 Public member   | [gdeter](http://lbaw21gg.lbaw-prod.fe.up.pt/user/gdeter)                              | 123456789 | 
 Public member   | [cuban](http://lbaw21gg.lbaw-prod.fe.up.pt/user/cuban)                                | 123456789 | Moderator of [Chefs Vision](http://lbaw21gg.lbaw-prod.fe.up.pt/group/3)
+Private member   | [gcurvy](http://lbaw21gg.lbaw-prod.fe.up.pt/user/gcurvy)                                | 123456789 | Moderator of [Bonk a Donk Cookers](http://lbaw21gg.lbaw-prod.fe.up.pt/group/2) (public group with a lot of members)
+Private member   | [badcharlene](http://lbaw21gg.lbaw-prod.fe.up.pt/user/badcharlene)                                | 123456789 | Moderator of [Back To The Basics](http://lbaw21gg.lbaw-prod.fe.up.pt/group/1) (private group with member requests)
 Public member   | [gmiddle](http://lbaw21gg.lbaw-prod.fe.up.pt/user/gmiddle)                            | 123456789 | Member of [Chefs Vision](http://lbaw21gg.lbaw-prod.fe.up.pt/group/3)
 Private member  | [larboardg](http://lbaw21gg.lbaw-prod.fe.up.pt/user/larboardg)                        | 123456789 | Has made three posts
 
@@ -113,41 +116,41 @@ US35          | View private profiles             | M02    | high     | **Tiago*
 US14          | See about                         | M04    | high     | **Tiago**                  | 100%
 US19          | View Frequently Asked Questions   | M04    | low      | **Tiago**                  | 100%
 US62          | See group posts                   | M02    | high     | **Alexandre**              | 100%
-US13          | Filter                            | M02    | high     | **Rafael**                 | 80%
-US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 0%
-US311         | Create Groups                     | M02    | high     | **Tiago**                  | 0%
-US312         | Send group membership requests    | M02    | high     | **Alexandre**              | 0%
-US313         | Join public groups                | M02    | high     | **Alexandre**              | 0%
-US71          | Ban people from the group         | M02    | high     | **Rafael**                 | 0%
-US72          | Edit group                        | M02    | high     | **Tiago**                  | 0%
-US73          | Manage membership requests        | M02    | high     | **Rafael**                 | 0%
+US311         | Create Groups                     | M02    | high     | **Tiago**                  | 100%
+US72          | Edit group                        | M02    | high     | **Tiago**                  | 100%
+US13          | Filter                            | M02    | high     | **Rafael**                 | 99%
+US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 99%
+US312         | Send group membership requests    | M02    | high     | **Alexandre**              | 99%
+US313         | Join public groups                | M02    | high     | **Alexandre**              | 99%
+US95          | Access private groups             | M02    | medium   | **Alexandre**              | 99%
+US71          | Ban people from the group         | M02    | high     | **Rafael**                 | 99%
+US73          | Manage membership requests        | M02    | high     | **Rafael**                 | 99%
 US92          | Comment or review removal         | M05    | high     | **Rui**                    | 0%
 US93          | Ban users                         | M05    | high     | **Rui**                    | 0%
 US61          | Post to group                     | M02    | high     | -                          | 0%
 US63          | Exit group                        | M02    | high     | -                          | 0%
 US91          | Post removal                      | M05    | high     | -                          | 0%
-US314         | View suggested recipes            | M02    | medium   | -                          | -
-US316         | Send and receive direct message   | M03    | medium   | -                          | -
-US51          | Update comment                    | M02    | medium   | -                          | -
-US52          | Remove comment                    | M02    | medium   | -                          | -
-US74          | Remove comments or posts          | M02    | medium   | -                          | -
-US95          | Access private groups             | M02    | medium   | -                          | -
+US314         | View suggested recipes            | M02    | medium   | -                          | 0%
+US316         | Send and receive direct message   | M03    | medium   | -                          | 0%
+US51          | Update comment                    | M02    | medium   | -                          | 0%
+US52          | Remove comment                    | M02    | medium   | -                          | 0%
+US74          | Remove comments or posts          | M02    | medium   | -                          | 0%
+US25          | Recover my account                | M01    | low      | -                          | 0%
+US110         | Share recipe                      | M02    | low      | -                          | 0%
+US75          | Add a moderator                   | M02    | low      | -                          | -
 US18          | View similar recipes              | M02    | low      | -                          | -
-US110         | Share recipe                      | M02    | low      | -                          | -
-US23          | Sign-up using external API        | M01    | low      | -                          | -
-US24          | Sign-in using external API        | M01    | low      | -                          | -
-US25          | Recover my account                | M01    | low      | -                          | -
 US317         | Block a user                      | M02    | low      | -                          | -
-US318         | Add ingredient                    | M02    | low      | -                          | -
-US319         | Verify my account                 | M01    | low      | -                          | -
+US97          | Manage Frequently Asked Questions | M05    | low      | -                          | -
 US64          | Search group                      | M02    | low      | -                          | -
 US65          | Filter posts in the group         | M02    | low      | -                          | -
-US75          | Add a moderator                   | M02    | low      | -                          | -
-US81          | Request unban                     | M01    | low      | -                          | -
+US318         | Add ingredient                    | M02    | low      | -                          | -
 US96          | Approve or reject new ingredient  | M05    | low      | -                          | -
-US97          | Manage Frequently Asked Questions | M05    | low      | -                          | -
-US98          | Remove user ban                   | M05    | low      | -                          | -
+US23          | Sign-up using external API        | M01    | low      | -                          | -
+US24          | Sign-in using external API        | M01    | low      | -                          | -
 US99          | Manage banishments                | M05    | low      | -                          | -
+US98          | Remove user ban                   | M05    | low      | -                          | -
+US81          | Request unban                     | M01    | low      | -                          | -
+US319         | Verify my account                 | M01    | low      | -                          | -
 
 ---
 
