@@ -118,15 +118,15 @@ US19          | View Frequently Asked Questions   | M04    | low      | **Tiago*
 US62          | See group posts                   | M02    | high     | **Alexandre**              | 100%
 US311         | Create Groups                     | M02    | high     | **Tiago**                  | 100%
 US72          | Edit group                        | M02    | high     | **Tiago**                  | 100%
-US13          | Filter                            | M02    | high     | **Rafael**                 | 99%
-US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 99%
-US312         | Send group membership requests    | M02    | high     | **Alexandre**              | 99%
-US313         | Join public groups                | M02    | high     | **Alexandre**              | 99%
-US95          | Access private groups             | M02    | medium   | **Alexandre**              | 99%
-US71          | Ban people from the group         | M02    | high     | **Rafael**                 | 99%
-US73          | Manage membership requests        | M02    | high     | **Rafael**                 | 99%
+US13          | Filter                            | M02    | high     | **Rafael**                 | 100%
+US33          | Accept requests to follow         | M01    | high     | **Rui**                    | 100%
+US312         | Send group membership requests    | M02    | high     | **Alexandre**              | 100%
+US313         | Join public groups                | M02    | high     | **Alexandre**              | 100%
+US95          | Access private groups             | M02    | medium   | **Alexandre**              | 100%
+US71          | Ban people from the group         | M02    | high     | **Rafael**                 | 100%
+US73          | Manage membership requests        | M02    | high     | **Rafael**                 | 100%
+US93          | Ban users                         | M05    | high     | **Rui**                    | 60%
 US92          | Comment or review removal         | M05    | high     | **Rui**                    | 0%
-US93          | Ban users                         | M05    | high     | **Rui**                    | 0%
 US61          | Post to group                     | M02    | high     | -                          | 0%
 US63          | Exit group                        | M02    | high     | -                          | 0%
 US91          | Post removal                      | M05    | high     | -                          | 0%
