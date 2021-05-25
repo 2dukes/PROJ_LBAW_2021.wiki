@@ -125,17 +125,17 @@ US313         | Join public groups                | M02    | high     | **Alexan
 US95          | Access private groups             | M02    | medium   | **Alexandre**              | 100%
 US71          | Ban people from the group         | M02    | high     | **Rafael**                 | 100%
 US73          | Manage membership requests        | M02    | high     | **Rafael**                 | 100%
-US93          | Ban users                         | M05    | high     | **Rui**                    | 60%
+US93          | Ban users                         | M05    | high     | **Rui**                    | 100%
 US92          | Comment or review removal         | M05    | high     | **Rui**                    | 0%
 US61          | Post to group                     | M02    | high     | **Tiago**                  | 0%
 US63          | Exit group                        | M02    | high     | **Alexandre**              | 0%
-US91          | Post removal                      | M05    | high     | **Rafael**                 | 0%
+US91          | Post removal                      | M05    | high     | **Rafael**                 | 100%
 US314         | View suggested recipes (feed)     | M02    | medium   | **Tiago**                  | 0%
 US316         | Send and receive direct message   | M03    | medium   | **Rafael**, **Rui**        | 0%
-US51          | Update comment                    | M02    | medium   | **Rafael**                 | 0%
+US51          | Update comment                    | M02    | medium   | **Rafael**                 | 50%
 US52          | Remove comment                    | M02    | medium   | **Rui**                    | 0%
 US74          | Remove comments or posts          | M02    | medium   | **Alexandre**              | 0%
-US25          | Recover my account                | M01    | low      | **Tiago**                  | 0%
+US25          | Recover my account                | M01    | low      | **Tiago**                  | 90%
 US110         | Share recipe                      | M02    | low      | **Alexandre**              | 0%
 US98          | Remove user ban                   | M05    | low      | -                          | -
 US75          | Add a moderator                   | M02    | low      | -                          | -
