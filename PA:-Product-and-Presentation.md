@@ -114,7 +114,7 @@ US38          | Rate a recipe                     | M02    | high     | **Rafael
 US34          | Follow users                      | M02    | high     | **Rui**                    | 100%
 US35          | View private profiles             | M02    | high     | **Tiago**                  | 100%
 US14          | See about                         | M04    | high     | **Tiago**                  | 100%
-US19          | View Frequently Asked Questions   | M04    | low      | **Tiago**                  | 100%
+US19          | View Frequently Asked Questions   | M04    | medium   | **Tiago**                  | 100%
 US62          | See group posts                   | M02    | high     | **Alexandre**              | 100%
 US311         | Create Groups                     | M02    | high     | **Tiago**                  | 100%
 US72          | Edit group                        | M02    | high     | **Tiago**                  | 100%
@@ -126,17 +126,17 @@ US95          | Access private groups             | M02    | medium   | **Alexan
 US71          | Ban people from the group         | M02    | high     | **Rafael**                 | 100%
 US73          | Manage membership requests        | M02    | high     | **Rafael**                 | 100%
 US93          | Ban users                         | M05    | high     | **Rui**                    | 100%
+US91          | Post removal                      | M05    | high     | **Rafael**                 | 100%
+US25          | Recover my account                | M01    | medium   | **Tiago**                  | 90%
+US51          | Update comment                    | M02    | medium   | **Rafael**                 | 50%
 US92          | Comment or review removal         | M05    | high     | **Rui**                    | 0%
 US61          | Post to group                     | M02    | high     | **Tiago**                  | 0%
 US63          | Exit group                        | M02    | high     | **Alexandre**              | 0%
-US91          | Post removal                      | M05    | high     | **Rafael**                 | 100%
 US314         | View suggested recipes (feed)     | M02    | medium   | **Tiago**                  | 0%
 US316         | Send and receive direct message   | M03    | medium   | **Rafael**, **Rui**        | 0%
-US51          | Update comment                    | M02    | medium   | **Rafael**                 | 50%
 US52          | Remove comment                    | M02    | medium   | **Rui**                    | 0%
 US74          | Remove comments or posts          | M02    | medium   | **Alexandre**              | 0%
-US25          | Recover my account                | M01    | low      | **Tiago**                  | 90%
-US110         | Share recipe                      | M02    | low      | **Alexandre**              | 0%
+US110         | Share recipe                      | M02    | medium   | **Alexandre**              | 0%
 US98          | Remove user ban                   | M05    | low      | -                          | -
 US75          | Add a moderator                   | M02    | low      | -                          | -
 US18          | View similar recipes              | M02    | low      | -                          | -
