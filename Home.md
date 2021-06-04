@@ -25,3 +25,9 @@ TasteBuds project documentation.
 - [A7: High-level Architecture. Privileges. Web Resources Specification](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EAP:-Architecture-Specification-and-Prototype#a7-high-level-architecture-privileges-web-resources-specification)
 
 - [A8: Vertical prototype](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/EAP:-Architecture-Specification-and-Prototype#a8-vertical-prototype)
+
+[PA: Product and Presentation](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/PA:-Product-and-Presentation)
+
+- [A9: Product](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/PA:-Product-and-Presentation#a9-product)
+
+- [A10: Presentation](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/PA:-Product-and-Presentation#a10-presentation)

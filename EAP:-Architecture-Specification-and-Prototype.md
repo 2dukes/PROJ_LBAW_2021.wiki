@@ -125,7 +125,7 @@ R2106: Remove a favourite recipe | DELETE /api/recipe/{recipeId}/favourite
 The prototype is available [here](http://lbaw2135.lbaw-prod.fe.up.pt/).
 
 Credentials:
-- Email: salma_brown@hotmail.com
+- Email: gdeter
 - Password: 123456789
 - Obs: This user has created the recipes with ids 1 and 65.
 
@@ -135,7 +135,7 @@ The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/tree/
 
 ## Revision history
 
-No changes made after the first submission.
+- [11/05/2021@18:15] Updated prototype credentials to match authentication changes during the product development phase - going from using email to using username to login.
 
 ---
 
