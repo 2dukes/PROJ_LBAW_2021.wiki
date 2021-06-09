@@ -37,8 +37,6 @@ TiagooGomess     | 123456789
 
 #### 2.2. User Credentials
 
-<!-- TODO: add more members, moderators of groups (and banned user) -->
-
 Type            | Username                                                                              | Password  | Notes
 --------------- | ------------------------------------------------------------------------------------- | --------- | -----------------------------------------------------------------------
 Private member  | [caramelized_charlene](http://lbaw2135.lbaw-prod.fe.up.pt/user/caramelized_charlene)  | 123456789 | 
@@ -48,23 +46,24 @@ Private member   | [gcurvy](http://lbaw2135.lbaw-prod.fe.up.pt/user/gcurvy)     
 Private member   | [badcharlene](http://lbaw2135.lbaw-prod.fe.up.pt/user/badcharlene)                   | 123456789 | Moderator of [Back To The Basics](http://lbaw2135.lbaw-prod.fe.up.pt/group/1) (private group with member requests)
 Public member   | [gmiddle](http://lbaw2135.lbaw-prod.fe.up.pt/user/gmiddle)                            | 123456789 | Member of [Chefs Vision](http://lbaw2135.lbaw-prod.fe.up.pt/group/3)
 Private member  | [larboardg](http://lbaw2135.lbaw-prod.fe.up.pt/user/larboardg)                        | 123456789 | Has made three posts
-Banned user     | [warlike](http://lbaw2135.lbaw-prod.fe.up.pt/user/warlike)                            | 123456789 | We need to login with this account to see its ban
+Private member  | [rafaela_almeida](http://lbaw2135.lbaw-prod.fe.up.pt/user/rafaela_almeida)            | 123456789 | Is moderator of the group [Vegetarianos do Porto!](http://lbaw2135.lbaw-prod.fe.up.pt/group/76) (private group with one recipe)
+Banned user     | [warlike](http://lbaw2135.lbaw-prod.fe.up.pt/user/warlike)                            | 123456789 | Needs login to see that it's banned
 
 ### 3. Application Help
 
 Regarding the global help, TasteBuds has a Frequently Asked Questions page, where the users can view the aswers to the most frequent questions and learn how to utilize the website.
 
-![FAQ](https://i.imgur.com/tZETw1C.png)
+![FAQ](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/faq.png)
 
 The website has also contextual help tooltips in almost any button or input that are not completely trivial to understand.
 
 Some examples of this are:
 
-![Show or hide step help](https://i.imgur.com/iDkRIOw.png)
+![Show or hide step help](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/step.png)
 
-![Follow member help](https://i.imgur.com/WLWTwJz.jpg)
+![Follow member help](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/follow.png)
 
-![Print help](https://i.imgur.com/3M60mgo.png)
+![Print help](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/print.png)
 
 ### 4. Input Validation
 
