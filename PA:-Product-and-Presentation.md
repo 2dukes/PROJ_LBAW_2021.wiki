@@ -251,11 +251,15 @@ US51          | Update comment                    | M02    | medium   | **Rafael
 
 ## A10: Presentation
  
-> This artefact (A10 - Product Presentation) must be submitted as a PDF on Moodle.
+In this artefact we present the final TasteBuds product, a culmination of all that was developed throughout the semester.
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
+TasteBuds is a new concept of a social network that enables people to share cooking recipes with the world, gain visibility, and possibly attracting new people to their business or any other ventures. Cooking is one of the things we do every day, and TasteBuds is the best tool to ease the task of remembering all the cooking recipes while helping people diversify and improve their eating habits. 
+
+You can be part of groups full of recipes, chat with everyone and search for whatever recipe you wish to cook! TasteBuds' main goal is to build a community where people can help each other create even better recipes every day!
+
+The product can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt).
 
 > URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
 
