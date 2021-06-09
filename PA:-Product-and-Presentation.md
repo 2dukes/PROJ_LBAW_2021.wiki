@@ -261,8 +261,6 @@ You can be part of groups full of recipes, chat with everyone and search for wha
 
 The product can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt).
 
-> URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
-
 ### 2. Video presentation
 
 > Screenshot of the video plus the link to the lbaw21gg.mp4 file  
