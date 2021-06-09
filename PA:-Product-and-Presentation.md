@@ -2,7 +2,7 @@ TasteBuds helps people build a community of diverse, healthy and tasty eating ha
 
 ## A9: Product
 
-TasteBuds is a web application for a social network that enables people to share cooking recipes with the world. The main stakeholders of this platform are the producer and the consumer, and a user may be both. The producers look for a way to share their recipes with the world, hopefully gaining some visibility from it and possibly attracting people to their business or any other ventures they have. The consumers look for a way to find new recipes that they haven’t tried before.
+In this artifact, we present our website's installation process and usage, as well as some implementation details.
 
 ### 1. Installation
 
@@ -167,10 +167,14 @@ The PDF files with the complete results can be accessed by the following links: 
 
 ### 6. HTML & CSS Validation
 
-<!-- TODO -->
-> Provide the results (as PDF files included in the submitted ZIP file on Moodle) of the validation of the HTML and CSS code using the following tools:  
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+The following HTML reports were made:
+- [Home page](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/reports/homepage.html.pdf)
+- [Recipe page with comments](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/reports/recipe.html.pdf)
+
+The followinc CSS reports were made:
+- [Sign-In](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/reports/signInValidationCSS.pdf)
+- [Sign-Up](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/reports/signUpValidationCSS.pdf)
+- [Chat](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/reports/privateMessagesValidationCSS.pdf)
 
 ### 7. Revisions to the Project
 
@@ -182,16 +186,16 @@ The PDF files with the complete results can be accessed by the following links: 
 
 #### 8.1. Libraries Used
 
-Library name                             | Description           | Example
----------------------------------------- | --------------------- | -------
-[Font Awesome](https://fontawesome.com/) | Font and icon toolkit. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php#L38)
-[Bootstrap](https://getbootstrap.com/)   | Free and open-source CSS framework directed at responsive, mobile-first front-end web development. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php#L34)
-[Laravel](https://laravel.com/)          | Free and open-source PHP web framework intended for the development of web applications. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php)
-[Pusher](https://pusher.com/)          | Pusher works as a real-time communication layer between the server and the client. It maintains persistent connections using WebSockets. It was used in our chat. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L5)
-[Vue.js](https://vuejs.org/)          | Vue. js is an open-source progressive JavaScript framework that was used in the development of the chat. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L19)
-[GD](https://www.php.net/manual/en/book.image.php)          | We use this library for image conversion. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/app/Http/Controllers/ImageUploadController.php#L42)
-[Laravel Echo](https://www.npmjs.com/package/laravel-echo)          | We use this library for the subscription of the broadcast channel used to exchange messages in the chat. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L28)
-[axios](https://www.npmjs.com/package/axios)          | We used this library for fetching and sending messages using the respective routes. | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L39)
+Library name                             | Description           | Usage | Example
+---------------------------------------- | --------------------- | ----- | -------
+[Font Awesome](https://fontawesome.com/) | Font and icon toolkit | Used for icons in buttons and texts | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php#L38)
+[Bootstrap](https://getbootstrap.com/) | Free and open-source CSS framework directed at responsive, mobile-first front-end web development | Used in all pages to help with the interface | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php#L34)
+[Laravel](https://laravel.com/) | Free and open-source PHP web framework intended for the development of web applications | Used as main server framework for our project | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php)
+[Pusher](https://pusher.com/) | A real-time communication layer between the server and the client. It maintains persistent connections using WebSockets | Used in our chat | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L5)
+[Vue.js](https://vuejs.org/) | An open-source progressive JavaScript framework | Used in the development of the chat | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L19)
+[GD](https://www.php.net/manual/en/book.image.php) | A PHP library that enables it to create and manipulate image files in a variety of different image formats | Used for image conversion | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/app/Http/Controllers/ImageUploadController.php#L42)
+[Laravel Echo](https://www.npmjs.com/package/laravel-echo) | A JavaScript library that makes it painless to subscribe to channels and listen for events broadcast by Laravel | Used for the subscription of the broadcast channel used to exchange messages in the chat | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L28)
+[axios](https://www.npmjs.com/package/axios) | Promise based HTTP client for the browser | Used for fetching and sending messages using the respective routes | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L39)
 
 #### 8.2 User Stories
 
