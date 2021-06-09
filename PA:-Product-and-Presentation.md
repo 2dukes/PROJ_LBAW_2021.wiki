@@ -164,7 +164,7 @@ Regarding **server-side validation**, the following example shows all fields tha
 - Accessibility: 15/18
 - Usability: 26/28
 
-The PDF files with the complete results can be accessed by the following links: [accessibility](reports/AccessibilityChecklist.pdf) and [usability](reports/UsabilityChecklist.pdf).
+The PDF files with the complete results can be accessed by the following links: [accessibility](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/reports/AccessibilityChecklist.pdf) and [usability](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/reports/UsabilityChecklist.pdf).
 
 ### 6. HTML & CSS Validation
 
