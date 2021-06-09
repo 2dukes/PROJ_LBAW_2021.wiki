@@ -192,10 +192,9 @@ Library name                             | Description           | Usage | Examp
 [Bootstrap](https://getbootstrap.com/) | Free and open-source CSS framework directed at responsive, mobile-first front-end web development | Used in all pages to help with the interface | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php#L34)
 [Laravel](https://laravel.com/) | Free and open-source PHP web framework intended for the development of web applications | Used as main server framework for our project | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/views/layouts/app.blade.php)
 [Pusher](https://pusher.com/) | A real-time communication layer between the server and the client. It maintains persistent connections using WebSockets | Used in our chat | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L5)
-[Vue.js](https://vuejs.org/) | An open-source progressive JavaScript framework | Used in the development of the chat | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L19)
+[Vue.js](https://vuejs.org/) | An open-source progressive JavaScript framework | Used in the development of the real-time chat | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L19)
 [GD](https://www.php.net/manual/en/book.image.php) | A PHP library that enables it to create and manipulate image files in a variety of different image formats | Used for image conversion | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/app/Http/Controllers/ImageUploadController.php#L42)
 [Laravel Echo](https://www.npmjs.com/package/laravel-echo) | A JavaScript library that makes it painless to subscribe to channels and listen for events broadcast by Laravel | Used for the subscription of the broadcast channel used to exchange messages in the chat | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L28)
-[axios](https://www.npmjs.com/package/axios) | Promise based HTTP client for the browser | Used for fetching and sending messages using the respective routes | [Link](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/resources/assets/js/app.js#L39)
 
 #### 8.2 User Stories
 
