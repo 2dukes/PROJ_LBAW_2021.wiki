@@ -263,12 +263,10 @@ The product can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt).
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbaw21gg.mp4 file  
+![Video Thumbnail](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/pa/thumbnail.png)
 
-> - Upload the lbaw21gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder"). You need to use a Google U.Porto account to upload the video.
-> - The video must not exceed 2 minutes.
+The video can be found in a Google Drive [here](https://drive.google.com/file/d/1xNgW7e_RoYZQh1DOIOd15Fho0_UzCMog/view?usp=sharing).
 
----
 
 ## Revision history
 
@@ -276,7 +274,7 @@ No changes made after the first submission.
 
 ---
 
-GROUP2135, XX/05/21
+GROUP2135, 09/06/21
 
 Alexandre Abreu, [up201800168@fe.up.pt](mailto:up201800168@fe.up.pt)
 
