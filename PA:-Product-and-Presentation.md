@@ -61,7 +61,7 @@ Some examples of this are:
 
 ![Show or hide step help](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/step.png)
 
-![Follow member help](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/follow.png)
+![Follow member help](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/follow.jpg)
 
 ![Print help](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/help/print.png)
 
