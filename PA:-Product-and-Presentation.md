@@ -68,7 +68,7 @@ Some examples of this are:
 ### 4. Input Validation
 
 
-For the **client-side validation**, the best example we can demonstrate is when a new user tries to register on our website. There we check if the selected username and email don't collide with an already used username or email with AJAX. The following piece of code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/public/js/signUp.js#L73).
+For the **client-side validation**, the best example we can show is when a new user tries to register on our website. There we check if the selected username and email don't collide with an already used username or email with AJAX. The following piece of code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/src/public/js/signUp.js#L73).
 
 ```javascript
 const signUpValidation = () => {
@@ -181,6 +181,8 @@ The followinc CSS reports were made:
 - Recipes don't have visibility anymore, their visibility is calculated as follows:
     - If the recipe was posted in a group its visibility is the same as the group
     - Otherwise, the recipe has the same visibility as its author
+- New database table for the reset password feature
+- Updated a few routes and added new ones
 
 ### 8. Implementation Details
 
