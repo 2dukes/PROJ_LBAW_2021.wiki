@@ -18,7 +18,7 @@ This artefact contains the specification of the actors and possible relations be
 
 ### 1. Actors
 
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/actor_diagram.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/actor_diagram.jpg)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/actor_diagram.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/actor_diagram.jpg)
 
 
 **Figure 1:** Actors.
@@ -225,7 +225,7 @@ TasteBuds is a web application based on HTML5, JavaScript, and CSS. The user int
 
 Desktop           |  Mobile
 -------------------------|-------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interface_features_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interface_features_desktop.png)  |  [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interface_features_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interface_features_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interface_features_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interface_features_desktop.png)  |  [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interface_features_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interface_features_mobile.png)
 
 **Figure 2:** Interface's guidelines
 
@@ -250,7 +250,7 @@ In this figure some characteristics common to all pages are highlighted:
 
 A sitemap visually represents the relationships between different pages of the website by showing how all the information fits together. Moreover, it gives a general idea of how the website is internally structured into different areas.
 
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/sitemap.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/sitemap.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/sitemap.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/sitemap.png)
 
 **Figure 3:** Sitemap
 
@@ -258,7 +258,7 @@ A sitemap visually represents the relationships between different pages of the w
 
 A Wireflow represents some of the main system interactions using a sequence of interfaces and describing how navigation is done between them.
 
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/wireflow.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/wireflow.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/wireflow.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/wireflow.png)
 **Figure 4:** Website wireflow.
 
 The entire wireflow can be found [here](https://projects.invisionapp.com/freehand/document/El6h07FpT).
@@ -295,7 +295,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  ---------------------------------  | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/homepage_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/homepage_desktop.jpg)  |  [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/homepage_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/homepage_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/homepage_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/homepage_desktop.jpg)  |  [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/homepage_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/homepage_mobile.png)
 
 **Figure 5:** [Homepage](http://lbaw2135-piu.lbaw-prod.fe.up.pt/) of the website is where we can see its features.
 
@@ -303,7 +303,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signin_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signin_desktop.jpg)  |  [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signin_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signin_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signin_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signin_desktop.jpg)  |  [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signin_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signin_mobile.png)
 
 **Figure 6:** [Sign In page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/signIn.php) is where an user can login in his account.
 
@@ -311,7 +311,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
- [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_account_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_account_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_account_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_account_mobile.png)
+ [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_account_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_account_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_account_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_account_mobile.png)
  
 **Figure 7:** [Sign Up page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/signUp.php) is where an user can register a new account (account info).
 
@@ -319,7 +319,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_personal_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_personal_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_personal_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_personal_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_personal_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_personal_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_personal_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_personal_mobile.png)
 
 **Figure 8:** [Sign Up page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/signUp.php) is where an user can register a new account (personal info).
 
@@ -327,7 +327,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_finish_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_finish_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_finish_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/signup_finish_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_finish_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_finish_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_finish_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/signup_finish_mobile.png)
 
 **Figure 9:** [Sign Up page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/signUp.php) is where an user can register a new account (finish).
 
@@ -335,7 +335,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  ---------------------------------| ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/about_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/about_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/about_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/about_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/about_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/about_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/about_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/about_mobile.png)
 
 **Figure 10:** [About Us page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/about.php) is where a small description of the website can be viewed as well as the development team.
 
@@ -343,7 +343,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/faq_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/faq_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/faq_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/faq_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/faq_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/faq_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/faq_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/faq_mobile.png)
 
 **Figure 11:** [FAQ page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/faq.php) is where the most frequently asked questions and respective answers are.
 
@@ -351,7 +351,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/messages_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/messages_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/messages_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/messages_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/messages_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/messages_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/messages_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/messages_mobile.png)
 
 **Figure 12:** [Private Messages page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/privateMessages.php) is where people can chat with each other and view their conversations.
 
@@ -359,7 +359,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_recipes_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_recipes_desktop.jpg) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_recipes_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_recipes_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_recipes_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_recipes_desktop.jpg) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_recipes_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_recipes_mobile.png)
 
 **Figure 13:** [Profile page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/profile.php) is where the user can view his info, check  posts, reviews, and saved recipes (recipes).
 
@@ -367,7 +367,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | --------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_reviews_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_reviews_desktop.jpg) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_reviews_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_reviews_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_reviews_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_reviews_desktop.jpg) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_reviews_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_reviews_mobile.png)
 
 **Figure 14:** [Profile page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/profile_reviews.php) is where the user can view his info, check  posts, reviews, and saved recipes (reviews).
 
@@ -375,7 +375,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_favourites_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_favourites_desktop.jpg) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_favourites_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/profile_favourites_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_favourites_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_favourites_desktop.jpg) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_favourites_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/profile_favourites_mobile.png)
 
 **Figure 15:** [Profile page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/profile_favourites.php) is where the user can view his info, check  posts, reviews, and saved recipes (favourites).
 
@@ -383,7 +383,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_profile_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_profile_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_profile_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_profile_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_profile_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_profile_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_profile_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_profile_mobile.png)
 
 **Figure 16:** [Edit Profile page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/edit_profile.php) is where the user can change his basic info.
 
@@ -391,7 +391,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/reports_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/reports_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/reports_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/reports_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/reports_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/reports_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/reports_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/reports_mobile.png)
 
 **Figure 17:** [Reports Management page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/reportsManagement.php) is where reports regarding post recipes, users, and comments are managed.
 
@@ -399,7 +399,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/users_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/users_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/users_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/users_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/users_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/users_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/users_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/users_mobile.png)
 
 **Figure 18:** [Users Management page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/usersManagement.php) is where all the website users can be managed.
 
@@ -407,7 +407,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/search_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/search_desktop.jpg) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/search_mobile.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/search_mobile.jpg)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/search_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/search_desktop.jpg) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/search_mobile.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/search_mobile.jpg)
 
 **Figure 19:** [Search Results page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/search.php) is where results for searches are presented. It includes recipes, users, groups, and categories.
 
@@ -415,7 +415,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- |---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/group_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/group_desktop.jpg) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/group_mobile.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/group_mobile.jpg)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/group_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/group_desktop.jpg) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/group_mobile.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/group_mobile.jpg)
 
 **Figure 20:** [Group page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/group.php) is where groups between users are formed and all the posts related to them are presented.
 
@@ -423,7 +423,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/category_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/category_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/category_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/category_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/category_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/category_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/category_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/category_mobile.png)
 
 **Figure 21:** [Category page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/category.php) is where recipes from a specific category are presented.
 
@@ -431,7 +431,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/feed_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/feed_desktop.jpg) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/feed_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/feed_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/feed_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/feed_desktop.jpg) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/feed_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/feed_mobile.png)
 
 **Figure 22:** [Feed page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/feed.php) is where user's recipes are presented.
 
@@ -439,7 +439,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- |--------------------------------
- [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_information_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_information_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_information_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_information_mobile.png)
+ [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_information_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_information_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_information_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_information_mobile.png)
 
 **Figure 23:** ["Upsert" recipe page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/createRecipe.php) is where user's recipes are created/updated (information).
 
@@ -447,7 +447,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_ingredients_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_ingredients_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_ingredients_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_ingredients_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_ingredients_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_ingredients_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_ingredients_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_ingredients_mobile.png)
 
 **Figure 24:** ["Upsert" recipe page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/createRecipe.php) is where user's recipes are created/updated (ingredients).
 
@@ -455,7 +455,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_method_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_method_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_method_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/upsert_recipe_method_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_method_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_method_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_method_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/upsert_recipe_method_mobile.png)
 
 **Figure 25:** ["Upsert" recipe page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/createRecipe.php) is where user's recipes are created/updated (method).
 
@@ -463,7 +463,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/recipe_desktop.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/recipe_desktop.jpg) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/recipe_mobile.jpg)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/recipe_mobile.jpg)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/recipe_desktop.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/recipe_desktop.jpg) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/recipe_mobile.jpg)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/recipe_mobile.jpg)
 
 **Figure 26:** [Recipe page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/recipe.php) is where specific information regarding a recipe is presented.
 
@@ -471,7 +471,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/create_group_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/create_group_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/create_group_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/create_group_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/create_group_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/create_group_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/create_group_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/create_group_mobile.png)
 
 **Figure 27:** [Create group page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/create_group.php) is where groups made by people with common tastes are created.
 
@@ -479,7 +479,7 @@ The entire wireflow can be found [here](https://projects.invisionapp.com/freehan
 
  Desktop                             | Mobile
  --------------------------------- | ---------------------------------
-[![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_group_desktop.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_group_desktop.png) | [![](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_group_mobile.png)](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/wikis/images/er/interfaces/edit_group_mobile.png)
+[![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_group_desktop.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_group_desktop.png) | [![](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_group_mobile.png)](https://github.com/rafaavc/feup-lbaw/wiki/images/er/interfaces/edit_group_mobile.png)
 
 **Figure 28:** [Edit group page](http://lbaw2135-piu.lbaw-prod.fe.up.pt/pages/edit_group.php) is where a given group's information can be changed.
 

@@ -63,7 +63,7 @@ This artefact's goal is to document the entire website API. All routes and respe
 
 OpenAPI specification in YAML format to describe the web application's web resources.
 
-The yaml code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/blob/master/eap/openapi.yaml).
+The yaml code can be found [here](https://github.com/rafaavc/feup-lbaw/blob/master/eap/openapi.yaml).
 
 The Swagger generated documentation can be found [here](https://app.swaggerhub.com/apis-docs/TasteBuds/taste-buds_api/1.0).
 
@@ -128,8 +128,6 @@ Credentials:
 - Email: gdeter
 - Password: 123456789
 - Obs: This user has created the recipes with ids 1 and 65.
-
-The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2135/-/tree/master/src).
 
 ---
 
