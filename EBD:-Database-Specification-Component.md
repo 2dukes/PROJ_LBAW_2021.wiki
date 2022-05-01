@@ -6,7 +6,7 @@ This artefact contains the Conceptual Domain Model that will be used by the data
 
 ### 1. Class Diagram
 
-![](https://github.com/rafaavc/feup-lbaw/wiki/images/ebd/class_diagram.jpg)
+![](https://github.com/2dukes/PROJ_LBAW_2021/wiki/images/ebd/class_diagram.jpg)
 
 **Figure 29:** UML Class Diagram
 
@@ -623,7 +623,7 @@ Identification of all functional dependencies to achieve the normalization of al
 As all relations' normal form is the BCNF no changes were required and the schema's normal form is BCNF.
 
 ### 4. SQL code
-The SQL file can be consulted [here](https://github.com/rafaavc/feup-lbaw/blob/master/ebd/script.pgsql).
+The SQL file can be consulted [here](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/ebd/script.pgsql).
 
 ---
 
@@ -3334,15 +3334,15 @@ COMMIT;
 
 #### 5.1. Database schema
 
-The database schema script can be consulted [here](https://github.com/rafaavc/feup-lbaw/blob/master/ebd/schema.pgsql).
+The database schema script can be consulted [here](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/ebd/schema.pgsql).
 
 #### 5.2. Database population
 
-The database population script can be consulted [here](https://github.com/rafaavc/feup-lbaw/blob/master/ebd/populate.pgsql).
+The database population script can be consulted [here](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/ebd/populate.pgsql).
 
 #### 5.3. After Populate
 
-The script to be executed after the database population script can be consulted [here](https://github.com/rafaavc/feup-lbaw/blob/master/ebd/afterPopulate.pgsql).
+The script to be executed after the database population script can be consulted [here](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/ebd/afterPopulate.pgsql).
 
 ---
 

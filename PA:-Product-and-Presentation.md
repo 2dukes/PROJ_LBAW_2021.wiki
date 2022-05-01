@@ -51,22 +51,22 @@ Banned user     | [warlike](http://lbaw2135.lbaw-prod.fe.up.pt/user/warlike)    
 
 Regarding the global help, TasteBuds has a Frequently Asked Questions page, where the users can view the aswers to the most frequent questions and learn how to utilize the website.
 
-![FAQ](https://github.com/rafaavc/feup-lbaw/wiki/images/help/faq.png)
+![FAQ](https://github.com/2dukes/PROJ_LBAW_2021/wiki/images/help/faq.png)
 
 The website has also contextual help tooltips in almost any button or input that are not completely trivial to understand.
 
 Some examples of this are:
 
-![Show or hide step help](https://github.com/rafaavc/feup-lbaw/wiki/images/help/step.png)
+![Show or hide step help](https://github.com/2dukes/PROJ_LBAW_2021/wiki/images/help/step.png)
 
-![Follow member help](https://github.com/rafaavc/feup-lbaw/wiki/images/help/follow.jpg)
+![Follow member help](https://github.com/2dukes/PROJ_LBAW_2021/wiki/images/help/follow.jpg)
 
-![Print help](https://github.com/rafaavc/feup-lbaw/wiki/images/help/print.png)
+![Print help](https://github.com/2dukes/PROJ_LBAW_2021/wiki/images/help/print.png)
 
 ### 4. Input Validation
 
 
-For the **client-side validation**, the best example we can show is when a new user tries to register on our website. There we check if the selected username and email don't collide with an already used username or email with AJAX. The following piece of code can be found [here](https://github.com/rafaavc/feup-lbaw/blob/master/src/public/js/signUp.js#L73).
+For the **client-side validation**, the best example we can show is when a new user tries to register on our website. There we check if the selected username and email don't collide with an already used username or email with AJAX. The following piece of code can be found [here](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/public/js/signUp.js#L73).
 
 ```javascript
 const signUpValidation = () => {
@@ -111,7 +111,7 @@ const signUpValidation = () => {
 };
 ```
 
-Regarding **server-side validation**, the following example shows all fields that are validated when a new recipe is created. We define a [validator](https://github.com/rafaavc/feup-lbaw/blob/master/src/app/Http/Controllers/RecipeController.php#L24) and then we use it upon [creating a recipe](https://github.com/rafaavc/feup-lbaw/blob/master/src/app/Http/Controllers/RecipeController.php#L191).
+Regarding **server-side validation**, the following example shows all fields that are validated when a new recipe is created. We define a [validator](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/app/Http/Controllers/RecipeController.php#L24) and then we use it upon [creating a recipe](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/app/Http/Controllers/RecipeController.php#L191).
 
 ```php
     private static $validation = [
@@ -161,18 +161,18 @@ Regarding **server-side validation**, the following example shows all fields tha
 - Accessibility: 15/18
 - Usability: 26/28
 
-The PDF files with the complete results can be accessed by the following links: [accessibility](https://github.com/rafaavc/feup-lbaw/wiki/reports/AccessibilityChecklist.pdf) and [usability](https://github.com/rafaavc/feup-lbaw/wiki/reports/UsabilityChecklist.pdf).
+The PDF files with the complete results can be accessed by the following links: [accessibility](https://github.com/2dukes/PROJ_LBAW_2021/wiki/reports/AccessibilityChecklist.pdf) and [usability](https://github.com/2dukes/PROJ_LBAW_2021/wiki/reports/UsabilityChecklist.pdf).
 
 ### 6. HTML & CSS Validation
 
 The following HTML reports were made:
-- [Home page](https://github.com/rafaavc/feup-lbaw/wiki/reports/homepage.html.pdf)
-- [Recipe page with comments](https://github.com/rafaavc/feup-lbaw/wiki/reports/recipe.html.pdf)
+- [Home page](https://github.com/2dukes/PROJ_LBAW_2021/wiki/reports/homepage.html.pdf)
+- [Recipe page with comments](https://github.com/2dukes/PROJ_LBAW_2021/wiki/reports/recipe.html.pdf)
 
 The followinc CSS reports were made:
-- [Sign-In](https://github.com/rafaavc/feup-lbaw/wiki/reports/signInValidationCSS.pdf)
-- [Sign-Up](https://github.com/rafaavc/feup-lbaw/wiki/reports/signUpValidationCSS.pdf)
-- [Chat](https://github.com/rafaavc/feup-lbaw/wiki/reports/privateMessagesValidationCSS.pdf)
+- [Sign-In](https://github.com/2dukes/PROJ_LBAW_2021/wiki/reports/signInValidationCSS.pdf)
+- [Sign-Up](https://github.com/2dukes/PROJ_LBAW_2021/wiki/reports/signUpValidationCSS.pdf)
+- [Chat](https://github.com/2dukes/PROJ_LBAW_2021/wiki/reports/privateMessagesValidationCSS.pdf)
 
 ### 7. Revisions to the Project
 
@@ -188,13 +188,13 @@ The followinc CSS reports were made:
 
 Library name                             | Description           | Usage | Example
 ---------------------------------------- | --------------------- | ----- | -------
-[Font Awesome](https://fontawesome.com/) | Font and icon toolkit | Used for icons in buttons and texts | [Link](https://github.com/rafaavc/feup-lbaw/blob/master/src/resources/views/layouts/app.blade.php#L38)
-[Bootstrap](https://getbootstrap.com/) | Free and open-source CSS framework directed at responsive, mobile-first front-end web development | Used in all pages to help with the interface | [Link](https://github.com/rafaavc/feup-lbaw/blob/master/src/resources/views/layouts/app.blade.php#L34)
-[Laravel](https://laravel.com/) | Free and open-source PHP web framework intended for the development of web applications | Used as main server framework for our project | [Link](https://github.com/rafaavc/feup-lbaw/blob/master/src/resources/views/layouts/app.blade.php)
-[Pusher](https://pusher.com/) | A real-time communication layer between the server and the client. It maintains persistent connections using WebSockets | Used in our chat | [Link](https://github.com/rafaavc/feup-lbaw/blob/master/src/resources/assets/js/app.js#L5)
-[Vue.js](https://vuejs.org/) | An open-source progressive JavaScript framework | Used in the development of the real-time chat | [Link](https://github.com/rafaavc/feup-lbaw/blob/master/src/resources/assets/js/app.js#L19)
-[GD](https://www.php.net/manual/en/book.image.php) | A PHP library that enables it to create and manipulate image files in a variety of different image formats | Used for image conversion | [Link](https://github.com/rafaavc/feup-lbaw/blob/master/src/app/Http/Controllers/ImageUploadController.php#L42)
-[Laravel Echo](https://www.npmjs.com/package/laravel-echo) | A JavaScript library that makes it painless to subscribe to channels and listen for events broadcast by Laravel | Used for the subscription of the broadcast channel used to exchange messages in the chat | [Link](https://github.com/rafaavc/feup-lbaw/blob/master/src/resources/assets/js/app.js#L28)
+[Font Awesome](https://fontawesome.com/) | Font and icon toolkit | Used for icons in buttons and texts | [Link](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/resources/views/layouts/app.blade.php#L38)
+[Bootstrap](https://getbootstrap.com/) | Free and open-source CSS framework directed at responsive, mobile-first front-end web development | Used in all pages to help with the interface | [Link](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/resources/views/layouts/app.blade.php#L34)
+[Laravel](https://laravel.com/) | Free and open-source PHP web framework intended for the development of web applications | Used as main server framework for our project | [Link](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/resources/views/layouts/app.blade.php)
+[Pusher](https://pusher.com/) | A real-time communication layer between the server and the client. It maintains persistent connections using WebSockets | Used in our chat | [Link](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/resources/assets/js/app.js#L5)
+[Vue.js](https://vuejs.org/) | An open-source progressive JavaScript framework | Used in the development of the real-time chat | [Link](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/resources/assets/js/app.js#L19)
+[GD](https://www.php.net/manual/en/book.image.php) | A PHP library that enables it to create and manipulate image files in a variety of different image formats | Used for image conversion | [Link](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/app/Http/Controllers/ImageUploadController.php#L42)
+[Laravel Echo](https://www.npmjs.com/package/laravel-echo) | A JavaScript library that makes it painless to subscribe to channels and listen for events broadcast by Laravel | Used for the subscription of the broadcast channel used to exchange messages in the chat | [Link](https://github.com/2dukes/PROJ_LBAW_2021/blob/master/src/resources/assets/js/app.js#L28)
 
 #### 8.2 User Stories
 
@@ -261,7 +261,7 @@ The product can be found [here](http://lbaw2135.lbaw-prod.fe.up.pt).
 
 ### 2. Video presentation
 
-![Video Thumbnail](https://github.com/rafaavc/feup-lbaw/wiki/images/pa/thumbnail.png)
+![Video Thumbnail](https://github.com/2dukes/PROJ_LBAW_2021/wiki/images/pa/thumbnail.png)
 
 The video can be found in a Google Drive [here](https://drive.google.com/file/d/1xNgW7e_RoYZQh1DOIOd15Fho0_UzCMog/view?usp=sharing).
 
